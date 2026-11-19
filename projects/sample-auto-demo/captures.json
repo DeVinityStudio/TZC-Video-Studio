@@ -1,0 +1,139 @@
+{
+  "baseUrl": "http://localhost:8090",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "video": "assets/recordings/sample-auto-demo/demo.webm",
+  "captures": [
+    {
+      "name": "login-page",
+      "src": "assets/screenshots/sample-auto-demo/01-login-page.png",
+      "url": "localhost:8090/index.html",
+      "title": "StockWise – Login",
+      "highlight": null,
+      "t": 0.6,
+      "note": null
+    },
+    {
+      "name": "email",
+      "src": "assets/screenshots/sample-auto-demo/02-email.png",
+      "url": "localhost:8090/index.html",
+      "title": "StockWise – Login",
+      "highlight": {
+        "x": 0.314,
+        "y": 0.418,
+        "w": 0.372,
+        "h": 0.077,
+        "label": "Email Address"
+      },
+      "t": 2.9,
+      "note": null
+    },
+    {
+      "name": "sign-in",
+      "src": "assets/screenshots/sample-auto-demo/03-sign-in.png",
+      "url": "localhost:8090/index.html",
+      "title": "StockWise – Login",
+      "highlight": {
+        "x": 0.314,
+        "y": 0.621,
+        "w": 0.372,
+        "h": 0.079,
+        "label": "Sign In"
+      },
+      "t": 5.4,
+      "note": null
+    },
+    {
+      "name": "dashboard",
+      "src": "assets/screenshots/sample-auto-demo/04-dashboard.png",
+      "url": "localhost:8090/dashboard.html",
+      "title": "StockWise – Dashboard",
+      "highlight": {
+        "x": 0.218,
+        "y": 0.109,
+        "w": 0.765,
+        "h": 0.133,
+        "label": "Overview"
+      },
+      "t": 7,
+      "note": null
+    },
+    {
+      "name": "add-product-button",
+      "src": "assets/screenshots/sample-auto-demo/05-add-product-button.png",
+      "url": "localhost:8090/dashboard.html",
+      "title": "StockWise – Dashboard",
+      "highlight": {
+        "x": 0.866,
+        "y": 0.027,
+        "w": 0.117,
+        "h": 0.069,
+        "label": "+ Add Product"
+      },
+      "t": 8.1,
+      "note": null
+    },
+    {
+      "name": "product-name",
+      "src": "assets/screenshots/sample-auto-demo/06-product-name.png",
+      "url": "localhost:8090/add-product.html",
+      "title": "StockWise – Add Product",
+      "highlight": {
+        "x": 0.314,
+        "y": 0.347,
+        "w": 0.372,
+        "h": 0.077,
+        "label": "Product Name"
+      },
+      "t": 11.1,
+      "note": null
+    },
+    {
+      "name": "category",
+      "src": "assets/screenshots/sample-auto-demo/07-category.png",
+      "url": "localhost:8090/add-product.html",
+      "title": "StockWise – Add Product",
+      "highlight": {
+        "x": 0.314,
+        "y": 0.572,
+        "w": 0.372,
+        "h": 0.078,
+        "label": "Category"
+      },
+      "t": 13,
+      "note": null
+    },
+    {
+      "name": "save",
+      "src": "assets/screenshots/sample-auto-demo/08-save.png",
+      "url": "localhost:8090/add-product.html",
+      "title": "StockWise – Add Product",
+      "highlight": {
+        "x": 0.314,
+        "y": 0.663,
+        "w": 0.372,
+        "h": 0.079,
+        "label": "Save Product"
+      },
+      "t": 14,
+      "note": null
+    },
+    {
+      "name": "success",
+      "src": "assets/screenshots/sample-auto-demo/09-success.png",
+      "url": "localhost:8090/dashboard.html#added",
+      "title": "StockWise – Dashboard",
+      "highlight": {
+        "x": 0.218,
+        "y": 0.027,
+        "w": 0.765,
+        "h": 0.07,
+        "label": "Success!"
+      },
+      "t": 15.6,
+      "note": null
+    }
+  ]
+}

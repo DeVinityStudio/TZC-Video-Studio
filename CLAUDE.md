@@ -1,0 +1,34 @@
+# TZC Video Studio: AI video workspace (Taglish, faceless chibi videos)
+
+Workspace para gumawa ng videos gamit ang prompt: system demos (hal. capstone projects), tutorials, programming lessons, business ads, at iba pa. Dalawang chibi characters ang nag-uusap, may Taglish voice over, captions, at screenshots, screen recordings, o product visuals.
+
+## Folder map
+- `sources/`: mga project folder ng user (hal. capstone system). Babasahin at patatakbuhin para sa auto-demo.
+- `projects/<slug>/`: isang folder kada video: `brief.md`, `assets/`, `references/`, `demo-flow.json`, `captures.json`, `script.json`. Template: `projects/_template/`.
+- `characters/<id>/`: reusable characters (`character.json` + optional PNGs).
+- `public/assets/`: shared screenshots, recordings, at music. Ang `public/projects/` at `public/characters/` ay generated.
+- `src/`: video engine (Remotion/React). `scripts/`: TTS, auto-demo, characters, at render.
+- `out/`: final MP4s at stills.
+
+## Pipeline
+brief → (auto-demo: `npm run capture`) → `script.json` → `npm run voice -- <slug>` → `npm run render -- <slug>`
+
+## Skills (laging gamitin ang tamang skill)
+- **new-video**: entry point para sa kahit anong video request. May presets: system-demo, tutorial, programming-lesson, business-ad.
+- **auto-demo**: patakbuhin ang project sa `sources/` at i-record ang demo nang may automatic highlights.
+- **write-taglish-script**: style guide at schema ng script.json (lahat ng visual types).
+- **create-character**: character mula sa description o reference (SVG, AI art, o sariling drawings).
+- **voice-over**: TTS providers, sariling boses (ElevenLabs clone), at pronunciation.
+- **render-video**: preview, render, stills, at troubleshooting.
+- **studio-setup**: install, settings, at theme.
+- **add-template**: bagong visual o scene type.
+
+## Rules
+- Main language ng dialogue ay **Tagalog**. Panatilihing English ang UI labels at technical terms (naka-`*asterisk*`) at ipaliwanag sa Tagalog.
+- Mag-interview muna nang maikli: itanong lang ang kulang sa brief.
+- **Ipakita ang script bago gumastos** (ElevenLabs, AI image generation). Sabihin kung may bayad ang isang hakbang.
+- Laging TINGNAN ang screenshots at references (Read tool), at mag-render at tumingin ng stills (`npm run still -- <slug> auto`) bago sabihing tapos na.
+- Magtanong bago mag-install ng malalaking bagay, gumalaw ng database, o magpatakbo ng project ng user.
+- Huwag i-print, i-commit, o i-share ang `.env`. Sample at test data lang sa demos; walang totoong personal info.
+- Voice cloning: boses lang ng user o ng taong pumayag. Characters: original lang, walang kopya ng copyrighted characters.
+- Windows-friendly: gamitin ang `npm run ...` commands (cross-platform). Iwasan ang inline JSON sa command line.

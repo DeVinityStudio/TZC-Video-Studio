@@ -1,0 +1,60 @@
+"""Shared helpers for the studio scripts."""
+import json, os, shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PUBLIC = ROOT / "public"
+CHAR_DIR = ROOT / "characters"
+CONFIG = ROOT / "studio.config.json"
+
+
+def load_env():
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            if "=" in line and not line.strip().startswith("#"):
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+def load_config():
+    return json.loads(CONFIG.read_text(encoding="utf-8"))
+
+
+def save_json(path: Path, data):
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def load_characters():
+    """Character library: characters/<id>/character.json"""
+    chars = {}
+    for f in sorted(CHAR_DIR.glob("*/character.json")):
+        chars[f.parent.name] = json.loads(f.read_text(encoding="utf-8"))
+    return chars
+
+
+def save_character(cid, data):
+    (CHAR_DIR / cid).mkdir(parents=True, exist_ok=True)
+    save_json(CHAR_DIR / cid / "character.json", data)
+
+
+def sync_character(cid, info):
+    """Copy a character's art into public/ so the video engine can load it.
+    Returns the info dict with image paths rewritten relative to public/."""
+    out = dict(info)
+    dst = PUBLIC / "characters" / cid
+    dst.mkdir(parents=True, exist_ok=True)
+    imgs = info.get("images") or None
+    if imgs:
+        new = {}
+        for k, rel in imgs.items():
+            if not rel:
+                continue
+            src = CHAR_DIR / cid / rel
+            if not src.exists():
+                raise SystemExit(f"Walang file: characters/{cid}/{rel}")
+            shutil.copy2(src, dst / src.name)
+            new[k] = f"characters/{cid}/{src.name}"
+        out["images"] = new or None
+    save_json(dst / "character.json", out)
+    return out

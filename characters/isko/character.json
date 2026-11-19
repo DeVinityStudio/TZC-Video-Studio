@@ -1,0 +1,23 @@
+{
+  "name": "Isko",
+  "role": "Graduating student na nagpe-present ng capstone. Proud, medyo kinakabahan pero confident.",
+  "color": "#0EA5E9",
+  "side": "left",
+  "voices": {
+    "edge": "fil-PH-AngeloNeural",
+    "gtts": "tl@1.0",
+    "elevenlabs": ""
+  },
+  "voiceSource": "library",
+  "look": {
+    "skin": "#F2C9A0",
+    "hair": "#1F1A17",
+    "hairStyle": "spiky",
+    "outfit": "uniform",
+    "outfitColor": "#0EA5E9",
+    "glasses": "round",
+    "hat": "graduation",
+    "accessory": "none"
+  },
+  "images": null
+}

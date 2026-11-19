@@ -1,0 +1,50 @@
+{
+  "title": "Paano gamitin ang StockWise",
+  "format": "horizontal",
+  "scenes": [
+    {
+      "visual": {"type": "title", "emoji": "📦", "title": "StockWise", "subtitle": "Inventory System Tutorial"},
+      "lines": [
+        {"who": "pixie", "text": "Kuya Kodi! Ang gulo ng inventory namin sa store, puro papel at Excel pa!", "emotion": "surprised"},
+        {"who": "kodi", "text": "Ayan, perfect timing! Ipapakita ko sa'yo ang *StockWise*, isang *Inventory Management System*.", "emotion": "happy"}
+      ]
+    },
+    {
+      "visual": {"type": "screenshot", "src": "assets/screenshots/sample/login.png", "url": "stockwise.app/login", "zoom": 1.35},
+      "lines": [
+        {"who": "kodi", "text": "Una, pupunta tayo sa *Login* page. Dito mo ilalagay ang *Email Address* mo.", "highlight": {"x": 0.31, "y": 0.385, "w": 0.375, "h": 0.1, "label": "Email Address"}},
+        {"who": "pixie", "text": "Tapos 'yung *Password* sa ilalim, tama?", "emotion": "thinking", "highlight": {"x": 0.31, "y": 0.5, "w": 0.375, "h": 0.1, "label": "Password"}},
+        {"who": "kodi", "text": "Tama! At kung nakalimutan mo, i-click mo lang ang *Forgot Password* para makapag-reset.", "highlight": {"x": 0.585, "y": 0.598, "w": 0.1, "h": 0.04, "label": "Forgot Password?"}},
+        {"who": "kodi", "text": "Pag okay na, pindutin ang *Sign In* button.", "highlight": {"x": 0.31, "y": 0.65, "w": 0.375, "h": 0.077, "label": "Sign In"}}
+      ]
+    },
+    {
+      "visual": {"type": "screenshot", "src": "assets/screenshots/sample/dashboard.png", "url": "stockwise.app/dashboard", "zoom": 1.25},
+      "lines": [
+        {"who": "pixie", "text": "Wow, ang linis! Ano 'tong nasa itaas?", "emotion": "excited"},
+        {"who": "kodi", "text": "'Yan ang *Dashboard*. Makikita mo agad ang *Total Products*, ilan ang *Low Stock*, at ang *Total Value* ng paninda mo.", "highlight": {"x": 0.22, "y": 0.11, "w": 0.762, "h": 0.13}},
+        {"who": "kodi", "text": "Sa baba naman ang *Low Stock Alerts*. Ito 'yung mga produktong paubos na, kaya alam mo agad kung ano ang dapat i-restock.", "highlight": {"x": 0.22, "y": 0.258, "w": 0.762, "h": 0.262}},
+        {"who": "kodi", "text": "At para magdagdag ng bagong produkto, i-click lang ang *Add Product*.", "highlight": {"x": 0.868, "y": 0.03, "w": 0.114, "h": 0.063, "label": "+ Add Product"}}
+      ]
+    },
+    {
+      "visual": {"type": "flow", "title": "Paano ito gumagana?", "nodes": ["Mag-benta o mag-restock", "Auto-update ang Stock", "Check kung mababa na", "Lalabas sa Low Stock Alerts"]},
+      "lines": [
+        {"who": "pixie", "text": "Pero Kuya, paano nito nalalaman kung paubos na?", "emotion": "thinking"},
+        {"who": "kodi", "text": "Simple lang. Tuwing may benta o restock, ina-update ng system ang *stock count*.", "step": 1},
+        {"who": "kodi", "text": "Tapos chine-check nito kung mas mababa na sa *reorder level* na sinet mo.", "step": 2},
+        {"who": "kodi", "text": "Kapag oo, automatic itong lalabas sa *Low Stock Alerts*. Wala ka nang manual na bibilangin!", "emotion": "happy", "step": 3}
+      ]
+    },
+    {
+      "visual": {"type": "steps", "title": "Recap", "steps": ["Mag-login gamit ang email", "Tingnan ang Dashboard", "Bantayan ang Low Stock Alerts", "Mag-Add Product kung kailangan"]},
+      "lines": [
+        {"who": "kodi", "text": "Recap tayo: mag-login gamit ang email mo,"},
+        {"who": "kodi", "text": "tingnan ang *Dashboard* para sa overview,"},
+        {"who": "kodi", "text": "bantayan ang *Low Stock Alerts*,"},
+        {"who": "kodi", "text": "at gamitin ang *Add Product* kapag may bagong paninda."},
+        {"who": "pixie", "text": "Ang dali pala! Salamat, Kuya Kodi! Follow kayo para sa next tutorial!", "emotion": "happy"}
+      ]
+    }
+  ]
+}

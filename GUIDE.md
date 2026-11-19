@@ -1,0 +1,84 @@
+# 📖 GUIDE: Paano gamitin ang TZC Video Studio
+
+## Part 1: Unang beses (isang beses lang)
+
+### 1. I-install ang requirements
+| Kailangan | Saan kukunin |
+|---|---|
+| **Node.js** (LTS) | https://nodejs.org |
+| **Python 3** | https://www.python.org/downloads/ → sa installer, **i-check ang "Add python.exe to PATH"** |
+| **ffmpeg** | Buksan ang terminal at i-type: `winget install Gyan.FFmpeg` |
+| **VS Code + Claude Code extension** | Para sa programmers. Para sa iba, puwede ang Claude desktop app. |
+
+Pagkatapos mag-install, **isara at buksan ulit ang VS Code** para makita ang mga bagong install.
+
+### 2. Buksan ang folder
+VS Code → **File → Open Folder** → `TZC-Video-Studio`
+
+### 3. Ipa-setup kay Claude
+Buksan ang Claude Code panel at i-paste:
+> Unang beses kong gagamitin ang studio na ito. Basahin ang CLAUDE.md at GUIDE.md, tapos i-setup mo: npm install, npx playwright install chromium, pip install -r requirements.txt, at npm run check. Ayusin ang anumang kulang. Pagkatapos, gawin ang sample: npm run make -- sample-business-ad --preview, at sabihin sa akin kung may boses at maayos ang video.
+
+Kung gusto mong pumili ng boses o character art: patakbuhin ang `npm run setup` sa terminal, o sabihin kay Claude: *"I-setup natin ang boses at characters."*
+
+---
+
+## Part 2: Gumawa ng video ng system (hal. E-LIKAS)
+
+### 1. Ilagay ang project
+Kopyahin ang buong folder ng system sa `sources/`:
+```
+TZC-Video-Studio/sources/E-LIKAS CAPSTONE PROJECT/
+```
+
+### 2. Mag-prompt
+> Gawa tayo ng system demo video ng E-LIKAS (nasa sources/E-LIKAS CAPSTONE PROJECT) para sa capstone defense namin. Horizontal, mga 3 minutes.
+
+### 3. Ito ang gagawin ni Claude (at itatanong niya)
+1. **Babasahin ang code** at ililista ang features: "Ito ang nakita ko: login, report, map... Alin ang ipapakita?"
+2. **Itatanong kung paano patakbuhin:** database (XAMPP/MySQL), `.env`, at **test account**. Ihanda ang mga ito.
+3. **Patatakbuhin ang system** at ire-record ang demo (auto-demo): mga screenshot, video, at automatic na highlights.
+4. **Isusulat ang Taglish script** at ipapakita sa'yo. Dito ka mag-edit o mag-request ng pagbabago.
+5. **Voice over + render** → `out/<project>.mp4`
+
+💡 Kung mobile app ang system o hindi mapatakbo: mag-screen record ka sa phone o emulator, at ilagay sa `projects/<slug>/assets/`. Gagamitin iyon ni Claude.
+
+---
+
+## Part 3: Ibang klase ng video (prompt lang)
+
+| Gusto mo | Halimbawang prompt |
+|---|---|
+| Business ad | *"Gawa ng 30s TikTok ad para sa bakery ko na 'Tinapay ni Lola'. Pandesal ₱5, delivery sa Marikina. Nasa projects/lola-ad/assets ang logo."* |
+| Tutorial | *"Tutorial kung paano mag-reset ng password sa system namin."* |
+| Programming lesson | *"Lesson tungkol sa SQL JOIN para sa 2nd year IT students."* |
+| May gustong gayahin | Ilagay ang reference (picture o video) sa `projects/<slug>/references/` at sabihin: *"Gayahin ang style nito."* |
+
+Hindi mo kailangang kumpletuhin ang lahat. Si Claude ang magtatanong ng kulang.
+
+---
+
+## Part 4: Characters
+- **Gamitin ang meron:** `kodi` (teacher), `pixie` (curious learner), `isko` (graduating student).
+- **Gumawa ng bago mula sa description:** *"Gawa ng bagong character: si Maya, babaeng nurse, mahabang buhok, naka-blue na uniform."*
+- **Mula sa picture:** ilagay ang picture sa `characters/refs/` at sabihin: *"Gawin mong chibi character ito."* (Sarili mong picture o drawing lang, at walang kopya ng sikat na anime o cartoon characters.)
+- **Mas magandang art (AI):** kailangan ng OpenAI o Gemini API key. Sabihin kay Claude: *"Gamitin natin ang AI art para sa characters."*
+
+## Part 5: Boses
+| Option | Presyo | Paano |
+|---|---|---|
+| Edge TTS (Tagalog) | Libre | Default na |
+| Google TTS | Libre | *"Gamitin ang gtts"* |
+| ElevenLabs | Bayad | Ilagay ang API key sa `.env` (`ELEVENLABS_API_KEY=...`) |
+| **Sarili mong boses** | ElevenLabs paid | Mga recording (1–3 min) sa `voice-samples/<character>/`, tapos *"I-clone ang boses ko para kay kodi"* |
+
+## Part 6: Kapag may problema
+Sabihin lang kay Claude ang error. Mga karaniwang problema:
+- `python not found`: i-install ulit ang Python at i-check ang "Add to PATH", tapos i-restart ang VS Code.
+- `ffmpeg not found`: `winget install Gyan.FFmpeg`, tapos i-restart ang VS Code.
+- Walang boses: kailangan ng internet ang Edge TTS. Subukan ang `npm run check`.
+- Mali ang highlight: *"Ayusin ang highlight sa scene 3, dapat sa Submit button."*
+
+## Mga file na HUWAG i-share
+- `.env` (API keys mo)
+- `sources/` (code ng project mo, maliban kung gusto mo)

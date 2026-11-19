@@ -1,0 +1,201 @@
+{
+  "title": "StockWise: Paano mag-Add Product",
+  "format": "vertical",
+  "scenes": [
+    {
+      "visual": {
+        "type": "title",
+        "title": "StockWise: Paano mag-Add Product",
+        "subtitle": "System Demo"
+      },
+      "lines": [
+        {
+          "who": "pixie",
+          "text": "TODO: hook"
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "screenshot",
+        "src": "assets/screenshots/sample-auto-demo/01-login-page.png",
+        "url": "localhost:8090/index.html",
+        "zoom": 1.6
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "TODO: ipaliwanag ang login-page"
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "screenshot",
+        "src": "assets/screenshots/sample-auto-demo/02-email.png",
+        "url": "localhost:8090/index.html",
+        "zoom": 1.6
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "TODO: ipaliwanag ang email (*Email Address*)",
+          "highlight": {
+            "x": 0.314,
+            "y": 0.418,
+            "w": 0.372,
+            "h": 0.077,
+            "label": "Email Address"
+          }
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "screenshot",
+        "src": "assets/screenshots/sample-auto-demo/03-sign-in.png",
+        "url": "localhost:8090/index.html",
+        "zoom": 1.6
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "TODO: ipaliwanag ang sign-in (*Sign In*)",
+          "highlight": {
+            "x": 0.314,
+            "y": 0.621,
+            "w": 0.372,
+            "h": 0.079,
+            "label": "Sign In"
+          }
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "screenshot",
+        "src": "assets/screenshots/sample-auto-demo/04-dashboard.png",
+        "url": "localhost:8090/dashboard.html",
+        "zoom": 1.6
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "TODO: ipaliwanag ang dashboard (*Overview*)",
+          "highlight": {
+            "x": 0.218,
+            "y": 0.109,
+            "w": 0.765,
+            "h": 0.133,
+            "label": "Overview"
+          }
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "screenshot",
+        "src": "assets/screenshots/sample-auto-demo/05-add-product-button.png",
+        "url": "localhost:8090/dashboard.html",
+        "zoom": 1.6
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "TODO: ipaliwanag ang add-product-button (*+ Add Product*)",
+          "highlight": {
+            "x": 0.866,
+            "y": 0.027,
+            "w": 0.117,
+            "h": 0.069,
+            "label": "+ Add Product"
+          }
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "screenshot",
+        "src": "assets/screenshots/sample-auto-demo/06-product-name.png",
+        "url": "localhost:8090/add-product.html",
+        "zoom": 1.6
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "TODO: ipaliwanag ang product-name (*Product Name*)",
+          "highlight": {
+            "x": 0.314,
+            "y": 0.347,
+            "w": 0.372,
+            "h": 0.077,
+            "label": "Product Name"
+          }
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "screenshot",
+        "src": "assets/screenshots/sample-auto-demo/07-category.png",
+        "url": "localhost:8090/add-product.html",
+        "zoom": 1.6
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "TODO: ipaliwanag ang category (*Category*)",
+          "highlight": {
+            "x": 0.314,
+            "y": 0.572,
+            "w": 0.372,
+            "h": 0.078,
+            "label": "Category"
+          }
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "screenshot",
+        "src": "assets/screenshots/sample-auto-demo/08-save.png",
+        "url": "localhost:8090/add-product.html",
+        "zoom": 1.6
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "TODO: ipaliwanag ang save (*Save Product*)",
+          "highlight": {
+            "x": 0.314,
+            "y": 0.663,
+            "w": 0.372,
+            "h": 0.079,
+            "label": "Save Product"
+          }
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "screenshot",
+        "src": "assets/screenshots/sample-auto-demo/09-success.png",
+        "url": "localhost:8090/dashboard.html#added",
+        "zoom": 1.6
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "TODO: ipaliwanag ang success (*Success!*)",
+          "highlight": {
+            "x": 0.218,
+            "y": 0.027,
+            "w": 0.765,
+            "h": 0.07,
+            "label": "Success!"
+          }
+        }
+      ]
+    }
+  ]
+}

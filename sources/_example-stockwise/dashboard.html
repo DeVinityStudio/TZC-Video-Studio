@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>StockWise – Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="layout"><nav class="side"><div class="brand" style="color:#fff;font-size:26px;margin-bottom:30px">📦 StockWise</div>
+<a class="active" href="dashboard.html">🏠 Dashboard</a><a href="#">📋 Products</a><a href="#">📊 Reports</a></nav>
+<main class="main"><div id="toast"></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><h1 style="margin:0">Dashboard</h1><a id="add-product" class="btn" href="add-product.html">+ Add Product</a></div>
+<div class="row" id="stats"><div class="stat"><span class="muted">Total Products</span><b>1,248</b></div><div class="stat" id="low-stock-card"><span class="muted">Low Stock</span><b style="color:#DC2626">17</b></div><div class="stat"><span class="muted">Total Value</span><b>₱842,300</b></div></div>
+<div class="panel" id="alerts"><b style="font-size:20px">⚠️ Low Stock Alerts</b><table><tr class="muted"><th>Product</th><th>SKU</th><th>Stock</th></tr>
+<tr><td>Bond Paper A4</td><td>BP-001</td><td>12</td></tr><tr><td>Ballpen Black</td><td>BB-014</td><td>5</td></tr></table></div></main></div>
+<script>if(location.hash==='#added'){document.getElementById('toast').innerHTML='<div class="toast" id="success">✅ Product added successfully!</div>'}</script></body></html>

@@ -1,0 +1,57 @@
+---
+name: auto-demo
+description: Patakbuhin ang isang project na nasa sources/ (capstone, web system, app), i-click ang features gamit ang Playwright, at awtomatikong kumuha ng screen recording + screenshots + highlight coordinates para sa video. Use when the user put a project folder in sources/ or asks Claude to "i-run/i-demo/i-play ang system" for a video.
+---
+
+# Auto-demo
+
+## 1. Kilalanin ang project
+```bash
+npm run detect -- "<folder sa sources/>"
+```
+Basahin din ang README, routes o pages, at ang database schema para malaman ang **features** at ang **tamang flow**. Gumawa ng maikling listahan ng features at ipakita sa user: "Ito ang mga nakita ko. Alin ang ipapakita natin?"
+
+## 2. Patakbuhin
+- Sundin ang mga mungkahing `run` command ng detector. **Magtanong bago mag-install ng malalaking bagay o bago gumalaw sa database ng user.**
+- Kailangan kadalasan: `.env`, database (XAMPP/MySQL import ng `.sql`), at isang **test account**. Hingin ang mga ito sa user. Huwag manghula ng passwords.
+- Patakbuhin ang server sa background, tapos i-check na sumasagot ang URL.
+- **Kung hindi kayang patakbuhin** (native mobile app, kulang ang credentials o hardware): sabihin nang malinaw at hingin na lang ang screenshots o screen recordings. Puwede pa ring basahin ang code para sa script.
+
+## 3. Isulat ang demo flow → `projects/<slug>/demo-flow.json`
+```json
+{
+  "title": "E-LIKAS: Paano mag-report",
+  "format": "vertical",
+  "baseUrl": "http://localhost:8000",
+  "viewport": {"width": 1440, "height": 900},
+  "pauseMs": 700,
+  "steps": [
+    {"goto": "/login", "shot": "login-page"},
+    {"fill": "#email", "value": "demo@test.com", "label": "Email", "shot": "email"},
+    {"fill": "#password", "value": "demo123"},
+    {"click": "button[type=submit]", "label": "Login", "shot": "login-button"},
+    {"waitFor": "text=Dashboard", "shot": "dashboard", "highlight": ".summary-cards", "label": "Summary"}
+  ]
+}
+```
+- Actions: `goto`, `click`, `fill`/`type` (+`value`), `select` (+`value`), `check`, `hover`, `press`, `scroll` (pixels), `waitFor` (selector), `wait` (ms).
+- `shot`: pangalan ng screenshot. Sa `click`, kinukuha ito **bago** i-click para kita ang button. Sa iba, **pagkatapos**.
+- `label`: lalabas sa highlight. `highlight`: ibang selector na iha-highlight imbes na ang target.
+- Selectors: unahin ang `#id`, `[name=...]`, `text=...`, o `button:has-text('Save')`. Kunin ang mga ito mula sa source code (HTML, Blade, JSX).
+- Para sa mobile-first na system: `"viewport": {"width": 430, "height": 932}` (bagay sa vertical video, mas malaki ang UI).
+
+## 4. I-record
+```bash
+npm run capture -- <slug> --draft      # --headed para makita habang tumatakbo
+```
+Output: `public/assets/screenshots/<slug>/*.png`, `public/assets/recordings/<slug>/demo.webm`, `projects/<slug>/captures.json` (src, url, **highlight coordinates**, at `t` = segundo sa recording), at `script.draft.json`.
+Kapag nag-fail: tingnan ang `public/assets/screenshots/<slug>/_error.png`, ayusin ang selector, at ulitin.
+
+## 5. Gawing script
+- TINGNAN ang screenshots. Kunin ang `highlight` mula sa captures.json (exact na ito, huwag nang hulaan).
+- Mga screenshot scene na may highlight kada linya = malinaw na tutorial.
+- Para sa tuloy-tuloy na galaw (typing, page transition): `{"type": "video", "src": "<captures.video>", "startFrom": <t × 30>}`.
+- Sundin ang **write-taglish-script** at ang preset.
+
+## Privacy
+Sample o test data lang. Kung may lumabas na totoong pangalan, number, o address sa screen, sabihin sa user bago gamitin.

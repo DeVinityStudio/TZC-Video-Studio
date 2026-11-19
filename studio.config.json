@@ -1,0 +1,64 @@
+{
+  "tts": {
+    "provider": "auto",
+    "_provider_options": "auto = ElevenLabs kung may ELEVENLABS_API_KEY at voice IDs, kung wala Edge TTS. Iba pang choices: 'edge' (libre, natural na Tagalog), 'gtts' (libre, Google, medyo robotic), 'elevenlabs' (bayad, pinaka-natural, puwede ang sarili mong boses), 'silent' (pang-test).",
+    "edge": {
+      "rate": "+5%",
+      "volume": "+0%"
+    },
+    "elevenlabs": {
+      "model": "eleven_multilingual_v2",
+      "apiKeyEnv": "ELEVENLABS_API_KEY",
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.35
+    },
+    "gtts": {
+      "speed": 1.15
+    }
+  },
+  "video": {
+    "fps": 30,
+    "defaultFormat": "vertical",
+    "gapAfterLineSec": 0.25,
+    "gapAfterSceneSec": 0.45,
+    "theme": {
+      "background": "#1E1B4B",
+      "panel": "#ffffff",
+      "accent": "#FFD43B",
+      "text": "#ffffff"
+    },
+    "watermark": null,
+    "music": null,
+    "musicVolume": 0.07
+  },
+  "pronunciation": {
+    "_note": "Palitan ang spelling para mabigkas nang tama ng Tagalog voice. Case-sensitive, buong salita lang. Ang caption ay HINDI nagbabago.",
+    "SQL": "es-kyu-el",
+    "API": "ey-pi-ay",
+    "UI": "yu-ay",
+    "URL": "yu-ar-el",
+    "CRUD": "krad",
+    "JSON": "jey-son",
+    "OTP": "o-ti-pi",
+    "PDF": "pi-di-ef"
+  },
+  "imageGen": {
+    "provider": "none",
+    "_provider_options": "none = SVG chibi lang (libre). openai o gemini = AI-generated na character art mula sa description/reference (kailangan ng API key sa .env).",
+    "openai": {
+      "model": "gpt-image-1",
+      "apiKeyEnv": "OPENAI_API_KEY",
+      "quality": "medium"
+    },
+    "gemini": {
+      "model": "gemini-2.5-flash-image",
+      "apiKeyEnv": "GEMINI_API_KEY"
+    },
+    "style": "cute chibi anime style, big head small body, clean thick outlines, flat cel shading, soft colors, front-facing 3/4 view facing right, upper body visible, full head"
+  },
+  "defaultCast": {
+    "teacher": "kodi",
+    "learner": "pixie"
+  }
+}

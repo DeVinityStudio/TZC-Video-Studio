@@ -1,0 +1,19 @@
+{
+  "title": "StockWise: Paano mag-Add Product",
+  "format": "vertical",
+  "baseUrl": "http://localhost:8090",
+  "viewport": {"width": 1440, "height": 900},
+  "steps": [
+    {"goto": "/index.html", "shot": "login-page"},
+    {"fill": "#email", "value": "admin@stockwise.com", "label": "Email Address", "shot": "email"},
+    {"fill": "#password", "value": "demo123", "label": "Password"},
+    {"click": "#sign-in", "label": "Sign In", "shot": "sign-in"},
+    {"waitFor": "text=Dashboard", "shot": "dashboard", "highlight": "#stats", "label": "Overview"},
+    {"click": "#add-product", "label": "+ Add Product", "shot": "add-product-button"},
+    {"fill": "#name", "value": "Stapler Heavy Duty", "label": "Product Name", "shot": "product-name"},
+    {"fill": "#qty", "value": "50", "label": "Quantity"},
+    {"select": "#category", "value": "Office Supplies", "label": "Category", "shot": "category"},
+    {"click": "#save", "label": "Save Product", "shot": "save"},
+    {"waitFor": "#success", "shot": "success", "highlight": "#success", "label": "Success!"}
+  ]
+}

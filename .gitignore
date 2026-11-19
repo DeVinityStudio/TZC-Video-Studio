@@ -1,0 +1,15 @@
+node_modules/
+out/
+.env
+public/projects/
+public/characters/
+sources/*
+!sources/README.md
+!sources/_example-stockwise/
+voice-samples/*
+!voice-samples/README.md
+characters/refs/*
+!characters/refs/.gitkeep
+.claude/settings.local.json
+__pycache__/
+*.pyc

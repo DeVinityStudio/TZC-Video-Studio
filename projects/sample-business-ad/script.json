@@ -1,0 +1,29 @@
+{
+  "title": "Kape ni Tala",
+  "format": "vertical",
+  "theme": {"background": "#3B1F14", "accent": "#F5B041"},
+  "scenes": [
+    {
+      "visual": {"type": "logo-intro", "logo": "assets/logo.png", "name": "Kape ni Tala", "tagline": "Milk Tea & Coffee"},
+      "lines": [
+        {"who": "pixie", "text": "Kuya! Pagod ka na ba sa school at work?", "emotion": "excited"},
+        {"who": "kodi", "text": "Sobra! Kailangan ko ng pampagising.", "emotion": "surprised"}
+      ]
+    },
+    {
+      "visual": {"type": "product", "image": "assets/milktea.png", "name": "Brown Sugar Milk Tea", "price": "₱79", "oldPrice": "₱99", "tagline": "Bagong flavor, sulit na presyo!", "badges": ["Fresh pearls", "Less sugar option", "Large size"]},
+      "lines": [
+        {"who": "pixie", "text": "Try mo 'yung bagong *Brown Sugar Milk Tea* ng Kape ni Tala!", "emotion": "happy"},
+        {"who": "pixie", "text": "Fresh ang pearls, puwedeng *less sugar*, at large size pa!"},
+        {"who": "kodi", "text": "Teka, seventy-nine pesos lang? Dati ninety-nine 'to ah!", "emotion": "surprised"}
+      ]
+    },
+    {
+      "visual": {"type": "cta", "headline": "Order na!", "sub": "Promo hanggang katapusan ng buwan", "contacts": [{"icon": "📘", "text": "Kape ni Tala"}, {"icon": "📞", "text": "0917 123 4567"}, {"icon": "📍", "text": "Brgy. San Roque, Marikina"}], "button": "Message us!"},
+      "lines": [
+        {"who": "pixie", "text": "Message lang kayo sa *Facebook page* o tumawag, puwede ring pick-up!"},
+        {"who": "kodi", "text": "Tara na, bago maubos ang promo!", "emotion": "happy"}
+      ]
+    }
+  ]
+}

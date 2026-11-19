@@ -1,0 +1,32 @@
+{
+  "name": "tzc-video-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Faceless chibi explainer video factory (Taglish voice over) powered by Remotion + Claude Code skills",
+  "scripts": {
+    "setup": "node scripts/py.mjs scripts/setup.py",
+    "studio": "remotion studio",
+    "voice": "node scripts/py.mjs scripts/tts.py",
+    "render": "node scripts/render.mjs",
+    "make": "node scripts/make.mjs",
+    "clone-voice": "node scripts/py.mjs scripts/clone_voice.py",
+    "character": "node scripts/py.mjs scripts/characters.py",
+    "gen-character": "node scripts/py.mjs scripts/gen_character.py",
+    "detect": "node scripts/py.mjs scripts/detect_stack.py",
+    "capture": "node scripts/demo_capture.mjs",
+    "check": "node scripts/check.mjs",
+    "still": "node scripts/still.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "@remotion/media-utils": "4.0.545",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3",
+    "playwright": "1.63.0"
+  }
+}

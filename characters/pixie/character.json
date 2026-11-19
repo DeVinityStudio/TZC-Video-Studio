@@ -1,0 +1,24 @@
+{
+  "name": "Pixie",
+  "role": "Curious learner. Masigla, nagtatanong ng mga tanong na nasa isip ng viewer.",
+  "color": "#EC4899",
+  "side": "right",
+  "voices": {
+    "edge": "fil-PH-BlessicaNeural",
+    "gtts": "tl@1.18",
+    "elevenlabs": ""
+  },
+  "images": null,
+  "voiceSource": "library",
+  "look": {
+    "skin": "#FFE3CC",
+    "hair": "#7C3AED",
+    "hairStyle": "twintails",
+    "outfit": "tshirt",
+    "outfitColor": "#EC4899",
+    "glasses": "none",
+    "hat": "none",
+    "accessory": "bow",
+    "accessoryColor": "#FACC15"
+  }
+}

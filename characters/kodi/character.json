@@ -1,0 +1,24 @@
+{
+  "name": "Kuya Kodi",
+  "role": "Teacher. Kalmado, malinaw magpaliwanag, mahilig sa analogies.",
+  "color": "#3B82F6",
+  "side": "left",
+  "voices": {
+    "edge": "fil-PH-AngeloNeural",
+    "gtts": "tl@0.88",
+    "elevenlabs": ""
+  },
+  "images": null,
+  "voiceSource": "library",
+  "look": {
+    "skin": "#FFE3CC",
+    "hair": "#2B2140",
+    "hairStyle": "short",
+    "outfit": "hoodie",
+    "outfitColor": "#3B82F6",
+    "glasses": "none",
+    "hat": "none",
+    "accessory": "headphones",
+    "accessoryColor": "#1E40AF"
+  }
+}

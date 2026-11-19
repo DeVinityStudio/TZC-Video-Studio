@@ -1,0 +1,41 @@
+{
+  "title": "StockWise: Paano mag-Add Product",
+  "format": "vertical",
+  "cast": {"kodi": "left", "isko": "right"},
+  "scenes": [
+    {
+      "visual": {"type": "title", "emoji": "📦", "title": "Paano mag-Add Product", "subtitle": "StockWise Tutorial"},
+      "lines": [
+        {"who": "isko", "text": "Kuya, first day ko sa store. Paano ba magdagdag ng bagong product sa system?", "emotion": "thinking"},
+        {"who": "kodi", "text": "Madali lang 'yan! Sundan mo ako.", "emotion": "happy"}
+      ]
+    },
+    {
+      "visual": {"type": "video", "src": "assets/recordings/sample-auto-demo/demo.webm", "url": "localhost:8090", "startFrom": 15},
+      "lines": [
+        {"who": "kodi", "text": "Una, mag-login gamit ang *Email Address* at *Password* mo, tapos i-click ang *Sign In*."}
+      ]
+    },
+    {
+      "visual": {"type": "screenshot", "src": "assets/screenshots/sample-auto-demo/04-dashboard.png", "url": "localhost:8090/dashboard.html", "zoom": 1.6},
+      "lines": [
+        {"who": "kodi", "text": "Ito ang *Dashboard*. Dito mo makikita ang overview ng inventory.", "highlight": {"x": 0.218, "y": 0.109, "w": 0.765, "h": 0.133, "label": "Overview"}},
+        {"who": "kodi", "text": "Para magdagdag, i-click ang *Add Product* sa kanang itaas.", "highlight": {"x": 0.866, "y": 0.027, "w": 0.117, "h": 0.069, "label": "+ Add Product"}}
+      ]
+    },
+    {
+      "visual": {"type": "screenshot", "src": "assets/screenshots/sample-auto-demo/07-category.png", "url": "localhost:8090/add-product.html", "zoom": 1.7},
+      "lines": [
+        {"who": "kodi", "text": "I-type ang *Product Name*, ilang piraso sa *Quantity*, at piliin ang *Category*.", "highlight": {"x": 0.314, "y": 0.26, "w": 0.372, "h": 0.4}},
+        {"who": "isko", "text": "Tapos i-click ko na 'yung *Save Product*?", "highlight": {"x": 0.314, "y": 0.663, "w": 0.372, "h": 0.079, "label": "Save Product"}}
+      ]
+    },
+    {
+      "visual": {"type": "screenshot", "src": "assets/screenshots/sample-auto-demo/09-success.png", "url": "localhost:8090/dashboard.html", "zoom": 1.5},
+      "lines": [
+        {"who": "kodi", "text": "Tama! Kapag lumabas ang *Product added successfully*, naka-save na.", "emotion": "happy", "highlight": {"x": 0.218, "y": 0.027, "w": 0.765, "h": 0.07, "label": "Success!"}},
+        {"who": "isko", "text": "Ang dali lang pala! Salamat, Kuya!", "emotion": "excited"}
+      ]
+    }
+  ]
+}
