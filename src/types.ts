@@ -37,6 +37,8 @@ export type TimelineLine = {
 
 export type TimelineScene = {
   visual: Visual;
+  background?: string; // optional image behind this scene (path in public/), or 'none'
+  backgroundDim?: number; // darken more (or less) for this scene, e.g. 0.55 for text-heavy CTA
   startFrame: number;
   durationInFrames: number;
   lines: TimelineLine[];
@@ -62,6 +64,8 @@ export type Timeline = {
   music?: string | null;
   musicVolume?: number;
   watermark?: string | null;
+  background?: string | null; // optional image behind the whole video (scenes can override)
+  backgroundDim?: number; // darken the background so captions stay readable (default 0.35)
   sfx?: boolean; // click / scroll / whoosh sound effects (default on)
   sfxVolume?: number;
   characters: Record<string, CharacterInfo>;

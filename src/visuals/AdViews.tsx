@@ -33,7 +33,7 @@ export const ProductView: React.FC<{
         {image ? (
           <Img src={staticFile(image)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.45))'}} />
         ) : (
-          <div style={{position: 'absolute', inset: '15%', borderRadius: 40, background: '#ffffff22', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 140}}>🛍️</div>
+          <ProductPlaceholder accent={accent} />
         )}
         {price && (
           <div style={{position: 'absolute', right: -10, top: 10, background: accent, color: '#111', borderRadius: 999, width: imgBox * 0.34, height: imgBox * 0.34, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontWeight: 900, transform: `scale(${c}) rotate(${interpolate(c, [0, 1], [-40, 12])}deg)`, boxShadow: '0 12px 30px rgba(0,0,0,.35)'}}>
@@ -59,6 +59,18 @@ export const ProductView: React.FC<{
   );
 };
 
+// Drawn placeholder (shopping bag) used only when no product image is given.
+const ProductPlaceholder: React.FC<{accent: string}> = ({accent}) => (
+  <svg viewBox="0 0 200 200" style={{position: 'absolute', inset: '12%', width: '76%', height: '76%', filter: 'drop-shadow(0 24px 30px rgba(0,0,0,.4))'}}>
+    <path d="M70 62 Q70 30 100 30 Q130 30 130 62" fill="none" stroke="#3B2A20" strokeWidth="9" strokeLinecap="round" />
+    <path d="M40 60 H160 L150 172 Q149 180 141 180 H59 Q51 180 50 172 Z" fill={accent} stroke="#3B2A20" strokeWidth="7" strokeLinejoin="round" />
+    <path d="M58 72 H142 L136 160 H64 Z" fill="#ffffff" opacity=".18" />
+    <circle cx="80" cy="76" r="6" fill="#3B2A20" />
+    <circle cx="120" cy="76" r="6" fill="#3B2A20" />
+    <path d="M86 118 Q100 132 114 118" fill="none" stroke="#3B2A20" strokeWidth="6" strokeLinecap="round" />
+  </svg>
+);
+
 // hook-free spring for list items
 const useInSafe = (frame: number, delay: number) => Math.min(1, Math.max(0, (frame - delay) / 10));
 
@@ -79,11 +91,11 @@ export const CtaView: React.FC<{
   return (
     <div style={{width: w, height: h, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 26, textAlign: 'center', fontFamily: 'Inter, Arial, sans-serif'}}>
       <div style={{fontSize: vertical ? 86 : 80, fontWeight: 900, color: '#fff', lineHeight: 1.05, transform: `scale(${a})`, textShadow: '0 6px 0 rgba(0,0,0,.25)', maxWidth: w * 0.95}}>{headline}</div>
-      {sub && <div style={{fontSize: vertical ? 42 : 38, color: '#ffffffdd', fontWeight: 600, opacity: a}}>{sub}</div>}
+      {sub && <div style={{fontSize: vertical ? 42 : 38, color: '#ffffffee', fontWeight: 700, opacity: a, textShadow: '0 3px 10px rgba(0,0,0,.6)'}}>{sub}</div>}
       {contacts && (
         <div style={{display: 'flex', flexDirection: 'column', gap: 14, marginTop: 10}}>
           {contacts.map((c, i) => (
-            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 16, background: '#ffffff1f', borderRadius: 18, padding: '14px 28px', color: '#fff', fontSize: vertical ? 40 : 34, fontWeight: 700, opacity: useInSafe(frame, 10 + i * 6), transform: `translateX(${(1 - useInSafe(frame, 10 + i * 6)) * -40}px)`}}>
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 16, background: 'rgba(0,0,0,.38)', backdropFilter: 'blur(6px)', border: '1px solid rgba(255,255,255,.18)', borderRadius: 18, padding: '14px 28px', color: '#fff', fontSize: vertical ? 40 : 34, fontWeight: 700, opacity: useInSafe(frame, 10 + i * 6), transform: `translateX(${(1 - useInSafe(frame, 10 + i * 6)) * -40}px)`}}>
               <span style={{fontSize: vertical ? 44 : 38}}>{c.icon ?? '•'}</span>
               {c.text}
             </div>

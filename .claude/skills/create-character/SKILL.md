@@ -46,6 +46,20 @@ npm run character -- preview <id>
 ```
 Gumagawa ito ng idle, tapos ine-edit ang idle para sa talk (bukas ang bibig) at blink, para pare-pareho ang itsura. Tinatanggal din nito ang background. **Sabihin muna sa user na may bayad ito bago patakbuhin.** Kung hindi magkapareho ang poses, ulitin o ayusin ang description.
 
+## Option D: Mascot (produkto o bagay na may mukha), libreng SVG ni Claude
+Para sa business ads: hal. pandesal, tasa ng kape, o damit na may mukha, na nagsasalita gaya nina Kodi at Pixie. Halimbawa: `characters/pandi/`.
+1. Isulat ang **tatlong SVG** sa `characters/<id>/`: `idle.svg` (nakangiti, mulat), `talk.svg` (parehong-pareho, pero **bukas ang bibig**), at `blink.svg` (parehong-pareho, pero **nakapikit**). Pinakamadali kung iisang template ang katawan at mukha lang ang nag-iiba.
+   - Style: flat, makapal na outline (`#3B2A20`), malalaking mata na may highlight, blush, maliliit na braso at paa. Tingnan ang "Walang assets?" sa **write-taglish-script**.
+   - **Masikip na `viewBox`** (hal. `26 60 460 460`) para punuin ng mascot ang box gaya ng ibang characters. Kapag maliit siya sa video, paliitin pa ang viewBox.
+2. `character.json`:
+   ```json
+   {"name": "Pandi", "role": "...", "color": "#D9964A", "side": "left",
+    "voices": {"edge": "fil-PH-AngeloNeural", "edgePitch": "+35Hz", "edgeRate": "+12%", "gtts": "tl@1.25", "elevenlabs": ""},
+    "voiceSource": "library", "images": {"idle": "idle.svg", "talk": "talk.svg", "blink": "blink.svg"}}
+   ```
+   Gamitin ang `edgePitch` at `edgeRate` para maiba ang boses sa ibang characters.
+3. `npm run character -- preview <id>`, at **TINGNAN** ang preview. Sa video, automatic ang lip-sync (`talk` kapag may boses) at ang pagkurap (`blink`). Hindi nagbabago ang mukha ayon sa `emotion` para sa image-based characters.
+
 ## Option C: Sariling drawings o art mula sa ibang tool
 ```bash
 npm run gen-character -- <id> --name "Maya" --import idle.png talk.png blink.png

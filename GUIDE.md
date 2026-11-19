@@ -63,6 +63,7 @@ Mapupunta ito sa `sources/E-LIKAS CAPSTONE PROJECT/`. Iniiwan ang mabibigat na f
 | Business ad | *"Gawa ng 30s TikTok ad para sa bakery ko na 'Tinapay ni Lola'. Pandesal ₱5, delivery sa Marikina. Nasa projects/lola-ad/assets ang logo."* |
 | Tutorial | *"Tutorial kung paano mag-reset ng password sa system namin."* |
 | Programming lesson | *"Lesson tungkol sa SQL JOIN para sa 2nd year IT students."* |
+| Walang logo o photos | *"Gawa ng ad para sa karinderya ko. Wala akong logo o litrato, ikaw na ang mag-drawing, may mascot na adobo."* Libre ang drawings ni Claude. May AI images din (may bayad), pero para sa totoong negosyo, mas mabuti ang totoong litrato. Halimbawa: `projects/sample-bakery-ad`. |
 | May gustong gayahin | Ilagay ang reference (picture o video) sa `projects/<slug>/references/` at sabihin: *"Gayahin ang style nito."* |
 
 Hindi mo kailangang kumpletuhin ang lahat. Si Claude ang magtatanong ng kulang.

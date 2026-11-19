@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <!-- Pandesal sa bilao (illustration ni Claude, sample lang) -->
+  <defs>
+    <radialGradient id="crust" cx="42%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#F3C987"/>
+      <stop offset="0.55" stop-color="#DC9A4C"/>
+      <stop offset="1" stop-color="#B56E2C"/>
+    </radialGradient>
+    <g id="roll">
+      <ellipse cx="0" cy="0" rx="92" ry="60" fill="url(#crust)" stroke="#3B2A20" stroke-width="9"/>
+      <path d="M-62 -22 Q-20 -50 40 -40" fill="none" stroke="#FBE3B0" stroke-width="12" stroke-linecap="round" opacity="0.75"/>
+      <g fill="#F8E6BF" stroke="#C88A45" stroke-width="1.5">
+        <circle cx="-48" cy="-8" r="5"/><circle cx="-20" cy="-22" r="4.5"/><circle cx="8" cy="-10" r="5"/>
+        <circle cx="34" cy="-24" r="4"/><circle cx="56" cy="-4" r="5"/><circle cx="-30" cy="12" r="4"/>
+        <circle cx="0" cy="16" r="4.5"/><circle cx="30" cy="12" r="4"/><circle cx="-62" cy="14" r="3.5"/>
+        <circle cx="62" cy="20" r="3.5"/><circle cx="16" cy="-36" r="3.5"/><circle cx="-6" cy="-40" r="3"/>
+      </g>
+    </g>
+  </defs>
+  <!-- bilao (woven tray) -->
+  <ellipse cx="256" cy="378" rx="232" ry="82" fill="#B98546" stroke="#3B2A20" stroke-width="10"/>
+  <ellipse cx="256" cy="366" rx="196" ry="62" fill="#E3BA79" stroke="#3B2A20" stroke-width="6"/>
+  <g stroke="#C79A5C" stroke-width="4" fill="none" opacity="0.9">
+    <ellipse cx="256" cy="366" rx="160" ry="48"/>
+    <ellipse cx="256" cy="366" rx="120" ry="35"/>
+    <ellipse cx="256" cy="366" rx="78" ry="22"/>
+  </g>
+  <!-- rolls -->
+  <use xlink:href="#roll" transform="translate(256 238) rotate(-4)"/>
+  <use xlink:href="#roll" transform="translate(158 300) rotate(-10) scale(0.95)"/>
+  <use xlink:href="#roll" transform="translate(356 300) rotate(9) scale(0.95)"/>
+  <use xlink:href="#roll" transform="translate(256 336) rotate(2) scale(1.02)"/>
+  <!-- steam -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.85">
+    <path d="M206 160 q-18 -26 0 -50 q18 -24 0 -50"/>
+    <path d="M262 150 q-18 -26 0 -50 q18 -24 0 -50"/>
+    <path d="M318 160 q-18 -26 0 -50 q18 -24 0 -50"/>
+  </g>
+</svg>

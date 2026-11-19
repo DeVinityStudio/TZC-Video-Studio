@@ -1,0 +1,40 @@
+{
+  "title": "Tinapay ni Lola · DEMO",
+  "format": "vertical",
+  "theme": {"background": "#4A2414", "accent": "#F2B33D"},
+  "background": "assets/bakery-front.svg",
+  "cast": {"pandi": "left", "pixie": "right"},
+  "scenes": [
+    {
+      "visual": {"type": "logo-intro", "logo": "assets/logo.svg", "name": "Tinapay ni Lola", "tagline": "Pandesal at Ensaymada · DEMO"},
+      "lines": [
+        {"who": "pixie", "text": "Uy, ang bango! Amoy bagong lutong pandesal!", "emotion": "excited"},
+        {"who": "pandi", "text": "Dito 'yan galing sa *Tinapay ni Lola*! Mainit-init pa ako!"}
+      ]
+    },
+    {
+      "background": "assets/bakery-kitchen.svg",
+      "visual": {"type": "product", "image": "assets/pandesal.svg", "name": "Pandesal", "price": "₱5", "tagline": "Bagong luto tuwing umaga", "badges": ["Malambot", "Mainit", "Pang-almusal"]},
+      "lines": [
+        {"who": "pandi", "text": "Malambot, mainit, at limang piso lang ang isa!"},
+        {"who": "pixie", "text": "Sakto sa kape ko tuwing umaga!", "emotion": "happy"}
+      ]
+    },
+    {
+      "background": "assets/bakery-kitchen.svg",
+      "visual": {"type": "product", "image": "assets/ensaymada.svg", "name": "Ensaymada", "price": "₱25", "tagline": "Butter, asukal, at keso", "badges": ["Malambot", "Pang-merienda"]},
+      "lines": [
+        {"who": "pandi", "text": "Subukan mo rin ang *ensaymada* namin, may butter, asukal, at keso sa ibabaw!"},
+        {"who": "pixie", "text": "Wow, ang sarap tingnan!", "emotion": "surprised"}
+      ]
+    },
+    {
+      "backgroundDim": 0.6,
+      "visual": {"type": "cta", "headline": "Dumaan na!", "sub": "Sample na ad lang ito (DEMO)", "contacts": [{"icon": "🏠", "text": "Tinapay ni Lola (DEMO)"}, {"icon": "📞", "text": "0000 000 0000 (DEMO)"}, {"icon": "📍", "text": "Brgy. Halimbawa (DEMO)"}], "button": "Bili na!"},
+      "lines": [
+        {"who": "pandi", "text": "Dumaan lang sa tindahan, o mag-message sa page namin!"},
+        {"who": "pixie", "text": "Tara na, bago maubos ang mainit na pandesal!", "emotion": "happy"}
+      ]
+    }
+  ]
+}

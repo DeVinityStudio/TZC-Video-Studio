@@ -45,10 +45,14 @@ Para sa paulit-ulit na salita, idagdag na lang sa `pronunciation` ng studio.conf
   "tts": "edge",                   // optional override ng provider para sa project na ito
   "theme": {"accent": "#FFD43B"},  // optional
   "music": "assets/music/bg.mp3",  // optional
+  "background": "assets/bakery-front.svg", // optional: image sa likod ng buong video (SVG/PNG/JPG, pinupuno ang frame)
+  "backgroundDim": 0.35,           // optional: dilim ng background para mabasa ang captions (default 0.35)
   "cast": {"kodi": "left", "isko": "right"},  // optional: override kung saan nakapuwesto
   "sfx": true,                    // optional: click/scroll/whoosh sound effects (default on; false = off)
   "scenes": [
     {
+      "background": "assets/kitchen.svg", // optional: ibang background para sa scene na ito ("none" = wala)
+      "backgroundDim": 0.6,        // optional: mas madilim para sa scene na maraming text (hal. cta)
       "visual": { ...isa sa mga visual sa ibaba... },
       "seconds": 2,                // para lang sa scene na walang lines
       "lines": [
@@ -105,4 +109,19 @@ Halimbawa: tall na VS Code Explorer screenshot na nasa ibaba ang target:
 {"visual": {"type": "screenshot", "src": "assets/07-explorer.png", "frame": "window", "zoom": 1.5},
  "lines": [{"who": "kodi", "text": "Buksan ang *SETUP.md*.", "highlight": {"x": 0.085, "y": 0.814, "w": 0.35, "h": 0.021, "label": "SETUP.md"}, "click": true}]}
 ```
+
+### Walang assets? Libreng SVG illustrations ni Claude
+Kapag walang logo, product photos, o background (at pinili ng user ang libreng drawings), **ikaw mismo ang magsusulat ng SVG files** sa `projects/<slug>/assets/`. Gumagana ang SVG sa `product.image`, `logo-intro.logo`, `image.src`, at `background`. Halimbawa: `projects/sample-bakery-ad/`.
+
+| Asset | viewBox | Tips |
+|---|---|---|
+| Product (`pandesal.svg`) | `0 0 512 512` | Transparent na background. Isang produkto, gitna, may kaunting anino sa ilalim. Walang text. |
+| Logo (`logo.svg`) | `0 0 512 512` | Bilog na badge (ilalagay sa puting bilog ng `logo-intro`). Maikling text lang, puwede ang `<textPath>` sa paikot. |
+| Background (`store.svg`) | `0 0 1080 1920` (vertical) o `0 0 1920 1080` (horizontal) | Buong eksena (harap ng tindahan, kusina). Ilagay ang detalye sa itaas at ibaba; nasa gitna ang panel at captions. Walang tao. |
+
+**Style (para tugma sa chibi characters):** flat, makapal na outline (`stroke="#3B2A20"`, 6–12px), malinis na hugis, mainit at makulay na palette, isang `radialGradient` o highlight stroke lang para sa "shine". Gumamit ng `<defs>` at `<use>` para sa paulit-ulit na hugis (tinapay sa estante, tiles, bricks). Font: `Arial Black, Arial, sans-serif`.
+
+**Proseso:** isulat ang SVG → i-render bilang preview (still o contact sheet) at **TINGNAN** → ayusin kung may sablay (hal. linyang lumalabas sa hugis) → saka gamitin. Para sa **pekeng negosyo o sample**, lagyan ng "DEMO" ang logo, title, at CTA, at walang totoong numero o address.
+
+**Mascot** (hal. pandesal na may mukha) na nagsasalita gaya nina Kodi at Pixie: tingnan ang "Mascot" sa **create-character** skill (`characters/pandi/`).
 

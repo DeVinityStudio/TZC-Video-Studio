@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {AudioDrivenChibi, Chibi, syntheticMouth} from './Chibi';
 import {planScene, type Sfx} from './camera';
 import {Captions} from './Captions';
@@ -18,6 +18,33 @@ const Background: React.FC<{color: string; accent: string}> = ({color, accent}) 
       <AbsoluteFill style={{backgroundImage: 'radial-gradient(#ffffff22 2px, transparent 2px)', backgroundSize: '44px 44px', backgroundPosition: `${frame * 0.4}px ${frame * 0.4}px`}} />
     </AbsoluteFill>
   );
+};
+
+// Background image (SVG/PNG/JPG) behind scenes: fills the frame, slow zoom, darkened for readable captions.
+const BG_FADE = 12;
+const BackgroundImage: React.FC<{src: string; dim: number; duration: number; fadeIn: boolean}> = ({src, dim, duration, fadeIn}) => {
+  const frame = useCurrentFrame();
+  const opacity = Math.min(fadeIn ? interpolate(frame, [0, BG_FADE], [0, 1], {extrapolateRight: 'clamp'}) : 1, interpolate(frame, [duration - BG_FADE, duration], [1, 0], {extrapolateLeft: 'clamp'}));
+  const zoom = interpolate(frame, [0, duration], [1, 1.06]);
+  return (
+    <AbsoluteFill style={{opacity}}>
+      <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`}} />
+      <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(0,0,0,${dim * 0.6}) 0%, rgba(0,0,0,${dim}) 55%, rgba(0,0,0,${Math.min(0.85, dim + 0.25)}) 100%)`}} />
+    </AbsoluteFill>
+  );
+};
+
+// Group consecutive scenes that share a background so it doesn't flicker between them; overlap for crossfades.
+const backgroundSegments = (t: NonNullable<VideoProps['timeline']>) => {
+  const segs: {src: string; dim: number; from: number; to: number}[] = [];
+  for (const s of t.scenes) {
+    const src = s.background === 'none' ? null : s.background ?? t.background ?? null;
+    const dim = s.backgroundDim ?? t.backgroundDim ?? 0.35;
+    const last = segs[segs.length - 1];
+    if (src && last && last.src === src && last.dim === dim && last.to === s.startFrame) last.to = s.startFrame + s.durationInFrames;
+    else if (src) segs.push({src, dim, from: s.startFrame, to: s.startFrame + s.durationInFrames});
+  }
+  return segs;
 };
 
 const SceneVisual: React.FC<{scene: TimelineScene; w: number; h: number; accent: string}> = ({scene, w, h, accent}) => {
@@ -103,6 +130,11 @@ export const ChibiVideo: React.FC<VideoProps> = ({timeline}) => {
   return (
     <AbsoluteFill style={{fontFamily: 'Inter, Arial, sans-serif'}}>
       <Background color={t.theme.background} accent={t.theme.accent} />
+      {backgroundSegments(t).map((seg, i) => (
+        <Sequence key={`bg${i}`} from={seg.from} durationInFrames={seg.to - seg.from + BG_FADE} layout="none">
+          <BackgroundImage src={seg.src} dim={seg.dim} duration={seg.to - seg.from + BG_FADE} fadeIn={seg.from > 0} />
+        </Sequence>
+      ))}
 
       {/* header */}
       <div style={{...rectStyle(L.header), display: 'flex', alignItems: 'center', justifyContent: vertical ? 'center' : 'space-between'}}>

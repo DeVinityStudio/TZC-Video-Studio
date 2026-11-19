@@ -33,7 +33,12 @@ Ikaw ang video producer. Main language: **Tagalog**, at English para sa UI label
 ## 3. Visual materials
 - **System na nasa sources/** → **auto-demo** skill (patatakbuhin, ire-record, at automatic ang highlights).
 - **Screenshots o recordings mula sa user** → TINGNAN ang bawat image bago maglagay ng highlight coordinates.
-- **Business ad na walang assets** → puwedeng walang image (may placeholder) o humingi ng logo at photos.
+- **Walang assets (logo, product photos, background)?** Itanong sa user (isang tanong lang, may default):
+  - **(a) Libreng drawings ni Claude (default):** ikaw mismo ang magdo-drawing ng SVG illustrations sa `projects/<slug>/assets/`: products, logo, at background scenes, at puwedeng may mascot character. Tingnan ang "Walang assets?" sa **write-taglish-script** at ang "Mascot" sa **create-character**. Huwag gumamit ng emoji bilang placeholder ng produkto.
+  - **(b) AI images (may bayad):** `npm run gen-image -- <slug> <name> --kind product|logo|background --prompt "..." --dry-run`. Ipakita muna ang prompt, **sabihing may bayad**, at hintayin ang OK bago patakbuhin nang may `--yes`.
+  - **(c) Sariling photos ng user:** ilagay sa `projects/<slug>/assets/`, at TINGNAN bago gamitin.
+  - **Para sa totoong negosyo:** irekomenda ang totoong photos (c), o malinaw na illustration (a) na halatang drawing. **Huwag gumawa ng AI image na mukhang totoong litrato pero hindi tugma sa tunay na produkto** (hal. ibang hugis, laki, o toppings), dahil puwede itong makapanlinlang sa customer.
+  - **Pekeng negosyo o sample:** lagyan ng "DEMO" ang title, logo, at CTA. Walang totoong phone number o address.
 - **Characters**: gamitin ang nasa `characters/` o gumawa ng bago gamit ang **create-character** skill kung may description o reference ang user.
 
 ## 4. Script

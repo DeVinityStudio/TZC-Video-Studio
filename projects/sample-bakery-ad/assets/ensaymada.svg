@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Ensaymada na may butter, asukal, at keso (illustration ni Claude, sample lang) -->
+  <defs>
+    <linearGradient id="bun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8D57E"/>
+      <stop offset="1" stop-color="#E3A443"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F1DDB8"/>
+    </linearGradient>
+  </defs>
+  <!-- shadow -->
+  <ellipse cx="256" cy="470" rx="170" ry="22" fill="#000000" opacity="0.18"/>
+  <!-- paper cup (liner) -->
+  <path d="M112 300 H400 L368 452 Q365 466 350 466 H162 Q147 466 144 452 Z" fill="url(#cup)" stroke="#3B2A20" stroke-width="9" stroke-linejoin="round"/>
+  <g stroke="#D8BE91" stroke-width="5" stroke-linecap="round">
+    <line x1="150" y1="312" x2="168" y2="456"/><line x1="186" y1="312" x2="198" y2="458"/>
+    <line x1="222" y1="312" x2="228" y2="460"/><line x1="256" y1="312" x2="256" y2="460"/>
+    <line x1="290" y1="312" x2="284" y2="460"/><line x1="326" y1="312" x2="314" y2="458"/>
+    <line x1="362" y1="312" x2="344" y2="456"/>
+  </g>
+  <!-- brioche dome -->
+  <path d="M92 306 Q86 160 256 140 Q426 160 420 306 Q256 340 92 306 Z" fill="url(#bun)" stroke="#3B2A20" stroke-width="10" stroke-linejoin="round"/>
+  <!-- spiral coil -->
+  <g fill="none" stroke="#C9822F" stroke-width="7" stroke-linecap="round" opacity="0.85">
+    <path d="M256 226 a15 9 0 0 1 30 0 a30 18 0 0 1 -60 0 a45 27 0 0 1 90 0 a60 36 0 0 1 -120 0 a75 45 0 0 1 150 0 a90 54 0 0 1 -180 0 a105 63 0 0 1 210 0"/>
+  </g>
+  <!-- butter glaze -->
+  <path d="M136 230 Q170 172 256 166 Q330 168 372 214" fill="none" stroke="#FFF3B8" stroke-width="16" stroke-linecap="round" opacity="0.75"/>
+  <!-- grated cheese -->
+  <g stroke="#FFC928" stroke-width="9" stroke-linecap="round">
+    <line x1="196" y1="186" x2="222" y2="174"/><line x1="240" y1="166" x2="270" y2="172"/>
+    <line x1="290" y1="182" x2="312" y2="200"/><line x1="214" y1="214" x2="236" y2="230"/>
+    <line x1="262" y1="204" x2="292" y2="212"/><line x1="174" y1="236" x2="196" y2="252"/>
+    <line x1="318" y1="238" x2="338" y2="256"/><line x1="240" y1="256" x2="270" y2="250"/>
+    <line x1="150" y1="270" x2="176" y2="280"/><line x1="350" y1="274" x2="370" y2="288"/>
+  </g>
+  <g stroke="#E3A500" stroke-width="2.5" stroke-linecap="round" opacity="0.6">
+    <line x1="198" y1="190" x2="220" y2="180"/><line x1="264" y1="208" x2="290" y2="216"/><line x1="242" y1="260" x2="268" y2="254"/>
+  </g>
+  <!-- sugar crystals -->
+  <g fill="#FFFFFF" stroke="#E9D6A8" stroke-width="1">
+    <rect x="180" y="200" width="7" height="7" transform="rotate(20 183 203)"/>
+    <rect x="250" y="190" width="6" height="6" transform="rotate(-15 253 193)"/>
+    <rect x="300" y="222" width="7" height="7" transform="rotate(35 303 225)"/>
+    <rect x="226" y="240" width="6" height="6" transform="rotate(10 229 243)"/>
+    <rect x="160" y="252" width="6" height="6" transform="rotate(-25 163 255)"/>
+    <rect x="334" y="204" width="6" height="6" transform="rotate(5 337 207)"/>
+    <rect x="276" y="262" width="7" height="7" transform="rotate(40 279 265)"/>
+    <rect x="206" y="270" width="5" height="5"/>
+    <rect x="356" y="250" width="5" height="5"/>
+  </g>
+</svg>

@@ -40,7 +40,21 @@ def ffprobe_duration(path: Path) -> float:
     return float(out.stdout.strip() or 0)
 
 
+def svg_size(path: Path):
+    """Width/height of an SVG from its viewBox (or width/height attributes)."""
+    head = path.read_text(encoding="utf-8", errors="ignore")[:4000]
+    num = r"[-\d.]+"
+    m = re.search(r"viewBox\s*=\s*[\"']\s*" + num + r"[\s,]+" + num + r"[\s,]+([\d.]+)[\s,]+([\d.]+)", head)
+    if m:
+        return {"w": round(float(m.group(1))), "h": round(float(m.group(2)))}
+    w = re.search(r"[\s<]width\s*=\s*[\"']([\d.]+)", head)
+    h = re.search(r"[\s<]height\s*=\s*[\"']([\d.]+)", head)
+    return {"w": round(float(w.group(1))), "h": round(float(h.group(1)))} if w and h else None
+
+
 def image_size(path: Path):
+    if path.suffix.lower() == ".svg":
+        return svg_size(path)
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(path)],
                          capture_output=True, text=True)
     try:
@@ -175,6 +189,10 @@ def main():
         if visual.get("type") in ("screenshot", "image", "video") and visual.get("src"):
             visual["size"] = image_size(PUBLIC / visual["src"])
         scene_start = frame
+        # optional background image behind this scene ("none" = turn off the project background here)
+        scene_bg = scene.get("background")
+        if scene_bg and scene_bg != "none":
+            scene_bg = resolve_file(scene_bg, a.project)
         lines_out = []
         for line in scene.get("lines", []):
             n += 1
@@ -213,7 +231,12 @@ def main():
         if not lines_out:  # silent scene, e.g. a pure title card
             frame += int(scene.get("seconds", 2) * fps)
         frame += int(gap_scene * fps)
-        scenes_out.append({"visual": visual, "startFrame": scene_start, "durationInFrames": frame - scene_start, "lines": lines_out})
+        scene_out = {"visual": visual, "startFrame": scene_start, "durationInFrames": frame - scene_start, "lines": lines_out}
+        if scene_bg:
+            scene_out["background"] = scene_bg
+        if "backgroundDim" in scene:
+            scene_out["backgroundDim"] = scene["backgroundDim"]
+        scenes_out.append(scene_out)
 
     # drop stale audio files
     used = {Path(l["audio"]).name for s in scenes_out for l in s["lines"]}
@@ -237,6 +260,9 @@ def main():
         "music": resolve_file(m, a.project) if (m := script.get("music", vcfg.get("music"))) else None,
         "musicVolume": script.get("musicVolume", vcfg.get("musicVolume", 0.07)),
         "watermark": script.get("watermark", vcfg.get("watermark")),
+        # optional background image for the whole video (scenes can override with their own "background")
+        "background": resolve_file(b, a.project) if (b := script.get("background")) else None,
+        "backgroundDim": script.get("backgroundDim", 0.35),
         "sfx": script.get("sfx", vcfg.get("sfx", True)),
         "sfxVolume": script.get("sfxVolume", vcfg.get("sfxVolume", 1.0)),
         "characters": characters,

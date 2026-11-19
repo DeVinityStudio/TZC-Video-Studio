@@ -1,0 +1,19 @@
+{
+  "name": "Pandi",
+  "role": "Pandesal mascot (sample ng business-ad). Masayahin, mainit at bagong luto, proud sa panaderya niya.",
+  "color": "#D9964A",
+  "side": "left",
+  "voices": {
+    "edge": "fil-PH-AngeloNeural",
+    "edgePitch": "+35Hz",
+    "edgeRate": "+12%",
+    "gtts": "tl@1.25",
+    "elevenlabs": ""
+  },
+  "voiceSource": "library",
+  "images": {
+    "idle": "idle.svg",
+    "talk": "talk.svg",
+    "blink": "blink.svg"
+  }
+}

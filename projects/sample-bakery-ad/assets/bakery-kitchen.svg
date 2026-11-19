@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- Kusina ng panaderya na may pugon (DEMO background, illustration ni Claude) -->
+  <defs>
+    <pattern id="wallTiles" width="90" height="90" patternUnits="userSpaceOnUse">
+      <rect width="90" height="90" fill="#FFF8EC"/>
+      <path d="M0 0 H90 M0 0 V90" stroke="#E8D9C0" stroke-width="5"/>
+    </pattern>
+    <pattern id="ovenBricks" width="70" height="36" patternUnits="userSpaceOnUse">
+      <rect width="70" height="36" fill="#B5532F"/>
+      <path d="M0 0 H70 M0 18 H70 M35 0 V18 M0 18 V36 M70 18 V36" stroke="#8E3E22" stroke-width="3"/>
+    </pattern>
+    <pattern id="floor" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="#E9D3B0"/>
+      <rect width="60" height="60" fill="#D6BB92"/><rect x="60" y="60" width="60" height="60" fill="#D6BB92"/>
+    </pattern>
+    <radialGradient id="fire" cx="50%" cy="80%" r="70%">
+      <stop offset="0" stop-color="#FFE08A"/>
+      <stop offset="0.45" stop-color="#FF9A3C"/>
+      <stop offset="1" stop-color="#5A1E0E"/>
+    </radialGradient>
+    <g id="bread">
+      <ellipse cx="0" cy="0" rx="42" ry="26" fill="#D9964A" stroke="#3B2A20" stroke-width="5"/>
+      <path d="M-26 -9 Q0 -22 24 -13" fill="none" stroke="#F6D49A" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- walls -->
+  <rect width="1080" height="1920" fill="#F7E3C3"/>
+  <rect x="0" y="980" width="1080" height="640" fill="url(#wallTiles)"/>
+  <rect x="0" y="960" width="1080" height="24" fill="#B97B47"/>
+
+  <!-- hanging lamps -->
+  <g stroke="#3B2A20" stroke-width="5">
+    <line x1="230" y1="0" x2="230" y2="150"/><line x1="850" y1="0" x2="850" y2="150"/>
+    <path d="M170 210 Q230 120 290 210 Z" fill="#E86B4B"/><path d="M790 210 Q850 120 910 210 Z" fill="#E86B4B"/>
+  </g>
+  <ellipse cx="230" cy="214" rx="40" ry="12" fill="#FFF3B8"/><ellipse cx="850" cy="214" rx="40" ry="12" fill="#FFF3B8"/>
+  <circle cx="230" cy="300" r="160" fill="#FFF3B8" opacity="0.22"/><circle cx="850" cy="300" r="160" fill="#FFF3B8" opacity="0.22"/>
+
+  <!-- pugon (brick oven) -->
+  <rect x="490" y="160" width="100" height="320" fill="url(#ovenBricks)" stroke="#3B2A20" stroke-width="8"/>
+  <path d="M250 1020 V720 Q250 470 540 470 Q830 470 830 720 V1020 Z" fill="url(#ovenBricks)" stroke="#3B2A20" stroke-width="10"/>
+  <path d="M390 1020 V820 Q390 680 540 680 Q690 680 690 820 V1020 Z" fill="url(#fire)" stroke="#3B2A20" stroke-width="10"/>
+  <g fill="#FFD25A" opacity="0.95">
+    <path d="M470 1010 Q450 930 500 880 Q500 950 530 960 Q520 900 560 850 Q580 930 600 950 Q630 920 610 870 Q680 940 640 1010 Z"/>
+  </g>
+  <rect x="230" y="1010" width="620" height="40" rx="8" fill="#8E3E22" stroke="#3B2A20" stroke-width="8"/>
+  <!-- bread on the oven ledge -->
+  <use href="#bread" transform="translate(320 990)"/><use href="#bread" transform="translate(760 990)"/>
+
+  <!-- shelves -->
+  <g fill="#B97B47" stroke="#3B2A20" stroke-width="6">
+    <rect x="20" y="560" width="200" height="20"/><rect x="20" y="760" width="200" height="20"/>
+    <rect x="860" y="560" width="200" height="20"/><rect x="860" y="760" width="200" height="20"/>
+  </g>
+  <use href="#bread" transform="translate(80 534)"/><use href="#bread" transform="translate(170 534)"/>
+  <use href="#bread" transform="translate(910 534)"/><use href="#bread" transform="translate(1000 534)"/>
+  <g stroke="#3B2A20" stroke-width="5">
+    <rect x="50" y="680" width="70" height="80" rx="10" fill="#8FB8E8"/><rect x="140" y="700" width="60" height="60" rx="10" fill="#F6C453"/>
+    <rect x="890" y="690" width="60" height="70" rx="10" fill="#F28C8C"/><rect x="970" y="680" width="70" height="80" rx="10" fill="#8CC7A6"/>
+  </g>
+
+  <!-- counter -->
+  <rect x="0" y="1600" width="1080" height="40" fill="#8B4A2B" stroke="#3B2A20" stroke-width="6"/>
+  <rect x="0" y="1640" width="1080" height="110" fill="#A0602F"/>
+  <!-- flour sack + rolling pin + bowl -->
+  <path d="M90 1600 Q70 1460 120 1440 H230 Q280 1460 260 1600 Z" fill="#F4ECDD" stroke="#3B2A20" stroke-width="6"/>
+  <text x="175" y="1545" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" fill="#B97B47" text-anchor="middle">HARINA</text>
+  <g stroke="#3B2A20" stroke-width="6">
+    <rect x="760" y="1560" width="220" height="34" rx="17" fill="#D9A066"/>
+    <rect x="730" y="1568" width="40" height="18" rx="9" fill="#B97B47"/><rect x="970" y="1568" width="40" height="18" rx="9" fill="#B97B47"/>
+    <path d="M440 1600 Q440 1520 540 1520 Q640 1520 640 1600 Z" fill="#8FB8E8"/>
+  </g>
+  <ellipse cx="540" cy="1524" rx="96" ry="18" fill="#FFF8EC" stroke="#3B2A20" stroke-width="5"/>
+
+  <!-- floor -->
+  <rect x="0" y="1750" width="1080" height="170" fill="url(#floor)"/>
+</svg>

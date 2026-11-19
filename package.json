@@ -13,6 +13,7 @@
     "clone-voice": "node scripts/py.mjs scripts/clone_voice.py",
     "character": "node scripts/py.mjs scripts/characters.py",
     "gen-character": "node scripts/py.mjs scripts/gen_character.py",
+    "gen-image": "node scripts/py.mjs scripts/gen_image.py",
     "detect": "node scripts/py.mjs scripts/detect_stack.py",
     "import": "node scripts/import_project.mjs",
     "new-project": "node scripts/new_project.mjs",

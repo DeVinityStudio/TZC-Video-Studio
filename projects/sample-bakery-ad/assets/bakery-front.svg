@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- Harap ng pekeng bakery na "Tinapay ni Lola" (DEMO background, illustration ni Claude) -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC48A"/>
+      <stop offset="1" stop-color="#FFE7C2"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#CFEAF2"/>
+      <stop offset="1" stop-color="#9FCFDE"/>
+    </linearGradient>
+    <pattern id="tiles" width="120" height="60" patternUnits="userSpaceOnUse">
+      <rect width="120" height="60" fill="#D8C2A2"/>
+      <path d="M0 0 H120 M0 0 V60 M60 30 V60" stroke="#BFA582" stroke-width="4"/>
+    </pattern>
+    <pattern id="bricks" width="80" height="40" patternUnits="userSpaceOnUse">
+      <rect width="80" height="40" fill="#C96B45"/>
+      <path d="M0 0 H80 M0 20 H80 M40 0 V20 M0 20 V40 M80 20 V40" stroke="#A9532F" stroke-width="3"/>
+    </pattern>
+    <g id="loaf">
+      <ellipse cx="0" cy="0" rx="46" ry="28" fill="#D9964A" stroke="#3B2A20" stroke-width="5"/>
+      <path d="M-28 -10 Q0 -24 26 -14" fill="none" stroke="#F6D49A" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- sky + sun -->
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+  <circle cx="900" cy="120" r="80" fill="#FFF3C4" opacity="0.9"/>
+
+  <!-- building -->
+  <rect x="0" y="90" width="1080" height="1640" fill="#FFF1D6"/>
+  <rect x="0" y="90" width="1080" height="40" fill="#8B4A2B"/>
+  <rect x="0" y="1380" width="1080" height="350" fill="url(#bricks)"/>
+  <rect x="0" y="1370" width="1080" height="22" fill="#8B4A2B"/>
+
+  <!-- signboard -->
+  <rect x="140" y="160" width="800" height="200" rx="28" fill="#8B4A2B" stroke="#3B2A20" stroke-width="10"/>
+  <rect x="164" y="184" width="752" height="152" rx="18" fill="none" stroke="#F6C453" stroke-width="5"/>
+  <text x="540" y="252" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="74" fill="#FFF4DF" text-anchor="middle" letter-spacing="3">TINAPAY NI LOLA</text>
+  <text x="540" y="314" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#F6C453" text-anchor="middle" letter-spacing="10">PANADERYA · DEMO</text>
+
+  <!-- bunting -->
+  <path d="M0 400 Q270 450 540 400 Q810 450 1080 400" fill="none" stroke="#3B2A20" stroke-width="4"/>
+  <g stroke="#3B2A20" stroke-width="3">
+    <path d="M60 412 l40 6 l-24 44 z" fill="#F28C8C"/><path d="M160 426 l40 4 l-22 46 z" fill="#F6C453"/>
+    <path d="M260 432 l40 0 l-20 46 z" fill="#8CC7A6"/><path d="M360 428 l40 -4 l-18 46 z" fill="#8FB8E8"/>
+    <path d="M460 414 l40 -6 l-16 46 z" fill="#F28C8C"/><path d="M580 414 l40 6 l-24 44 z" fill="#F6C453"/>
+    <path d="M680 428 l40 4 l-22 46 z" fill="#8CC7A6"/><path d="M780 432 l40 0 l-20 46 z" fill="#8FB8E8"/>
+    <path d="M880 426 l40 -4 l-18 46 z" fill="#F28C8C"/><path d="M980 412 l40 -6 l-16 46 z" fill="#F6C453"/>
+  </g>
+
+  <!-- awning -->
+  <rect x="40" y="500" width="1000" height="110" fill="#FFF4DF" stroke="#3B2A20" stroke-width="8"/>
+  <g fill="#D9483B">
+    <rect x="40" y="500" width="100" height="110"/><rect x="240" y="500" width="100" height="110"/>
+    <rect x="440" y="500" width="100" height="110"/><rect x="640" y="500" width="100" height="110"/>
+    <rect x="840" y="500" width="100" height="110"/>
+  </g>
+  <g stroke="#3B2A20" stroke-width="8">
+    <path d="M40 610 a50 40 0 0 0 100 0 a50 40 0 0 0 100 0 a50 40 0 0 0 100 0 a50 40 0 0 0 100 0 a50 40 0 0 0 100 0 a50 40 0 0 0 100 0 a50 40 0 0 0 100 0 a50 40 0 0 0 100 0 a50 40 0 0 0 100 0 a50 40 0 0 0 100 0" fill="#FFF4DF"/>
+  </g>
+  <g fill="#D9483B">
+    <path d="M44 612 a46 36 0 0 0 92 0 z"/><path d="M244 612 a46 36 0 0 0 92 0 z"/><path d="M444 612 a46 36 0 0 0 92 0 z"/>
+    <path d="M644 612 a46 36 0 0 0 92 0 z"/><path d="M844 612 a46 36 0 0 0 92 0 z"/>
+  </g>
+
+  <!-- display window -->
+  <rect x="70" y="720" width="620" height="600" rx="16" fill="#8B4A2B" stroke="#3B2A20" stroke-width="10"/>
+  <rect x="96" y="746" width="568" height="548" rx="8" fill="url(#glass)"/>
+  <g fill="#B97B47" stroke="#3B2A20" stroke-width="5">
+    <rect x="96" y="900" width="568" height="18"/><rect x="96" y="1080" width="568" height="18"/><rect x="96" y="1260" width="568" height="18"/>
+  </g>
+  <g>
+    <use href="#loaf" transform="translate(170 872)"/><use href="#loaf" transform="translate(280 872)"/><use href="#loaf" transform="translate(390 872)"/>
+    <use href="#loaf" transform="translate(500 872)"/><use href="#loaf" transform="translate(600 872) scale(0.9)"/>
+    <use href="#loaf" transform="translate(190 1052) scale(1.15)"/><use href="#loaf" transform="translate(330 1052) scale(1.15)"/>
+    <use href="#loaf" transform="translate(470 1052) scale(1.15)"/><use href="#loaf" transform="translate(590 1052)"/>
+    <use href="#loaf" transform="translate(180 1232)"/><use href="#loaf" transform="translate(300 1232)"/>
+    <use href="#loaf" transform="translate(420 1232)"/><use href="#loaf" transform="translate(540 1232)"/>
+  </g>
+  <path d="M130 760 L250 760 L120 1000 Z" fill="#FFFFFF" opacity="0.35"/>
+  <path d="M300 760 L360 760 L140 1180 L110 1180 Z" fill="#FFFFFF" opacity="0.25"/>
+
+  <!-- door -->
+  <rect x="750" y="700" width="270" height="680" rx="14" fill="#A0602F" stroke="#3B2A20" stroke-width="10"/>
+  <rect x="784" y="740" width="202" height="300" rx="10" fill="url(#glass)" stroke="#3B2A20" stroke-width="6"/>
+  <circle cx="980" cy="1110" r="14" fill="#F6C453" stroke="#3B2A20" stroke-width="5"/>
+  <path d="M885 1040 L840 1110 M885 1040 L930 1110" stroke="#3B2A20" stroke-width="4"/>
+  <rect x="820" y="1100" width="130" height="64" rx="10" fill="#4CAF7A" stroke="#3B2A20" stroke-width="6"/>
+  <text x="885" y="1146" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" fill="#FFFFFF" text-anchor="middle">BUKAS</text>
+
+  <!-- planters -->
+  <g stroke="#3B2A20" stroke-width="6">
+    <ellipse cx="160" cy="1420" rx="70" ry="60" fill="#5FAF6B"/><ellipse cx="110" cy="1450" rx="50" ry="44" fill="#4C9A5A"/>
+    <rect x="80" y="1460" width="160" height="110" rx="14" fill="#C96B45"/>
+    <ellipse cx="640" cy="1420" rx="70" ry="60" fill="#5FAF6B"/><ellipse cx="690" cy="1450" rx="50" ry="44" fill="#4C9A5A"/>
+    <rect x="560" y="1460" width="160" height="110" rx="14" fill="#C96B45"/>
+  </g>
+  <g fill="#F28C8C"><circle cx="140" cy="1400" r="10"/><circle cx="180" cy="1430" r="10"/><circle cx="660" cy="1400" r="10"/><circle cx="620" cy="1435" r="10"/></g>
+
+  <!-- sidewalk -->
+  <rect x="0" y="1730" width="1080" height="190" fill="url(#tiles)"/>
+  <rect x="0" y="1720" width="1080" height="20" fill="#A88B66"/>
+</svg>

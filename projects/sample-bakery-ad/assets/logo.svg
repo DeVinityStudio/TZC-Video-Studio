@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <!-- Logo ng pekeng bakery na "Tinapay ni Lola" (DEMO, illustration ni Claude) -->
+  <defs>
+    <path id="arcTop" d="M58 256 A198 198 0 0 1 454 256"/>
+    <path id="arcBottom" d="M40 256 A216 216 0 0 0 472 256"/>
+    <radialGradient id="crustL" cx="42%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#F3C987"/>
+      <stop offset="0.55" stop-color="#DC9A4C"/>
+      <stop offset="1" stop-color="#B56E2C"/>
+    </radialGradient>
+  </defs>
+  <!-- outer ring -->
+  <circle cx="256" cy="256" r="244" fill="#8B4A2B" stroke="#3B2A20" stroke-width="10"/>
+  <circle cx="256" cy="256" r="182" fill="#FFF4DF" stroke="#3B2A20" stroke-width="7"/>
+  <g fill="#FFF4DF">
+    <circle cx="30" cy="256" r="7"/><circle cx="482" cy="256" r="7"/>
+  </g>
+  <text font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="6" fill="#FFF4DF">
+    <textPath xlink:href="#arcTop" startOffset="50%" text-anchor="middle">TINAPAY NI LOLA</textPath>
+  </text>
+  <text font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="8" fill="#F6C453">
+    <textPath xlink:href="#arcBottom" startOffset="50%" text-anchor="middle">PANADERYA</textPath>
+  </text>
+  <!-- wheat stalks -->
+  <g fill="#E3A443" stroke="#3B2A20" stroke-width="4">
+    <path d="M150 330 Q170 250 214 196" fill="none" stroke="#B9732F" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="176" cy="262" rx="11" ry="20" transform="rotate(35 176 262)"/>
+    <ellipse cx="192" cy="236" rx="11" ry="20" transform="rotate(35 192 236)"/>
+    <ellipse cx="208" cy="212" rx="10" ry="18" transform="rotate(35 208 212)"/>
+    <path d="M362 330 Q342 250 298 196" fill="none" stroke="#B9732F" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="336" cy="262" rx="11" ry="20" transform="rotate(-35 336 262)"/>
+    <ellipse cx="320" cy="236" rx="11" ry="20" transform="rotate(-35 320 236)"/>
+    <ellipse cx="304" cy="212" rx="10" ry="18" transform="rotate(-35 304 212)"/>
+  </g>
+  <!-- pandesal -->
+  <ellipse cx="256" cy="262" rx="86" ry="56" fill="url(#crustL)" stroke="#3B2A20" stroke-width="9"/>
+  <path d="M200 240 Q236 214 290 222" fill="none" stroke="#FBE3B0" stroke-width="11" stroke-linecap="round" opacity="0.8"/>
+  <g fill="#F8E6BF" stroke="#C88A45" stroke-width="1.5">
+    <circle cx="214" cy="256" r="4.5"/><circle cx="240" cy="244" r="4"/><circle cx="266" cy="256" r="4.5"/>
+    <circle cx="292" cy="246" r="4"/><circle cx="310" cy="266" r="4"/><circle cx="230" cy="276" r="4"/><circle cx="276" cy="280" r="4"/>
+  </g>
+  <!-- steam -->
+  <g fill="none" stroke="#C88A45" stroke-width="6" stroke-linecap="round" opacity="0.7">
+    <path d="M232 186 q-10 -14 0 -28 q10 -14 0 -28"/>
+    <path d="M256 180 q-10 -14 0 -28 q10 -14 0 -28"/>
+    <path d="M280 186 q-10 -14 0 -28 q10 -14 0 -28"/>
+  </g>
+  <!-- DEMO ribbon -->
+  <path d="M120 330 H392 L376 354 L392 378 H120 L136 354 Z" fill="#D9483B" stroke="#3B2A20" stroke-width="6" stroke-linejoin="round"/>
+  <text x="256" y="366" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="6" fill="#FFFFFF" text-anchor="middle">DEMO</text>
+</svg>

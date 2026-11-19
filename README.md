@@ -34,8 +34,9 @@ Buksan ang folder sa **VS Code (Claude Code)** o sa **Claude desktop app**, tapo
 | 🤖 **Auto-demo** | Ilagay ang project sa `sources/`. Patatakbuhin ito ni Claude, ire-record, at automatic ang highlights. |
 | 🗣️ **Voice over** | Edge TTS (libre), Google TTS (libre), ElevenLabs (bayad), o **sarili mong boses** |
 | 🧑‍🎨 **Characters** | Mula sa description o reference pic: SVG (libre), AI art (OpenAI/Gemini), o sariling drawings |
+| 🎨 **Walang assets? Ayos lang** | Libreng SVG drawings ni Claude: products, logo, background scenes, at mascot na nagsasalita. O AI images (may bayad), o sariling photos. |
 | 🎥 **Smart camera** | Awtomatikong framing, scroll papunta sa target, zoom, focus dim, cursor + click, at sound effects (click, scroll, whoosh) |
-| 🎞️ **Templates** | title, screenshot (pan/zoom + highlight), video, code, steps, flow, product, cta, logo-intro |
+| 🎞️ **Templates** | title, screenshot (pan/zoom + highlight), video, code, steps, flow, product, cta, logo-intro, at background image kada scene |
 | 📐 **Formats** | Vertical 9:16 (TikTok/Reels) at horizontal 16:9 (YouTube) |
 
 ## Commands
@@ -55,12 +56,14 @@ Buksan ang folder sa **VS Code (Claude Code)** o sa **Claude desktop app**, tapo
 | `npm run studio` | Live preview sa browser |
 | `npm run character -- list / preview <id> / new <id>` | Characters |
 | `npm run gen-character -- <id> ...` | AI o imported na character art |
+| `npm run gen-image -- <slug> <name> --kind product\|logo\|background --prompt "..." --dry-run` | AI product photo, logo, o background (**may bayad**; `--dry-run` muna) |
 | `npm run clone-voice -- <id>` | I-clone ang boses mo (ElevenLabs) |
 
 ## Mga sample
 - `projects/sample-system-demo`: system showcase gamit ang screenshots
 - `projects/sample-auto-demo`: auto-demo ng `sources/_example-stockwise`
 - `projects/sample-business-ad`: business ad (milk tea shop)
+- `projects/sample-bakery-ad`: business ad na **walang assets**: lahat ay libreng SVG drawings ni Claude, may pandesal mascot (`characters/pandi`)
 
 ```bash
 npm run make -- sample-business-ad --preview
