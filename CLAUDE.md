@@ -4,14 +4,14 @@ Workspace para gumawa ng videos gamit ang prompt: system demos (hal. capstone pr
 
 ## Folder map
 - `sources/`: mga project folder ng user (hal. capstone system). Babasahin at patatakbuhin para sa auto-demo.
-- `projects/<slug>/`: isang folder kada video: `brief.md`, `assets/`, `references/`, `demo-flow.json`, `captures.json`, `script.json`. Template: `projects/_template/`.
+- `projects/<slug>/`: isang folder kada video: `brief.md` (questionnaire A–G), `accounts.local.md` (test accounts, ignored, huwag i-print ang passwords), `assets/`, `references/`, `demo-flow.json`, `captures.json`, `script.json`. Gawa ng `npm run new-project -- <slug>` mula sa `projects/_template/`.
 - `characters/<id>/`: reusable characters (`character.json` + optional PNGs).
 - `public/assets/`: shared screenshots, recordings, at music. Ang `public/projects/` at `public/characters/` ay generated.
 - `src/`: video engine (Remotion/React). `scripts/`: TTS, auto-demo, characters, at render.
 - `out/`: final MP4s at stills.
 
 ## Pipeline
-brief → (auto-demo: `npm run capture`) → `script.json` → `npm run voice -- <slug>` → `npm run render -- <slug>`
+`npm run new-project -- <slug>` → brief (basahin nang buo; ipakita ang plano bago magpatakbo) → (auto-demo: `npm run capture`) → `script.json` → `npm run voice -- <slug>` → `npm run render -- <slug>`
 
 Bagong clone o kulang ang install: `node scripts/bootstrap.mjs` (tingnan ang `SETUP.md`).
 

@@ -13,3 +13,6 @@ characters/refs/*
 .claude/settings.local.json
 __pycache__/
 *.pyc
+# test accounts at iba pang lokal na notes (may passwords): hindi napupunta sa GitHub
+*.local.md
+!projects/_template/accounts.local.md

@@ -15,6 +15,7 @@
     "gen-character": "node scripts/py.mjs scripts/gen_character.py",
     "detect": "node scripts/py.mjs scripts/detect_stack.py",
     "import": "node scripts/import_project.mjs",
+    "new-project": "node scripts/new_project.mjs",
     "capture": "node scripts/demo_capture.mjs",
     "check": "node scripts/check.mjs",
     "still": "node scripts/still.mjs",

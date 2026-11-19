@@ -9,6 +9,7 @@ AI video workspace: mag-prompt ka lang, at si Claude ang gagawa ng video. Dalawa
 **Mga puwedeng gawin:** system demo (capstone), tutorial, programming lesson, business ad, at kahit anong explainer.
 
 > 📖 **Bago ka pa lang? Basahin ang [GUIDE.md](GUIDE.md).** Nandoon ang step-by-step sa Tagalog.
+> 🤝 [HANDOFF-PROMPT.md](HANDOFF-PROMPT.md): ipasagot ang brief sa ChatGPT o Claude chat · 🐘 [LARAGON.md](LARAGON.md): para sa Laravel at PHP systems
 
 ## Quick start
 ```bash
@@ -42,6 +43,7 @@ Buksan ang folder sa **VS Code (Claude Code)** o sa **Claude desktop app**, tapo
 |---|---|
 | `npm run check` | I-check ang requirements |
 | `npm run setup` | Setup wizard |
+| `npm run new-project -- <slug>` | Bagong video project na may `brief.md` (questionnaire) at `accounts.local.md` (test accounts, local lang) |
 | `npm run import -- "<path>" [--zip]` | Ilagay ang project mo sa `sources/` nang walang node_modules, vendor, .git, at iba pang mabibigat |
 | `npm run detect -- <folder>` | Alamin kung paano patakbuhin ang project sa sources/ |
 | `npm run capture -- <slug>` | Auto-demo recording (Playwright) |

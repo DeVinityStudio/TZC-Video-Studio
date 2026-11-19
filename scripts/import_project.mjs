@@ -312,6 +312,7 @@ if (!info) {
 } else {
   const list = (label, arr) => arr?.length && console.log(`   ${label}\n${arr.map((x) => `     • ${x}`).join('\n')}`);
   console.log(`   Stack:   ${info.stacks?.join(', ') || 'hindi matukoy'}${info.port ? `   (port ${info.port})` : ''}`);
+  if (info.url) console.log(`   URL:     ${info.url}${info.server ? `   (${info.server})` : ''}`);
   list('Commands:', info.run);
   list('Kailangan:', info.needs);
   list('Notes:', info.notes);

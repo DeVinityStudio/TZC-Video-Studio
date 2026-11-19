@@ -128,26 +128,45 @@ O kaya patakbuhin ang `npm run setup`, at itatanong nito ang keys.
 ---
 
 ## Hakbang 6: Gumawa ng unang video
-1. **I-import ang system mo** sa `sources/`. Hindi kinokopya ang mabibigat na files (node_modules, vendor, .git, build, logs, at video na lampas 50MB), kaya mabilis ito at maliit.
-   - Sa File Explorer, **right-click ang folder** ng system → **Copy as path** (sa Windows 11, nasa unang menu na ito; sa Windows 10, pindutin ang **Shift** habang nagra-right-click).
-   - Sa terminal ng VS Code, i-type ito at i-paste ang path sa loob ng `" "`:
-     ```
-     npm run import -- "C:\Users\juan\Desktop\Inventory System"
-     ```
-   - Ipapakita nito ang laki bago at pagkatapos, at kung paano patakbuhin ang system. Hindi ito mapupunta sa GitHub (naka-ignore ang `sources/`).
-   - Kinokopya rin ang `.env` ng project dahil kailangan ito para tumakbo, pero local lang ito sa laptop mo.
-   - Gusto mong ipasa sa ka-grupo? Idagdag ang `--zip` para makagawa ng malinis na `sources/<pangalan>.zip` (walang `.env`).
-   - 💡 **XAMPP project na kailangang manatili sa `C:\xampp\htdocs\`?** Hindi na kailangang i-import. Sabihin lang kay Claude ang path at URL, hal. *"Nasa C:\xampp\htdocs\elikas ang system namin, at bukas ito sa http://localhost/elikas."*
-2. Sa Claude Code panel, mag-prompt. Mga halimbawa:
+Isahang prompt na lang kapag kumpleto ang **brief**. Apat na hakbang:
+
+**1. Gumawa ng project** (sa terminal ng VS Code; maliliit na letra at gitling ang pangalan):
+```
+npm run new-project -- elikas-defense
+```
+Gagawa ito ng `projects/elikas-defense/` na may `brief.md` at `accounts.local.md`.
+
+**2. Sagutan ang `brief.md`**: tungkol sa video, sa system, paano ito patakbuhin, at ang features na ipapakita (may halimbawa sa bawat tanong).
+- 🤝 **Mas mabilis:** kung may ChatGPT o Claude chat na tumulong gumawa ng system ninyo, ipasagot doon gamit ang [HANDOFF-PROMPT.md](HANDOFF-PROMPT.md). I-check lang ang sagot, dahil puwedeng magkamali ang AI.
+
+**3. Ilagay ang test accounts sa `accounts.local.md`** (isang block kada role, hal. Admin at User).
+- Hindi ito napupunta sa GitHub (naka-ignore ang `*.local.md`). Test accounts lang, hindi totoong account.
+
+**4. Isahang prompt sa Claude Code:**
+> Gawa ng video gamit ang projects/elikas-defense/brief.md
+
+Babasahin ni Claude ang brief at ang accounts, itatanong lang ang kulang, at **ipapakita muna ang plano** bago magpatakbo ng kahit ano. Lalabas ang video sa `out/<project>.mp4`.
+
+### Nasaan ang code ng system?
+- **Nasa ibang folder (Desktop, Downloads, at iba pa)?** I-import sa `sources/`. Hindi kinokopya ang mabibigat na files (node_modules, vendor, .git, build, logs, at video na lampas 50MB).
+  - Sa File Explorer, **right-click ang folder** ng system → **Copy as path** (sa Windows 11, nasa unang menu na ito; sa Windows 10, pindutin ang **Shift** habang nagra-right-click).
+  - Sa terminal ng VS Code, i-paste ang path sa loob ng `" "`:
+    ```
+    npm run import -- "C:\Users\juan\Desktop\Inventory System"
+    ```
+  - Kinokopya rin ang `.env` ng project dahil kailangan ito para tumakbo, pero local lang ito sa laptop mo. Idagdag ang `--zip` para sa malinis na `sources/<pangalan>.zip` (walang `.env`) na maipapasa sa ka-grupo.
+- 🐘 **Laravel o PHP?** Gamitin ang **Laragon**: tingnan ang [LARAGON.md](LARAGON.md). Kung nasa `C:\laragon\www\` na ang project, hindi na ito kailangang i-import. Isulat lang ang path at URL (hal. `http://elikas.test`) sa brief.
+- 💡 **XAMPP project na kailangang manatili sa `C:\xampp\htdocs\`?** Hindi na rin kailangang i-import. Isulat lang ang path at URL (hal. `http://localhost/elikas`) sa brief.
+
+### Hindi system demo?
+Puwede pa ring isahang prompt kahit walang brief. Mga halimbawa:
 
 | Gusto mo | Halimbawang prompt |
 |---|---|
-| **System demo** | *"Gawa tayo ng system demo video ng project namin (nasa sources/Inventory System) para sa capstone defense. Horizontal, mga 3 minutes."* |
 | **Business ad** | *"Gawa ng 30-second TikTok ad para sa milk tea shop ko na 'Sip ni Ana'. Brown sugar milk tea ₱79. Nasa projects/sipniana/assets ang logo."* |
 | **Lesson** | *"Programming lesson tungkol sa for loop sa Python, para sa 1st year IT students. Vertical, mga 1 minute."* |
 
-3. Si Claude ang magtatanong ng kulang (paano patakbuhin ang system, test account, at iba pa), at ipapakita muna niya ang script bago ituloy.
-4. Lalabas ang video sa `out/<project>.mp4`.
+Si Claude ang magtatanong ng kulang, at ipapakita muna niya ang script bago ituloy.
 
 💡 Gumamit ng **sariling pangalan ng project** (hal. `juan-inventory-demo`) para hindi magka-conflict sa updates. Para sa mas detalyadong gabay, basahin ang [GUIDE.md](GUIDE.md).
 

@@ -7,10 +7,13 @@ Alamin kung anong klaseng project ang nasa sources/<name> at paano ito patakbuhi
 Hindi nito pinapatakbo ang project. Nagbibigay lang ito ng summary at mga mungkahing command
 para mabasa ni Claude at ng user bago mag-auto-demo.
 """
-import json, re, sys
+import json, os, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Laragon install folder (override with LARAGON_ROOT, hal. kapag nasa D: drive)
+LARAGON = Path(os.environ.get("LARAGON_ROOT", r"C:\laragon"))
+LARAGON_HELP = "Laragon: right-click sa Laragon window (o sa icon sa system tray) → Tools → Path → Add Laragon to Path, tapos isara at buksan ulit ang VS Code. Tingnan ang LARAGON.md."
 
 
 def read(p: Path, limit=200_000):
@@ -29,8 +32,55 @@ def find(base: Path, pattern: str, depth=3):
     return out
 
 
+def env_value(base: Path, key: str):
+    """Isang key lang ang binabasa sa .env (hal. APP_URL); hindi ipinapakita ang ibang laman."""
+    for name in (".env", ".env.example"):
+        m = re.search(rf"^{key}=(.*)$", read(base / name), re.M)
+        if m and m.group(1).strip():
+            return m.group(1).strip().strip('"').strip("'")
+    return None
+
+
+def laragon(base: Path, r: dict):
+    """Laragon support: mga project sa laragon/www, .test URLs, at php/mysql sa PATH."""
+    php_like = any(s.startswith(("Laravel", "PHP", "Plain PHP")) for s in r["stacks"])
+    try:
+        in_www = (LARAGON / "www").resolve() in base.resolve().parents
+    except OSError:
+        in_www = False
+    app_url = env_value(base, "APP_URL")
+    if in_www:
+        host = base.name.lower()
+        r["server"] = "Laragon"
+        r["url"] = f"http://{host}.test"
+        r["port"] = 80
+        r["run"] = [c for c in r["run"] if not c.startswith(("php artisan serve", "php -S"))]
+        r["run"].append(f"Laragon: i-click ang Start All, tapos buksan ang http://{host}.test (kung bagong folder: Stop → Start All para ma-reload)")
+        r["notes"].append(f"Nasa Laragon www ang project: automatic ang URL na http://{host}.test (Laravel: nakaturo na sa public/).")
+        if " " in base.name or "_" in base.name:
+            r["notes"].append("May space o underscore sa folder name. Para gumana ang .test URL, mas mabuting palitan ng gitling (hal. elikas-system).")
+    elif app_url and ".test" in app_url:
+        r["server"] = "Laragon (hula, dahil .test ang APP_URL)"
+        r["url"] = app_url
+        r["notes"].append(f"Ang APP_URL ay {app_url}: malamang Laragon ito. Kung wala sa {LARAGON / 'www'}, puwede ring php artisan serve (http://127.0.0.1:8000).")
+    elif php_like and LARAGON.exists():
+        r["notes"].append(f"May Laragon sa laptop na ito. Puwedeng ilagay ang project sa {LARAGON / 'www' / base.name} para sa http://{base.name.lower()}.test (LARAGON.md).")
+    if not r["url"] and r["port"]:
+        r["url"] = "http://127.0.0.1:8000" if any(s.startswith("Laravel") for s in r["stacks"]) else f"http://localhost:{r['port']}"
+
+    # php at mysql sa terminal
+    if php_like:
+        r["tools"]["php"] = shutil.which("php")
+        if not r["tools"]["php"]:
+            r["needs"].append("Hindi makita ang php sa terminal. " + (LARAGON_HELP if LARAGON.exists() else "I-install ang Laragon (https://laragon.org/download/), tapos " + LARAGON_HELP))
+        if any("MySQL" in n for n in r["needs"]) or (base / "database").exists() or find(base, "*.sql", 3):
+            r["tools"]["mysql"] = shutil.which("mysql")
+            if not r["tools"]["mysql"]:
+                r["needs"].append("Hindi makita ang mysql sa terminal (kailangan para mag-import ng .sql mula sa terminal). " + LARAGON_HELP + " Puwede ring gamitin ang Database button ng Laragon (HeidiSQL).")
+
+
 def detect(base: Path):
-    r = {"path": str(base), "stacks": [], "run": [], "port": None, "needs": [], "notes": [], "entry_points": []}
+    r = {"path": str(base), "stacks": [], "run": [], "port": None, "url": None, "server": None, "needs": [], "notes": [], "entry_points": [], "tools": {}}
     pkg = base / "package.json"
     if pkg.exists():
         data = json.loads(read(pkg) or "{}")
@@ -103,6 +153,7 @@ def detect(base: Path):
     for kw, label in [("mysql", "MySQL / MariaDB"), ("pgsql", "PostgreSQL"), ("postgres", "PostgreSQL"), ("mongodb", "MongoDB"), ("firebase", "Firebase project / config"), ("supabase", "Supabase project")]:
         if kw in blob.lower() and label not in r["needs"]:
             r["needs"].append(label)
+    laragon(base, r)
     readmes = find(base, "README*", 1)
     if readmes:
         r["notes"].append(f"Basahin: {readmes[0].relative_to(base)}")

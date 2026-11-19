@@ -17,8 +17,16 @@ Ikaw ang video producer. Main language: **Tagalog**, at English para sa UI label
 | iba pa | pumili ng pinakamalapit at i-adjust |
 
 ## 2. Brief
-- Gumawa ng `projects/<slug>/` (kopyahin ang `projects/_template/`). Kebab-case ang slug.
-- Punan ang `brief.md` mula sa prompt ng user. **Itanong lang ang kulang** (isang message, maikli). Ang listahan ng kailangang inputs ay nasa preset.
+**Kapag may `projects/<slug>/brief.md` na** (hal. "Gawa ng video gamit ang projects/<slug>/brief.md"):
+1. Basahin ang **buong** `brief.md` (A hanggang G) bago gumawa ng kahit ano.
+2. Kung may `projects/<slug>/accounts.local.md`, basahin ito para sa test accounts kada role. **Huwag i-print ang passwords** sa chat, script, captions, o report. Sabihin lang, hal. "Gagamitin ko ang Admin account mo."
+3. **Itanong lang ang kulang, hindi malinaw, o "HINDI ALAM"** (isang message, maikli). Huwag nang itanong ang sagot na nasa brief na.
+4. **Ipakita muna ang buod ng plano bago magpatakbo ng kahit ano** (install, server, database, auto-demo): uri at haba ng video, features na ipapakita at sa anong role, paano patakbuhin (path, server, URL, database), mga iiwasan (seksyon E), at mga hakbang na may bayad. Hintayin ang OK.
+5. Gamitin ang seksyon F para sa `pronunciation` ng script, at ang E para sa mga hindi dapat ipakita o sabihin.
+
+**Kapag wala pang brief:**
+- Gumawa ng project: `npm run new-project -- <slug>` (kebab-case ang slug).
+- Punan ang `brief.md` mula sa prompt ng user, o imungkahi ang `HANDOFF-PROMPT.md` kung may ChatGPT o Claude chat na tumulong gumawa ng system. **Itanong lang ang kulang** (isang message, maikli). Ang listahan ng kailangang inputs ay nasa preset.
 - Tingnan ang lahat ng nasa `projects/<slug>/references/` at `assets/` (Read tool para sa images). Ang references ay para sa style o tono, hindi kokopyahin nang eksakto.
 - Kung may source project sa `sources/`, basahin ang README at code para maintindihan ang features.
 

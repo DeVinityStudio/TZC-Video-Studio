@@ -14,6 +14,8 @@ npm run import -- "<path ng project>" [--name <pangalan>] [--include-vendor] [--
 - **XAMPP projects** na kailangang manatili sa `C:\xampp\htdocs\`: huwag nang i-import. Basahin at i-demo ito kung nasaan ito, gamit ang path at URL na ibibigay ng user (hal. `http://localhost/elikas`).
 
 ## 1. Kilalanin ang project
+**Kapag may `projects/<slug>/brief.md`:** basahin muna ito nang buo. Nandoon ang path ng code, server (Laragon, XAMPP, artisan, npm), URL, database, features kada role (D), at mga iiwasan (E). Gamitin ang `projects/<slug>/accounts.local.md` para sa login ng bawat role (test accounts lang; huwag i-print ang passwords). Itanong lang ang kulang, at **ipakita ang buod ng plano bago magpatakbo ng kahit ano.** Sundin ang steps ng bawat feature sa brief para sa demo flow.
+
 ```bash
 npm run detect -- "<folder sa sources/>"
 ```
@@ -22,7 +24,9 @@ Basahin din ang README, routes o pages, at ang database schema para malaman ang 
 ## 2. Patakbuhin
 - **Galing sa `npm run import` ang project?** Wala pa itong dependencies (sadyang hindi kinopya). **Magtanong muna sa user**, tapos i-install sa loob mismo ng `sources/<name>`, hindi sa studio root: `npm install` (may `package.json`), `composer install` (may `composer.json` at walang `vendor/`), `pip install -r requirements.txt` (may `requirements.txt`, mas mabuti sa sariling venv), at iba pa ayon sa detector. Hal. `npm install --prefix "sources/<name>"`, o patakbuhin ang command sa folder na iyon.
 - Sundin ang mga mungkahing `run` command ng detector. **Magtanong bago mag-install ng malalaking bagay o bago gumalaw sa database ng user.**
-- Kailangan kadalasan: `.env`, database (XAMPP/MySQL import ng `.sql`), at isang **test account**. Hingin ang mga ito sa user. Huwag manghula ng passwords.
+- Kailangan kadalasan: `.env`, database (XAMPP/MySQL import ng `.sql`), at isang **test account**. Hingin ang mga ito sa user (o kunin sa `accounts.local.md`). Huwag manghula ng passwords.
+- **Laragon:** kapag nasa `C:\laragon\www\<name>` ang project, ang URL ay `http://<name>.test` at kailangan lang i-click ng user ang **Start All**. Kapag "php is not recognized" o "mysql is not recognized", ituro ang **Add Laragon to Path** (right-click sa Laragon window o tray icon → Tools → Path → Add Laragon to Path) at ang pag-restart ng VS Code. Detalye sa `LARAGON.md`.
+- Ang password na ita-type sa `demo-flow.json` ay galing sa test account lang. Naka-mask ito sa screenshot, pero huwag itong isulat sa script o captions.
 - Patakbuhin ang server sa background, tapos i-check na sumasagot ang URL.
 - **Kung hindi kayang patakbuhin** (native mobile app, kulang ang credentials o hardware): sabihin nang malinaw at hingin na lang ang screenshots o screen recordings. Puwede pa ring basahin ang code para sa script.
 

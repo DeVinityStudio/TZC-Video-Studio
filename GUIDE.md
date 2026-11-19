@@ -25,21 +25,29 @@ Kung gusto mong pumili ng boses o character art: patakbuhin ang `npm run setup` 
 
 ## Part 2: Gumawa ng video ng system (hal. E-LIKAS)
 
-### 1. Ilagay ang project
+### 1. Gumawa ng project at sagutan ang brief
+```
+npm run new-project -- elikas-defense
+```
+- Sagutan ang `projects/elikas-defense/brief.md`: tungkol sa video, sa system, paano patakbuhin, at features kada role. O ipasagot sa ChatGPT o Claude chat na tumulong gumawa ng system gamit ang [HANDOFF-PROMPT.md](HANDOFF-PROMPT.md), tapos i-check ang sagot.
+- Ilagay ang test accounts sa `projects/elikas-defense/accounts.local.md` (local lang, hindi napupunta sa GitHub).
+
+### 2. Ilagay ang code (kung kailangan)
 Sa File Explorer, right-click ang folder ng system → **Copy as path** (Windows 10: Shift + right-click). Tapos sa terminal ng VS Code:
 ```
 npm run import -- "C:\Users\juan\Desktop\E-LIKAS CAPSTONE PROJECT"
 ```
 Mapupunta ito sa `sources/E-LIKAS CAPSTONE PROJECT/`. Iniiwan ang mabibigat na files (node_modules, vendor, .git, build, logs, video na >50MB), at ipapakita kung paano patakbuhin ang system. Idagdag ang `--zip` kung ipapasa mo sa ka-grupo.
 
-💡 **XAMPP project na kailangang manatili sa `C:\xampp\htdocs\`?** Huwag nang i-import. Sabihin lang kay Claude ang path at URL (hal. `C:\xampp\htdocs\elikas` at `http://localhost/elikas`).
+- 🐘 **Laravel o PHP?** Tingnan ang [LARAGON.md](LARAGON.md). Kung nasa `C:\laragon\www\` na ang project (URL na `http://elikas.test`), huwag nang i-import.
+- 💡 **XAMPP project na kailangang manatili sa `C:\xampp\htdocs\`?** Huwag na ring i-import. Isulat lang ang path at URL sa brief.
 
-### 2. Mag-prompt
-> Gawa tayo ng system demo video ng E-LIKAS (nasa sources/E-LIKAS CAPSTONE PROJECT) para sa capstone defense namin. Horizontal, mga 3 minutes.
+### 3. Mag-prompt
+> Gawa ng video gamit ang projects/elikas-defense/brief.md
 
-### 3. Ito ang gagawin ni Claude (at itatanong niya)
-1. **Babasahin ang code** at ililista ang features: "Ito ang nakita ko: login, report, map... Alin ang ipapakita?"
-2. **Itatanong kung paano patakbuhin:** database (XAMPP/MySQL), `.env`, at **test account**. Ihanda ang mga ito.
+### 4. Ito ang gagawin ni Claude (at itatanong niya)
+1. **Babasahin ang brief, ang accounts, at ang code.** Itatanong lang ang kulang o hindi malinaw (walang brief? ililista niya ang features na nakita niya at itatanong kung alin ang ipapakita).
+2. **Ipapakita muna ang plano** (features, paano patakbuhin, database, at mga iiwasan) bago magpatakbo ng kahit ano.
 3. **Patatakbuhin ang system** at ire-record ang demo (auto-demo): mga screenshot, video, at automatic na highlights.
 4. **Isusulat ang Taglish script** at ipapakita sa'yo. Dito ka mag-edit o mag-request ng pagbabago.
 5. **Voice over + render** → `out/<project>.mp4`
