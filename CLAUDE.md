@@ -13,6 +13,8 @@ Workspace para gumawa ng videos gamit ang prompt: system demos (hal. capstone pr
 ## Pipeline
 brief → (auto-demo: `npm run capture`) → `script.json` → `npm run voice -- <slug>` → `npm run render -- <slug>`
 
+Bagong clone o kulang ang install: `node scripts/bootstrap.mjs` (tingnan ang `SETUP.md`).
+
 ## Skills (laging gamitin ang tamang skill)
 - **new-video**: entry point para sa kahit anong video request. May presets: system-demo, tutorial, programming-lesson, business-ad.
 - **auto-demo**: patakbuhin ang project sa `sources/` at i-record ang demo nang may automatic highlights.
@@ -32,3 +34,4 @@ brief → (auto-demo: `npm run capture`) → `script.json` → `npm run voice --
 - Huwag i-print, i-commit, o i-share ang `.env`. Sample at test data lang sa demos; walang totoong personal info.
 - Voice cloning: boses lang ng user o ng taong pumayag. Characters: original lang, walang kopya ng copyrighted characters.
 - Windows-friendly: gamitin ang `npm run ...` commands (cross-platform). Iwasan ang inline JSON sa command line.
+- Git (shared repo ito): huwag mag-commit o mag-push direkta sa `main`. Para sa ambag, gumawa ng branch at Pull Request. Huwag isama sa commit ang sariling videos o projects ng user (`projects/<slug>/`, captures sa `public/assets/`) maliban kung hiniling.

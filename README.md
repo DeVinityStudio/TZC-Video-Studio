@@ -1,3 +1,5 @@
+> 👋 **Bagong clone? Basahin ang [SETUP.md](SETUP.md)**
+
 # 🎬 TZC Video Studio
 
 AI video workspace: mag-prompt ka lang, at si Claude ang gagawa ng video. Dalawang chibi characters ang nag-uusap at nagpapaliwanag sa **Taglish**, may voice over, captions, at visuals.

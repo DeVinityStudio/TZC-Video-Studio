@@ -17,6 +17,24 @@ def load_env():
                 os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
+def set_env_key(name, value):
+    """Isulat ang NAME=value sa .env: papalitan ang dating linya kung meron, kung wala idadagdag. Hindi ginagalaw ang ibang keys."""
+    env = ROOT / ".env"
+    lines = env.read_text(encoding="utf-8").splitlines() if env.exists() else []
+    out, found = [], False
+    for line in lines:
+        if not line.strip().startswith("#") and line.split("=", 1)[0].strip() == name:
+            if not found:
+                out.append(f"{name}={value}")
+            found = True
+        else:
+            out.append(line)
+    if not found:
+        out.append(f"{name}={value}")
+    env.write_text("\n".join(out) + "\n", encoding="utf-8")
+    os.environ[name] = value
+
+
 def load_config():
     return json.loads(CONFIG.read_text(encoding="utf-8"))
 

@@ -9,7 +9,7 @@ import json, os, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from studio_lib import ROOT, CONFIG, load_characters, save_character  # noqa: E402
+from studio_lib import ROOT, CONFIG, load_characters, save_character, load_env, set_env_key  # noqa: E402
 
 EDGE_VOICES = [
     ("fil-PH-AngeloNeural", "Tagalog, lalaki"),
@@ -36,6 +36,7 @@ def ask(q, options=None, default=None):
 
 
 def main():
+    load_env()
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     print("🎬  VIDEO STUDIO SETUP\n" + "=" * 40)
 
@@ -52,10 +53,10 @@ def main():
     ], cfg["tts"].get("provider", "auto"))
     cfg["tts"]["provider"] = provider
 
-    if provider in ("auto", "elevenlabs") and not os.environ.get("ELEVENLABS_API_KEY") and not (ROOT / ".env").exists():
+    if provider in ("auto", "elevenlabs") and not os.environ.get("ELEVENLABS_API_KEY"):
         key = ask("ElevenLabs API key (Enter para skip muna)", default="")
         if key:
-            (ROOT / ".env").write_text(f"ELEVENLABS_API_KEY={key}\n")
+            set_env_key("ELEVENLABS_API_KEY", key)
             print("  ✓ Naka-save sa .env (huwag itong i-commit o i-share)")
 
     img = ask("Character art: paano gagawin ang chibi characters?", [
@@ -69,9 +70,8 @@ def main():
         if not os.environ.get(env_name):
             key = ask(f"{env_name} (Enter para skip muna)", default="")
             if key:
-                with open(ROOT / ".env", "a", encoding="utf-8") as f:
-                    f.write(f"{env_name}={key}\n")
-                print("  ✓ Naka-save sa .env")
+                set_env_key(env_name, key)
+                print("  ✓ Naka-save sa .env (huwag itong i-commit o i-share)")
 
     chars = load_characters()
     for cid, ch in chars.items():
