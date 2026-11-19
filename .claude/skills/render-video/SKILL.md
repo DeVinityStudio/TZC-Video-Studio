@@ -24,6 +24,17 @@ npx remotion render src/index.ts Video out/test-clip.mp4 --frames=4800-5300 --pr
 npm run still -- <slug> auto        # o: npm run still -- <slug> 120 480 900
 ```
 
+## YouTube thumbnail
+```bash
+npm run thumbnail -- <slug>         # → out/<slug>-thumbnail.png (1280x720)
+```
+Ginagamit ang characters at theme ng project (kailangan muna ang `npm run voice -- <slug>`). Text options sa `projects/<slug>/thumbnail.json` (lahat optional):
+```json
+{"title": "SETUP
+TUTORIAL", "brand": "TZC Video Studio", "terminal": ["> node scripts/bootstrap.mjs", "✅ Kumpleto na!"], "left": "kodi", "right": "isko", "bubble": "Ang dali pala!"}
+```
+TINGNAN ang PNG bago ibigay: siguraduhing hindi natatakpan ng characters o ng `bubble` ang title. Kapag mahaba ang title, huwag nang gamitin ang `bubble`.
+
 ## Troubleshooting
 - **"Walang timeline"**: patakbuhin muna ang `npm run voice -- <slug>`.
 - **Browser download fails / offline**: `export REMOTION_BROWSER=/path/to/chrome` (anumang Chrome o Chromium).

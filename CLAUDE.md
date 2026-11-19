@@ -34,4 +34,4 @@ Bagong clone o kulang ang install: `node scripts/bootstrap.mjs` (tingnan ang `SE
 - Huwag i-print, i-commit, o i-share ang `.env`. Sample at test data lang sa demos; walang totoong personal info.
 - Voice cloning: boses lang ng user o ng taong pumayag. Characters: original lang, walang kopya ng copyrighted characters.
 - Windows-friendly: gamitin ang `npm run ...` commands (cross-platform). Iwasan ang inline JSON sa command line.
-- Git (shared repo ito): huwag mag-commit o mag-push direkta sa `main`. Para sa ambag, gumawa ng branch at Pull Request. Huwag isama sa commit ang sariling videos o projects ng user (`projects/<slug>/`, captures sa `public/assets/`) maliban kung hiniling.
+- Git (shared repo ito): ang **collaborators** ay huwag mag-commit o mag-push direkta sa `main`. Para sa ambag, gumawa ng branch at Pull Request. Ang **may-ari ng repo (tiannzcris)** lang ang puwedeng mag-merge at mag-push sa `main`, at kapag sinabi lang niya. Huwag isama sa commit ang sariling videos o projects ng user (`projects/<slug>/`, captures sa `public/assets/`) maliban kung hiniling.

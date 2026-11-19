@@ -45,6 +45,7 @@ Buksan ang folder sa **VS Code (Claude Code)** o sa **Claude desktop app**, tapo
 | `npm run voice -- <slug>` | Gumawa ng voice over at timeline |
 | `npm run still -- <slug> auto` | Preview images |
 | `npm run render -- <slug> [--preview]` | I-render ang MP4 |
+| `npm run thumbnail -- <slug>` | YouTube thumbnail (1280x720) gamit ang characters ng video → `out/<slug>-thumbnail.png` |
 | `npm run make -- <slug>` | Voice + render |
 | `npm run studio` | Live preview sa browser |
 | `npm run character -- list / preview <id> / new <id>` | Characters |

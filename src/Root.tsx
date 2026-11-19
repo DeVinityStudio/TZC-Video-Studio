@@ -2,6 +2,7 @@ import React from 'react';
 import {CalculateMetadataFunction, Composition, staticFile} from 'remotion';
 import {ChibiVideo} from './ChibiVideo';
 import {CharacterSheet, calculateSheetMetadata, type SheetProps} from './CharacterSheet';
+import {Thumbnail, calculateThumbnailMetadata, type ThumbnailProps} from './Thumbnail';
 import type {Timeline, VideoProps} from './types';
 
 const calculateMetadata: CalculateMetadataFunction<VideoProps> = async ({props}) => {
@@ -42,6 +43,16 @@ export const RemotionRoot: React.FC = () => (
     height={560}
     defaultProps={{id: 'kodi'} as SheetProps}
     calculateMetadata={calculateSheetMetadata}
+  />
+  <Composition
+    id="Thumbnail"
+    component={Thumbnail}
+    durationInFrames={1}
+    fps={30}
+    width={1280}
+    height={720}
+    defaultProps={{project: 'sample-system-demo'} as ThumbnailProps}
+    calculateMetadata={calculateThumbnailMetadata}
   />
   </>
 );

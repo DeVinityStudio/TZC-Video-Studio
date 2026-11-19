@@ -16,7 +16,8 @@
     "detect": "node scripts/py.mjs scripts/detect_stack.py",
     "capture": "node scripts/demo_capture.mjs",
     "check": "node scripts/check.mjs",
-    "still": "node scripts/still.mjs"
+    "still": "node scripts/still.mjs",
+    "thumbnail": "node scripts/thumbnail.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.545",
