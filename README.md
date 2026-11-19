@@ -1,4 +1,6 @@
 > 👋 **Bagong clone? Basahin ang [SETUP.md](SETUP.md)**
+>
+> 🎥 **Setup video tutorial (5 min):** https://youtu.be/cCciYtC5tWU
 
 # 🎬 TZC Video Studio
 

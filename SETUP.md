@@ -1,7 +1,7 @@
 # 🛠️ SETUP: Paano i-install ang TZC Video Studio sa sarili mong laptop
 
 ## 🎥 Video tutorial
-Mas madali kung papanoorin muna: **[Panoorin ang setup tutorial](VIDEO_LINK_HERE)**
+Mas madali kung papanoorin muna: **[Panoorin ang setup tutorial](https://youtu.be/cCciYtC5tWU)**
 
 Pareho ang laman ng video at ng mga hakbang sa ibaba. Kapag na-stuck ka, bumalik dito.
 
