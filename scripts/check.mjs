@@ -13,7 +13,7 @@ console.log('\n🔍 TZC Video Studio: requirements check\n');
 const major = Number(process.versions.node.split('.')[0]);
 major >= 18 ? ok(`Node.js ${process.versions.node}`) : bad(`Node.js ${process.versions.node} (luma)`, 'I-install ang Node.js LTS: https://nodejs.org');
 const py = run('node', ['scripts/py.mjs', '-c', 'import sys;print(sys.version.split()[0])']);
-py.status === 0 ? ok(`Python ${py.stdout.trim()}`) : bad('Python 3', 'https://www.python.org/downloads/ (i-check ang "Add python.exe to PATH")');
+py.status === 0 ? ok(`Python ${py.stdout.trim()}`) : bad('Python 3', process.platform === 'win32' ? 'Sa terminal: winget install -e --id Python.Python.3.13 → i-off ang python.exe at python3.exe sa App execution aliases → i-restart ang VS Code (SETUP.md)' : 'https://www.python.org/downloads/');
 const ff = run('ffmpeg', ['-version']);
 ff.status === 0 ? ok('ffmpeg') : bad('ffmpeg', process.platform === 'win32' ? 'Sa terminal: winget install Gyan.FFmpeg  (tapos isara at buksan ulit ang VS Code)' : 'brew install ffmpeg / sudo apt install ffmpeg');
 existsSync('node_modules/remotion') ? ok('npm packages') : bad('npm packages', 'npm install');

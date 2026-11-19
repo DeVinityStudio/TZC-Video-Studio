@@ -9,5 +9,7 @@ for (const bin of candidates) {
     process.exit(r.status ?? 1);
   }
 }
-console.error('Hindi makita ang Python 3. I-install mula sa https://www.python.org/downloads/ (i-check ang "Add python.exe to PATH").');
+console.error(process.platform === 'win32'
+  ? 'Hindi makita ang Python 3. Sa terminal: winget install -e --id Python.Python.3.13, i-off ang python.exe at python3.exe sa App execution aliases, tapos i-restart ang VS Code (tingnan ang SETUP.md).'
+  : 'Hindi makita ang Python 3. I-install mula sa https://www.python.org/downloads/');
 process.exit(1);

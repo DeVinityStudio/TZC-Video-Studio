@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {AudioDrivenChibi, Chibi, syntheticMouth} from './Chibi';
+import {planScene, type Sfx} from './camera';
 import {Captions} from './Captions';
 import {getLayout, rectStyle} from './layout';
 import type {TimelineScene, VideoProps, Visual} from './types';
@@ -43,10 +44,8 @@ const SceneVisual: React.FC<{scene: TimelineScene; w: number; h: number; accent:
       break;
     case 'screenshot':
     case 'video':
-      content = <ScreenshotView visual={v as any} w={w} h={h} lines={scene.lines} sceneStart={scene.startFrame} accent={accent} />;
-      break;
     case 'image':
-      content = <ScreenshotView visual={{...(v as any), type: 'screenshot', cursor: false}} w={w} h={h} lines={[]} sceneStart={scene.startFrame} accent={accent} />;
+      content = <ScreenshotView scene={scene} w={w} h={h} accent={accent} />;
       break;
     case 'code':
       content = <CodeView code={v.code} filename={v.filename} highlightLines={v.highlightLines} w={w} h={h} durationInFrames={scene.durationInFrames} accent={accent} />;
@@ -70,6 +69,22 @@ const SceneVisual: React.FC<{scene: TimelineScene; w: number; h: number; accent:
       content = null;
   }
   return <div style={{width: w, height: h, opacity: enter * exit, transform: `translateY(${(1 - enter) * 40}px) scale(${0.96 + enter * 0.04})`}}>{content}</div>;
+};
+
+// Sound-effect files (made by scripts/make_sfx.mjs) and their mix level under the voice.
+const SFX: Record<Sfx['kind'], {file: string; vol: number; len: number}> = {
+  click: {file: 'assets/sfx/click.wav', vol: 0.8, len: 5},
+  scroll: {file: 'assets/sfx/scroll.wav', vol: 0.3, len: 23},
+  whoosh: {file: 'assets/sfx/whoosh.wav', vol: 0.22, len: 19},
+};
+
+const sfxCues = (scenes: TimelineScene[], w: number, h: number): Sfx[] => {
+  const cues: Sfx[] = [];
+  scenes.forEach((s, i) => {
+    if (i > 0) cues.push({kind: 'whoosh', at: Math.max(0, s.startFrame - 4), dur: 16});
+    for (const c of planScene(s, w, h).sfx) cues.push({...c, at: s.startFrame + c.at});
+  });
+  return cues;
 };
 
 export const ChibiVideo: React.FC<VideoProps> = ({timeline}) => {
@@ -134,6 +149,14 @@ export const ChibiVideo: React.FC<VideoProps> = ({timeline}) => {
         </Sequence>
       ))}
       {t.music && <Audio src={staticFile(t.music)} loop volume={t.musicVolume ?? 0.08} />}
+
+      {/* sound effects: whoosh on screen change, scroll on camera scroll, click on clicks (synthesized, public/assets/sfx) */}
+      {t.sfx !== false &&
+        sfxCues(t.scenes, L.panel.w, L.panel.h).map((c, i) => (
+          <Sequence key={`sfx${i}`} from={c.at} durationInFrames={SFX[c.kind].len} layout="none">
+            <Audio src={staticFile(SFX[c.kind].file)} volume={SFX[c.kind].vol * (t.sfxVolume ?? 1)} />
+          </Sequence>
+        ))}
 
       {/* progress bar */}
       <div style={{position: 'absolute', left: 0, bottom: 0, height: 8, width: `${(frame / durationInFrames) * 100}%`, background: t.theme.accent}} />

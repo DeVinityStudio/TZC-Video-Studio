@@ -37,3 +37,4 @@ Naka-cache ang audio ayon sa hash ng (provider, voice, text). Ang binagong linya
 - Isang beses lang: `"say"` field sa line.
 - Paulit-ulit: `pronunciation` map sa config (`"SQL": "es-kyu-el"`). Case-sensitive at buong salita lang.
 - Mas mabagal o mabilis: `tts.edge.rate` (hal. `"-5%"`, `"+10%"`).
+- **Magkaibang boses kahit iisang Edge voice** (hal. dalawang lalaking character): sa `characters/<id>/character.json`, idagdag sa `voices` ang `"edgePitch": "+20Hz"` (mas mataas, mas bata) at/o `"edgeRate": "+10%"`. Ganito ang ginawa kay `isko` para maiba siya kay `kodi`.

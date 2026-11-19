@@ -16,7 +16,7 @@ pip install -r requirements.txt
 npm run check            # tinitingnan kung kumpleto ang requirements
 npm run setup            # piliin ang format, boses, at character art
 ```
-Kailangan: [Node.js LTS](https://nodejs.org), [Python 3](https://www.python.org/downloads/) (i-check ang "Add to PATH"), at ffmpeg (Windows: `winget install Gyan.FFmpeg`).
+Kailangan: [Node.js LTS](https://nodejs.org), Python 3.13 (Windows: `winget install -e --id Python.Python.3.13`, tingnan ang [SETUP.md](SETUP.md#python-3-hakbang)), at ffmpeg (Windows: `winget install Gyan.FFmpeg`).
 
 ## Paano gamitin
 Buksan ang folder sa **VS Code (Claude Code)** o sa **Claude desktop app**, tapos mag-prompt:
@@ -31,6 +31,7 @@ Buksan ang folder sa **VS Code (Claude Code)** o sa **Claude desktop app**, tapo
 | 🤖 **Auto-demo** | Ilagay ang project sa `sources/`. Patatakbuhin ito ni Claude, ire-record, at automatic ang highlights. |
 | 🗣️ **Voice over** | Edge TTS (libre), Google TTS (libre), ElevenLabs (bayad), o **sarili mong boses** |
 | 🧑‍🎨 **Characters** | Mula sa description o reference pic: SVG (libre), AI art (OpenAI/Gemini), o sariling drawings |
+| 🎥 **Smart camera** | Awtomatikong framing, scroll papunta sa target, zoom, focus dim, cursor + click, at sound effects (click, scroll, whoosh) |
 | 🎞️ **Templates** | title, screenshot (pan/zoom + highlight), video, code, steps, flow, product, cta, logo-intro |
 | 📐 **Formats** | Vertical 9:16 (TikTok/Reels) at horizontal 16:9 (YouTube) |
 

@@ -28,7 +28,10 @@ const INSTALL = {
   node: {name: 'Node.js LTS (v18 pataas)', fix: 'https://nodejs.org  (piliin ang LTS)'},
   python: {
     name: 'Python 3',
-    fix: 'https://www.python.org/downloads/  → sa installer, i-check ang "Add python.exe to PATH"',
+    // Ang download button ng python.org ay "Python Install Manager" na (walang "Add to PATH"), kaya winget ang gamit.
+    fix: isWin
+      ? 'Sa terminal: winget install -e --id Python.Python.3.13\n         tapos i-off ang python.exe at python3.exe sa App execution aliases (SETUP.md → Python: 3 hakbang)'
+      : 'https://www.python.org/downloads/',
   },
   ffmpeg: {name: 'ffmpeg', fix: isWin ? 'Sa terminal: winget install Gyan.FFmpeg' : 'brew install ffmpeg  /  sudo apt install ffmpeg'},
 };
@@ -127,7 +130,7 @@ if (missing.size) {
   say('\n❌ Kulang pa ang mga ito. I-install, tapos ISARA AT BUKSAN ULIT ang VS Code, at patakbuhin ulit:  node scripts/bootstrap.mjs\n');
   for (const k of missing) say(`   • ${INSTALL[k].name}\n       → ${INSTALL[k].fix}`);
   if (pythonStoreAlias) {
-    say('\n   💡 Lumabas ang "Python was not found" ng Microsoft Store. Pagkatapos i-install ang Python:');
+    say('\n   💡 Lumabas ang "Python was not found" ng Microsoft Store. Pagkatapos ng winget install:');
     say('      Windows Settings → Apps → Advanced app settings → App execution aliases');
     say('      → i-OFF ang "python.exe" at "python3.exe" (App Installer).');
   }

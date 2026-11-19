@@ -12,13 +12,29 @@ Pareho ang laman ng video at ng mga hakbang sa ibaba. Kapag na-stuck ka, bumalik
 | # | Kailangan | Saan kukunin | Paalala |
 |---|---|---|---|
 | 1 | **Git** | https://git-scm.com/download/win | Default settings lang, i-Next nang i-Next. |
-| 2 | **Node.js LTS** | https://nodejs.org | Piliin ang **LTS** na button. |
-| 3 | **Python 3** | https://www.python.org/downloads/ | ⚠️ Sa unang screen ng installer, **i-check ang "Add python.exe to PATH"** bago i-click ang Install. |
-| 4 | **ffmpeg** | Buksan ang **Command Prompt** o **PowerShell** at i-type: `winget install Gyan.FFmpeg` | Pang-proseso ng audio at video. |
+| 2 | **Node.js LTS** | https://nodejs.org | I-click ang **Get Node.js**. Siguraduhing **LTS** ang version (nakasulat sa ibaba ng page, hal. "Latest LTS"). |
+| 3 | **Python 3.13** | Sa terminal: `winget install -e --id Python.Python.3.13` | ⚠️ Gamitin ang winget, **hindi** ang download button ng python.org. Tingnan ang [Python: 3 hakbang](#python-3-hakbang) sa ibaba. |
+| 4 | **ffmpeg** | Sa terminal: `winget install Gyan.FFmpeg` | Pang-proseso ng audio at video. |
 | 5 | **VS Code** | https://code.visualstudio.com | |
-| 6 | **Claude Code extension** | Sa VS Code: **Extensions** (Ctrl+Shift+X) → hanapin ang **"Claude Code"** (gawa ng Anthropic) → Install | |
+| 6 | **Claude Code extension** | Sa VS Code: **Extensions** (Ctrl+Shift+X) → i-search ang **"Claude Code"** → piliin ang **"Claude Code for VS Code"** ng **Anthropic** (may blue verified check) → Install | Maraming kamukhang extension. Ang official ng Anthropic lang ang i-install. |
 | 7 | **Sariling Claude account** | https://claude.ai | Kailangan ng **paid plan (Pro o Max)** para magamit ang Claude Code. Sariling account mo ang gamitin, huwag makihiram. |
 | 8 | **GitHub account** | https://github.com | Para makuha ang private repo. |
+
+> 💻 **"Terminal"** = Command Prompt, PowerShell, o ang Terminal sa VS Code (**Terminal → New Terminal**).
+
+### Python: 3 hakbang
+Ang download button ng python.org ay nagbibigay na ngayon ng **"Python Install Manager"**, na **walang "Add python.exe to PATH"** checkbox. Kaya ito ang gamitin:
+
+1. Sa terminal, i-type:
+   ```
+   winget install -e --id Python.Python.3.13
+   ```
+2. I-off ang Python ng Microsoft Store: **Windows Settings → Apps → Advanced app settings → App execution aliases** → i-**OFF** ang `python.exe` at `python3.exe` (parehong "App Installer").
+3. **Isara at buksan ulit ang VS Code**, tapos i-check sa terminal:
+   ```
+   python --version
+   ```
+   Dapat may lumabas na `Python 3.13...`.
 
 > 🔁 **Pagkatapos mag-install ng lahat: isara at buksan ulit ang VS Code** (o i-restart ang laptop). Kung hindi, hindi pa makikita ng VS Code ang mga bagong install.
 
@@ -157,7 +173,7 @@ Pagkatapos, patakbuhin ulit ang `node scripts/bootstrap.mjs` para ma-install ang
 
 | Problema | Ayos |
 |---|---|
-| **"Python was not found; run without arguments to install from the Microsoft Store"** | Ang "python" ng Microsoft Store ang tumatakbo, hindi ang na-install mo. **Windows Settings → Apps → Advanced app settings → App execution aliases** → i-**OFF** ang `python.exe` at `python3.exe`. I-restart ang VS Code. Kung hindi pa naka-install, i-install ang Python mula sa python.org (i-check ang "Add python.exe to PATH"). |
+| **"Python was not found; run without arguments to install from the Microsoft Store"** | Ang "python" ng Microsoft Store ang tumatakbo, hindi ang na-install mo. **Windows Settings → Apps → Advanced app settings → App execution aliases** → i-**OFF** ang `python.exe` at `python3.exe`. I-restart ang VS Code. Kung hindi pa naka-install ang Python, sa terminal: `winget install -e --id Python.Python.3.13` (tingnan ang [Python: 3 hakbang](#python-3-hakbang)). |
 | **"... is not recognized"** (`git`, `node`, `npm`, `python`, `ffmpeg`) | Hindi pa naka-install, o **hindi pa na-restart ang VS Code** pagkatapos mag-install. Isara ang **lahat** ng VS Code windows at buksan ulit. Kung ganoon pa rin, i-restart ang laptop. |
 | **"npm.ps1 cannot be loaded because running scripts is disabled"** | Sa PowerShell, i-type ang `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, tapos **Y**. O gumamit ng Command Prompt: sa terminal ng VS Code, i-click ang **⌄** sa tabi ng **+** → **Command Prompt**. |
 | **Humihingi ng password ang git clone** | Hindi tinatanggap ng GitHub ang account password. Hintayin ang **browser sign-in** window, o i-type ang `git credential-manager github login`. |

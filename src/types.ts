@@ -1,16 +1,23 @@
 // Shapes of the generated timeline (public/projects/<slug>/timeline.json).
 // The source you edit is projects/<slug>/script.json; scripts/tts.py turns it into this.
 
-export type Highlight = {x: number; y: number; w: number; h: number; label?: string};
+// cursor: optional [x, y] (fractions) where the cursor points/clicks inside the box (default: box centre)
+export type Highlight = {x: number; y: number; w: number; h: number; label?: string; cursor?: [number, number]};
+
+// Chrome around media: 'browser' (URL bar, websites only), 'window' (apps like VS Code / Settings), 'none'.
+export type FrameType = 'browser' | 'window' | 'none';
+// 'smart' fills the panel and lets the camera show the relevant part; 'contain' shows the whole image.
+export type FitMode = 'smart' | 'contain';
+type MediaOpts = {frame?: FrameType; fit?: FitMode; url?: string; size?: {w: number; h: number}};
 
 export type Visual =
   | {type: 'title'; title: string; subtitle?: string; emoji?: string}
-  | {type: 'screenshot'; src: string; highlight?: Highlight; zoom?: number; caption?: string; cursor?: boolean}
-  | {type: 'video'; src: string; startFrom?: number; muted?: boolean; caption?: string; zoom?: number; highlight?: Highlight}
+  | ({type: 'screenshot'; src: string; highlight?: Highlight; zoom?: number; caption?: string; cursor?: boolean} & MediaOpts)
+  | ({type: 'video'; src: string; startFrom?: number; muted?: boolean; caption?: string; zoom?: number; highlight?: Highlight; cursor?: boolean} & MediaOpts)
   | {type: 'code'; code: string; language?: string; filename?: string; highlightLines?: number[]}
   | {type: 'steps'; title?: string; steps: string[]}
   | {type: 'flow'; title?: string; nodes: string[]}
-  | {type: 'image'; src: string; caption?: string}
+  | ({type: 'image'; src: string; caption?: string} & MediaOpts)
   | {type: 'product'; image?: string; name: string; price?: string; oldPrice?: string; tagline?: string; badges?: string[]}
   | {type: 'cta'; headline: string; sub?: string; contacts?: {icon?: string; text: string}[]; button?: string}
   | {type: 'logo-intro'; logo?: string; name: string; tagline?: string}
@@ -25,6 +32,7 @@ export type TimelineLine = {
   emotion?: string;
   highlight?: Highlight; // per-line override for screenshot highlight
   step?: number; // per-line reveal index for steps/flow
+  click?: boolean; // screenshot: cursor clicks the highlight (ripple + click sound)
 };
 
 export type TimelineScene = {
@@ -54,6 +62,8 @@ export type Timeline = {
   music?: string | null;
   musicVolume?: number;
   watermark?: string | null;
+  sfx?: boolean; // click / scroll / whoosh sound effects (default on)
+  sfxVolume?: number;
   characters: Record<string, CharacterInfo>;
   scenes: TimelineScene[];
   durationInFrames: number;

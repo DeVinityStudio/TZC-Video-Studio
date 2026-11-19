@@ -6,7 +6,7 @@
 | Kailangan | Saan kukunin |
 |---|---|
 | **Node.js** (LTS) | https://nodejs.org |
-| **Python 3** | https://www.python.org/downloads/ → sa installer, **i-check ang "Add python.exe to PATH"** |
+| **Python 3.13** | Sa terminal: `winget install -e --id Python.Python.3.13`, tapos i-off ang `python.exe` at `python3.exe` sa **Windows Settings → Apps → Advanced app settings → App execution aliases** (detalye sa [SETUP.md](SETUP.md#python-3-hakbang)). Huwag gamitin ang download button ng python.org: wala nang "Add to PATH" ang bagong installer doon. |
 | **ffmpeg** | Buksan ang terminal at i-type: `winget install Gyan.FFmpeg` |
 | **VS Code + Claude Code extension** | Para sa programmers. Para sa iba, puwede ang Claude desktop app. |
 
@@ -74,7 +74,7 @@ Hindi mo kailangang kumpletuhin ang lahat. Si Claude ang magtatanong ng kulang.
 
 ## Part 6: Kapag may problema
 Sabihin lang kay Claude ang error. Mga karaniwang problema:
-- `python not found`: i-install ulit ang Python at i-check ang "Add to PATH", tapos i-restart ang VS Code.
+- `python not found` o "Python was not found": i-off ang `python.exe` at `python3.exe` sa **App execution aliases**, tapos i-restart ang VS Code. Kung wala pa ang Python: `winget install -e --id Python.Python.3.13`.
 - `ffmpeg not found`: `winget install Gyan.FFmpeg`, tapos i-restart ang VS Code.
 - Walang boses: kailangan ng internet ang Edge TTS. Subukan ang `npm run check`.
 - Mali ang highlight: *"Ayusin ang highlight sa scene 3, dapat sa Submit button."*

@@ -61,13 +61,13 @@ def spoken_text(line: dict, pron: dict) -> str:
 
 
 # ---------------- providers ----------------
-async def edge_tts_save(text, voice, out: Path, cfg):
+async def edge_tts_save(text, voice, out: Path, cfg, pitch=None, rate=None):
     try:
         import edge_tts
     except ImportError:
         sys.exit("Kulang ang edge-tts. I-install:  pip install edge-tts")
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
-    kw = {"rate": cfg.get("rate", "+0%"), "volume": cfg.get("volume", "+0%")}
+    kw = {"rate": rate or cfg.get("rate", "+0%"), "volume": cfg.get("volume", "+0%"), "pitch": pitch or "+0Hz"}
     if proxy:
         kw["proxy"] = proxy
     await edge_tts.Communicate(text, voice, **kw).save(str(out))
@@ -181,13 +181,17 @@ def main():
             who = line["who"]
             text = spoken_text(line, pron)
             voice = chars[who].get("voices", {}).get(provider, "") if provider != "silent" else "silent"
-            h = hashlib.sha1(f"{provider}|{voice}|{text}|{json.dumps(tts_cfg.get(provider, {}), sort_keys=True)}".encode()).hexdigest()[:10]
+            # optional per-character Edge tweaks (hal. mas batang boses): voices.edgePitch "+20Hz", voices.edgeRate "+10%"
+            vopts = chars[who].get("voices", {})
+            e_pitch, e_rate = (vopts.get("edgePitch"), vopts.get("edgeRate")) if provider == "edge" else (None, None)
+            vkey = voice + (f"@{e_pitch}" if e_pitch else "") + (f"@{e_rate}" if e_rate else "")  # same key as before when unset
+            h = hashlib.sha1(f"{provider}|{vkey}|{text}|{json.dumps(tts_cfg.get(provider, {}), sort_keys=True)}".encode()).hexdigest()[:10]
             fname = f"{n:03d}-{who}-{h}.mp3"
             path = audio_dir / fname
             if a.force or not path.exists() or path.stat().st_size == 0:
                 print(f"  🎙  {n:03d} {who}: {text[:70]}")
                 if provider == "edge":
-                    asyncio.run(edge_tts_save(text, voice, path, tts_cfg.get("edge", {})))
+                    asyncio.run(edge_tts_save(text, voice, path, tts_cfg.get("edge", {}), e_pitch, e_rate))
                 elif provider == "elevenlabs":
                     elevenlabs_save(text, voice, path, tts_cfg.get("elevenlabs", {}))
                 elif provider == "gtts":
@@ -201,7 +205,7 @@ def main():
             dur = int(round(ffprobe_duration(path) * fps))
             entry = {"who": who, "text": line["text"], "audio": f"projects/{a.project}/audio/{fname}",
                      "startFrame": frame, "durationInFrames": dur}
-            for k in ("emotion", "highlight", "step"):
+            for k in ("emotion", "highlight", "step", "click"):
                 if k in line:
                     entry[k] = line[k]
             lines_out.append(entry)
@@ -233,6 +237,8 @@ def main():
         "music": resolve_file(m, a.project) if (m := script.get("music", vcfg.get("music"))) else None,
         "musicVolume": script.get("musicVolume", vcfg.get("musicVolume", 0.07)),
         "watermark": script.get("watermark", vcfg.get("watermark")),
+        "sfx": script.get("sfx", vcfg.get("sfx", True)),
+        "sfxVolume": script.get("sfxVolume", vcfg.get("sfxVolume", 1.0)),
         "characters": characters,
         "scenes": scenes_out,
         "durationInFrames": frame + fps,

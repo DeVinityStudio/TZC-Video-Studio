@@ -5,6 +5,8 @@
   "side": "left",
   "voices": {
     "edge": "fil-PH-AngeloNeural",
+    "edgePitch": "+20Hz",
+    "edgeRate": "+10%",
     "gtts": "tl@1.0",
     "elevenlabs": ""
   },

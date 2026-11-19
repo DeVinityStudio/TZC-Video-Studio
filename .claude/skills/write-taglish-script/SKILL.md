@@ -46,6 +46,7 @@ Para sa paulit-ulit na salita, idagdag na lang sa `pronunciation` ng studio.conf
   "theme": {"accent": "#FFD43B"},  // optional
   "music": "assets/music/bg.mp3",  // optional
   "cast": {"kodi": "left", "isko": "right"},  // optional: override kung saan nakapuwesto
+  "sfx": true,                    // optional: click/scroll/whoosh sound effects (default on; false = off)
   "scenes": [
     {
       "visual": { ...isa sa mga visual sa ibaba... },
@@ -57,6 +58,7 @@ Para sa paulit-ulit na salita, idagdag na lang sa `pronunciation` ng studio.conf
           "say": "optional, iba ang babasahin ng TTS",
           "emotion": "happy",       // happy | excited | surprised | thinking | confused
           "highlight": {"x":0.3,"y":0.4,"w":0.4,"h":0.1,"label":"Sign In"},  // screenshot only
+          "click": true,            // screenshot: cursor clicks the highlight (ripple + click sound)
           "step": 2                 // steps/flow: aling item ang ire-reveal ng linyang ito
         }
       ]
@@ -69,9 +71,9 @@ Para sa paulit-ulit na salita, idagdag na lang sa `pronunciation` ng studio.conf
 | type | fields | gamit |
 |---|---|---|
 | `title` | `title`, `subtitle?`, `emoji?` | intro, section break |
-| `screenshot` | `src`, `url?`, `zoom?` (1.4–1.8 para sa vertical), `highlight?`, `cursor?`, `caption?` | showcase ng UI |
-| `video` | `src`, `startFrom?` (frames), `muted?`, `url?` | screen recording ng system, AI-generated clip |
-| `image` | `src`, `caption?` | diagram, photo, AI art |
+| `screenshot` | `src`, `frame?`, `fit?`, `url?`, `zoom?` (1.4–1.8), `highlight?`, `cursor?`, `caption?` | showcase ng UI |
+| `video` | `src`, `frame?`, `fit?`, `startFrom?` (frames), `muted?`, `url?` | screen recording ng system, AI-generated clip |
+| `image` | `src`, `frame?` (default `none`), `fit?` (default `contain`), `caption?` | diagram, photo, AI art |
 | `code` | `code`, `filename?`, `highlightLines?` | programming lesson (typewriter effect) |
 | `steps` | `title?`, `steps[]` | recap, how-to list |
 | `flow` | `title?`, `nodes[]` | paano gumagana ang system (A ➜ B ➜ C) |
@@ -81,3 +83,26 @@ Para sa paulit-ulit na salita, idagdag na lang sa `pronunciation` ng studio.conf
 | `none` | | chibis at captions lang |
 
 Ang file paths (`src`, `image`, `logo`, `music`) ay hinahanap muna sa `projects/<slug>/` (hal. `assets/logo.png`), tapos sa `public/`. Ang `video` at `screenshot` ay puwedeng may `zoom` at `highlight`: pan at zoom ang camera papunta sa highlight ng bawat linya. Ang highlight coordinates ay fractions ng image (0–1): `x,y` = top-left corner at `w,h` = laki. Tingnan muna ang screenshot bago maglagay ng coordinates.
+
+### Screenshot camera, frame, at sound (para sa `screenshot`, `video`, `image`)
+Awtomatiko ang camera, kaya highlights lang ang ilalagay mo kada linya:
+
+| Option | Saan | Ginagawa |
+|---|---|---|
+| `frame` | visual | `"browser"` (may URL bar, para lang sa **websites**), `"window"` (app window: VS Code, Settings, installer), `"none"` (walang chrome; para sa screenshot na may sarili nang browser/window UI, o images). Default: `browser` kapag may `url`, `none` sa `image`, `window` sa iba. |
+| `fit` | visual | `"smart"` (default sa screenshot/video): pinupuno ang frame, at kapag matangkad o malaki ang image, ang bahaging may kinalaman lang ang ipinapakita. `"contain"` (default sa image): buong image, walang crop. |
+| `zoom` | visual | Max zoom papunta sa highlight (hal. `1.5`). Hindi lalampas sa laki na buo pa ring kita ang highlight, kaya **gawing masikip ang highlight** (hal. pangalan lang ng file, hindi buong row) para may zoom. |
+| `highlight` | line | Ang tinuturo. Kapag nasa labas ng view: magsisimula ang camera sa itaas, dahan-dahang mag-i-scroll papunta roon, tapos mag-zoom. May focus dim (35%, walang blur) sa paligid. |
+| `highlight.cursor` | line | Optional `[x, y]` (fractions) kung saan mismo ituturo o iki-click ng cursor sa loob ng highlight, hal. ang toggle sa dulo ng isang row. Default: gitna. |
+| `click` | line | `true` = iki-click ng cursor ang highlight (ripple + click sound). Para lang sa totoong click o pagpili; huwag sa "tingnan mo ito". |
+| `cursor` | visual | `false` = walang cursor. |
+| `sfx` | script | `false` = walang sound effects sa project. `sfxVolume` (default `1`) para hinaan o lakasan. |
+
+Sound effects (synthesized, nasa `public/assets/sfx/`, gawa ng `node scripts/make_sfx.mjs`): **click** sa bawat `click`, **scroll** kapag nag-scroll ang camera, at mahinang **whoosh** kapag lumipat ng scene.
+
+Halimbawa: tall na VS Code Explorer screenshot na nasa ibaba ang target:
+```json
+{"visual": {"type": "screenshot", "src": "assets/07-explorer.png", "frame": "window", "zoom": 1.5},
+ "lines": [{"who": "kodi", "text": "Buksan ang *SETUP.md*.", "highlight": {"x": 0.085, "y": 0.814, "w": 0.35, "h": 0.021, "label": "SETUP.md"}, "click": true}]}
+```
+
