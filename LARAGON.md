@@ -46,10 +46,14 @@ Mga patakaran sa libreng gamit (Free License Policy at EULA):
 
 ## 4. Buksan ang Laragon (at ang license warning)
 1. Pindutin ang **Windows key**, i-type ang **`Laragon`**, at buksan ito.
-   <!-- screenshot: docs/laragon/00-start-menu.png (Start menu search para sa Laragon) -->
-2. **Lalabas ang "Laragon is running without a license!" warning**, at **magbubukas ang browser** sa Free License Policy page. Normal ito sa libreng version at lumalabas tuwing bubuksan ang Laragon (tingnan ang [seksyon 2](#2-libre-ba-ito-para-sa-estudyante-at-capstone)).
-   <!-- screenshot: docs/laragon/11-license-warning.png ("Laragon is running without a license!" warning) -->
-   - Isara ang warning, at puwede mo ring isara ang browser tab.
+
+   ![Start menu: i-type ang Laragon, tapos Open](docs/laragon/00-start-menu.png)
+
+2. **Lalabas ang license reminder**: ang mensaheng *"Laragon is running without a license!"*, isang **License Key** na window, at **magbubukas ang browser** sa Free License Policy page. Normal ito sa libreng version at lumalabas tuwing bubuksan ang Laragon (tingnan ang [seksyon 2](#2-libre-ba-ito-para-sa-estudyante-at-capstone)).
+
+   ![License Key window: i-click ang Close](docs/laragon/11-license-warning.png)
+
+   - Sa **License Key** na window, i-click ang **Close**. Hindi kailangan ng key para sa libreng non-commercial na gamit. Puwede mo ring isara ang browser tab.
    - ⚠️ **Mukhang nawawala ang Laragon window?** Natatakpan lang ito ng browser. Pindutin ang **Alt+Tab** at piliin ang Laragon, o i-click ang **Laragon icon sa system tray** (tingnan ang [seksyon 6](#6-add-laragon-to-path-para-gumana-ang-php-at-mysql-sa-terminal), Paraan B).
 
 ![Laragon main window](docs/laragon/02-main-window.png)
@@ -59,7 +63,7 @@ Mga patakaran sa libreng gamit (Free License Policy at EULA):
 - Listahan ng services: **Apache** (port 80), **MySQL** (port 3306), at Mailpit.
 - Mga button sa ibaba: **Start All**, **Web** (bubuksan ang website sa browser), **Database** (HeidiSQL), **Terminal**, at **Root** (bubuksan ang `C:\laragon\www\` sa File Explorer).
 
-<!-- screenshot: docs/laragon/13-full-menu.png (ang buong Menu) -->
+![Ang buong Menu (habang tumatakbo ang services, kaya "Stop" ang nasa menu)](docs/laragon/13-full-menu.png)
 
 ---
 
@@ -84,11 +88,20 @@ Kailangan ito para makapagpatakbo si Claude ng `php artisan`, `composer`, at `my
 
 **Paraan B: sa system tray (tabi ng orasan)**
 1. I-click ang **^** (*Show hidden icons*) sa tabi ng orasan sa taskbar.
-2. Hanapin ang Laragon icon: **light blue na parisukat** (hindi elepante). Kapag itinapat ang mouse, lalabas ang *"Left click: Open Laragon - Right click: Menu"*.
-3. **Right-click** ito, tapos **Tools → Path → Add Laragon to Path**. (Left-click naman para buksan ang Laragon window.)
+2. Hanapin ang Laragon icon. **Nagbabago ang itsura nito depende sa status:**
 
-![Show hidden icons at ang Laragon tray icon (light blue na parisukat)](docs/laragon/05-tray-show-hidden-icons.png)
-<!-- screenshot: docs/laragon/06-tray-menu-path.png (right-click menu ng tray icon → Tools → Path) -->
+   | Tray icon | Ibig sabihin |
+   |---|---|
+   | 🐘 **Light blue na elepante** | Naka-**stop** ang services (may **Start All** sa menu nito) |
+   | 🟦 **Light blue na parisukat** | **Tumatakbo** ang services (pagkatapos ng Start All; may **Stop** sa menu) |
+
+   Kapag itinapat ang mouse, lalabas ang *"Left click: Open Laragon - Right click: Menu"*.
+3. **Right-click** ito, tapos **Tools → Path → Add Laragon to Path**. Lalabas ang menu malapit sa orasan. (Left-click naman para buksan ang Laragon window.)
+
+![Tray icon habang tumatakbo: light blue na parisukat](docs/laragon/05-tray-show-hidden-icons.png)
+![Tray menu habang naka-stop (elepante ang icon, may Start All): Tools → Path → Add Laragon to Path](docs/laragon/06-tray-menu-path.png)
+
+> 💡 Mabilis na paraan para malaman kung naka-Start All na: tingnan lang ang tray icon. **Parisukat = tumatakbo**, **elepante = naka-stop**.
 
 **Pagkatapos:**
 1. **Isara ang LAHAT ng VS Code windows** at buksan ulit. (Kung hindi, hindi pa makikita ng terminal ang bagong Path.)
@@ -188,7 +201,7 @@ Default ng Laragon: `root` na walang password. Para sa Paraan A, `APP_URL=http:/
 2. I-click ang bagong database sa kaliwa para mapili ito.
 3. **File → Run SQL file...** → piliin ang `.sql` file → hintaying matapos.
 
-<!-- screenshot: docs/laragon/10-heidisql-run-sql.png (HeidiSQL: File → Run SQL file...) -->
+![HeidiSQL: File → Run SQL file...](docs/laragon/10-heidisql-run-sql.png)
 
 **Kung may migrations at seeders (Laravel):**
 1. Gumawa ng database (hakbang 1 sa itaas).
@@ -206,7 +219,8 @@ Default ng Laragon: `root` na walang password. Para sa Paraan A, `APP_URL=http:/
 
 | Problema | Ayos |
 |---|---|
-| **Biglang nawala ang Laragon window pagkabukas** | Natatakpan lang ito ng browser na binuksan ng license warning. **Alt+Tab** → Laragon, o i-click ang light blue na Laragon icon sa system tray. |
+| **Biglang nawala ang Laragon window pagkabukas** | Natatakpan lang ito ng browser na binuksan ng license warning. **Alt+Tab** → Laragon, o i-click ang Laragon icon sa system tray (elepante kapag naka-stop, parisukat kapag tumatakbo). |
+| **Hindi sigurado kung tumatakbo ang Laragon** | Tingnan ang tray icon: **parisukat = tumatakbo**, **elepante = naka-stop**. Kapag elepante, buksan ang Laragon at i-click ang **Start All**. |
 | **"Laragon is running without a license!"** tuwing bubuksan | Normal ito sa libreng version, at kumpleto pa rin ang features (tingnan ang [seksyon 2](#2-libre-ba-ito-para-sa-estudyante-at-capstone)). Isara lang ang warning. Huwag itong i-bypass. |
 | **"php is not recognized"** o **"mysql is not recognized"** | Hindi pa naka-**Add Laragon to Path** ([seksyon 6](#6-add-laragon-to-path-para-gumana-ang-php-at-mysql-sa-terminal)), o hindi pa na-restart ang VS Code. Isara ang **lahat** ng VS Code windows at buksan ulit. |
 | **XAMPP pa rin ang PHP sa `php -v`** | Alisin ang `C:\xampp\php` sa **System** PATH (tingnan ang dulo ng [seksyon 6](#6-add-laragon-to-path-para-gumana-ang-php-at-mysql-sa-terminal)), tapos i-restart ang VS Code. |
