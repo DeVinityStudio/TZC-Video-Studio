@@ -4,7 +4,7 @@ Para sa: ad ng negosyo, produkto, o serbisyo, kahit walang website. Prompt lang 
 **Kailangang inputs** (hingin lang ang wala):
 - Pangalan ng negosyo, ano ang ibinebenta, at promo (presyo o discount)
 - Target customers at lugar
-- Logo at product photos → `projects/<slug>/assets/`. **Kapag wala**, itanong: (a) libreng SVG drawings ni Claude (default), (b) AI images (may bayad, `npm run gen-image`), o (c) sariling photos. Tingnan ang "Visual materials" sa new-video skill.
+- Logo at product photos → `projects/<slug>/assets/`. **Kapag wala**, itanong: (a) libreng SVG drawings na ikaw ang gagawa (default; sa lite mode, ang ready-made SVGs sa `projects/sample-bakery-ad/assets/`), (b) AI images (may bayad, `npm run gen-image`), o (c) sariling photos. Tingnan ang "Visual materials" sa new-video skill.
 - Contact: FB page, number, address, delivery o pick-up
 - References → `projects/<slug>/references/` (style na gustong gayahin)
 

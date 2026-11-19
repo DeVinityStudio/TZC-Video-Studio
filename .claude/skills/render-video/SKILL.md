@@ -36,6 +36,7 @@ TUTORIAL", "brand": "TZC Video Studio", "terminal": ["> node scripts/bootstrap.m
 TINGNAN ang PNG bago ibigay: siguraduhing hindi natatakpan ng characters o ng `bubble` ang title. Kapag mahaba ang title, huwag nang gamitin ang `bubble`.
 
 ## Troubleshooting
+- **Bago ang lahat**: `npm run validate -- <slug>`. Karamihan ng render errors (walang file, maling visual type, sirang JSON) ay nahuhuli nito nang may malinaw na mensahe.
 - **"Walang timeline"**: patakbuhin muna ang `npm run voice -- <slug>`.
 - **Browser download fails / offline**: `export REMOTION_BROWSER=/path/to/chrome` (anumang Chrome o Chromium).
 - **Mabagal**: idagdag ang `--concurrency=50%`, o gamitin ang `--preview` habang nag-e-edit.

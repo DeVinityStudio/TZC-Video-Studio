@@ -11,7 +11,7 @@ Workspace para gumawa ng videos gamit ang prompt: system demos (hal. capstone pr
 - `out/`: final MP4s at stills.
 
 ## Pipeline
-`npm run new-project -- <slug>` → brief (basahin nang buo; ipakita ang plano bago magpatakbo) → (auto-demo: `npm run capture`) → `script.json` → `npm run voice -- <slug>` → `npm run render -- <slug>`
+`npm run new-project -- <slug>` → brief (basahin nang buo; ipakita ang plano bago magpatakbo) → (auto-demo: `npm run capture`) → `script.json` → `npm run validate -- <slug>` → `npm run voice -- <slug>` → `npm run render -- <slug>`
 
 Bagong clone o kulang ang install: `node scripts/bootstrap.mjs` (tingnan ang `SETUP.md`).
 
@@ -24,6 +24,11 @@ Bagong clone o kulang ang install: `node scripts/bootstrap.mjs` (tingnan ang `SE
 - **render-video**: preview, render, stills, at troubleshooting.
 - **studio-setup**: install, settings, at theme.
 - **add-template**: bagong visual o scene type.
+
+## Ibang AI agents (Codex, OpenCode, Antigravity, at iba pa)
+- `.claude/skills/` ang **iisang source of truth** ng skills. Ang `.agents/skills/` ay generated na kopya para sa ibang agents. **Kapag binago, dinagdagan, o binura ang anumang nasa `.claude/skills/`, patakbuhin ang `npm run sync-skills`** at i-commit ang dalawang folder nang sabay. Ang `npm run sync-skills -- --check` ay nagre-report kapag hindi naka-sync. Huwag i-edit ang `.agents/skills/` nang direkta.
+- Ang `AGENTS.md` ang universal instructions para sa ibang agents (`GEMINI.md` at `QWEN.md` ay pointer lang dito). **Kapag binago ang folder map, pipeline, rules, o listahan ng skills dito sa CLAUDE.md, i-update din ang `AGENTS.md`** (at baligtad).
+- Users guide: `AI-AGENTS.md` (aling agent, libre o bayad) at `MANUAL.md` (walang AI). Ang "Lite mode" (walang vision o mahinang model) ay nasa new-video, auto-demo, at write-taglish-script skills.
 
 ## Rules
 - Main language ng dialogue ay **Tagalog**. Panatilihing English ang UI labels at technical terms (naka-`*asterisk*`) at ipaliwanag sa Tagalog.

@@ -5,7 +5,7 @@ Alamin kung anong klaseng project ang nasa sources/<name> at paano ito patakbuhi
   python3 scripts/detect_stack.py <name>        (o buong path)
 
 Hindi nito pinapatakbo ang project. Nagbibigay lang ito ng summary at mga mungkahing command
-para mabasa ni Claude at ng user bago mag-auto-demo.
+para mabasa ng AI agent at ng user bago mag-auto-demo.
 """
 import json, os, re, shutil, sys
 from pathlib import Path

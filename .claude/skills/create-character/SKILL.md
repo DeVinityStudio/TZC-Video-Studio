@@ -1,6 +1,6 @@
 ---
 name: create-character
-description: Gumawa o baguhin ang chibi character mula sa description o reference picture: libreng SVG (gawa ni Claude), AI-generated art (OpenAI/Gemini), o sariling drawings ng user. Use when the user describes a character, sends a reference pic, wants a new or custom character, or wants to change how a character looks.
+description: Gumawa o baguhin ang chibi character mula sa description o reference picture: libreng SVG (gawa ng AI agent), AI-generated art (OpenAI/Gemini), o sariling drawings ng user. Use when the user describes a character, sends a reference pic, wants a new or custom character, or wants to change how a character looks.
 ---
 
 # Create character
@@ -34,7 +34,7 @@ Isalin ang description o reference picture sa `look`:
 | `hat` + `hatColor` | `none` `cap` `beanie` `hardhat` `graduation` |
 | `accessory` + `accessoryColor` | `none` `headphones` `bow` `headband` |
 
-Steps: `npm run character -- new <id> --name "Maya"`, i-edit ang `look`, tapos `npm run character -- preview <id>` at **TINGNAN ang `characters/<id>/preview.png`**. Ulitin hanggang tugma.
+Steps: `npm run character -- new <id> --name "Maya"`, i-edit ang `look`, tapos `npm run character -- preview <id>` at **TINGNAN ang `characters/<id>/preview.png`**. Ulitin hanggang tugma. (Walang vision? Ipabukas sa user ang preview.png at itanong kung tugma.)
 Kapag may reference picture: tingnan ito, at kunin ang kulay ng buhok, balat, damit, at accessories.
 
 ## Option B: AI-generated art (mas maganda, may bayad)
@@ -46,7 +46,7 @@ npm run character -- preview <id>
 ```
 Gumagawa ito ng idle, tapos ine-edit ang idle para sa talk (bukas ang bibig) at blink, para pare-pareho ang itsura. Tinatanggal din nito ang background. **Sabihin muna sa user na may bayad ito bago patakbuhin.** Kung hindi magkapareho ang poses, ulitin o ayusin ang description.
 
-## Option D: Mascot (produkto o bagay na may mukha), libreng SVG ni Claude
+## Option D: Mascot (produkto o bagay na may mukha), libreng SVG na ikaw ang gagawa
 Para sa business ads: hal. pandesal, tasa ng kape, o damit na may mukha, na nagsasalita gaya nina Kodi at Pixie. Halimbawa: `characters/pandi/`.
 1. Isulat ang **tatlong SVG** sa `characters/<id>/`: `idle.svg` (nakangiti, mulat), `talk.svg` (parehong-pareho, pero **bukas ang bibig**), at `blink.svg` (parehong-pareho, pero **nakapikit**). Pinakamadali kung iisang template ang katawan at mukha lang ang nag-iiba.
    - Style: flat, makapal na outline (`#3B2A20`), malalaking mata na may highlight, blush, maliliit na braso at paa. Tingnan ang "Walang assets?" sa **write-taglish-script**.

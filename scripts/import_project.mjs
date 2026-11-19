@@ -318,5 +318,5 @@ if (!info) {
   list('Notes:', info.notes);
 }
 const skippedDeps = ['node_modules/', 'vendor/', 'venv/', '.venv/'].filter((k) => skipped[k]);
-if (skippedDeps.length) console.log(`\n   ℹ️  Hindi kinopya ang ${skippedDeps.join(', ')}. I-install ulit sa loob ng sources/${name} (gagawin ito ni Claude pagkatapos magtanong).`);
-console.log(`\n👉 Sabihin kay Claude: "Gawa tayo ng system demo video ng project namin (nasa sources/${name})."\n`);
+if (skippedDeps.length) console.log(`\n   ℹ️  Hindi kinopya ang ${skippedDeps.join(', ')}. I-install ulit sa loob ng sources/${name} (gagawin ito ng AI agent pagkatapos magtanong).`);
+console.log(`\n👉 Sabihin sa AI agent mo: "Gawa tayo ng system demo video ng project namin (nasa sources/${name})."\n`);

@@ -4,9 +4,9 @@
 Paano sagutan:
 - Isulat ang sagot pagkatapos ng colon (:) ng bawat tanong.
 - Ang mga linyang nagsisimula sa "> Hal." ay halimbawa lang. Puwede mo silang burahin.
-- Kung hindi alam o hindi kailangan, isulat ang "wala" o "hindi alam". Si Claude ang magtatanong ng kulang.
+- Kung hindi alam o hindi kailangan, isulat ang "wala" o "hindi alam". Ang AI agent ang magtatanong ng kulang.
 - WALANG PASSWORD DITO. Ang test accounts ay nasa accounts.local.md (hindi napupunta sa GitHub).
-- Puwede ring ipasagot ito sa ChatGPT o Claude chat gamit ang HANDOFF-PROMPT.md.
+- Puwede ring ipasagot ito sa ChatGPT, Claude, o Gemini chat gamit ang HANDOFF-PROMPT.md.
 -->
 
 ## A. Tungkol sa video

@@ -1,10 +1,10 @@
 # Brief: sample-bakery-ad
 
-<!-- Sample project: pekeng bakery para ipakita ang LIBRENG drawings ni Claude (Option a). Walang totoong negosyo, numero, o address. -->
+<!-- Sample project: pekeng bakery para ipakita ang LIBRENG SVG drawings ng AI agent (Option a). Walang totoong negosyo, numero, o address. -->
 
 ## A. Tungkol sa video
 - **Uri ng video:** business-ad
-- **Layunin:** Sample na nagpapakitang puwedeng gumawa ng ad kahit walang logo, product photos, o background (lahat ay SVG na drawing ni Claude).
+- **Layunin:** Sample na nagpapakitang puwedeng gumawa ng ad kahit walang logo, product photos, o background (lahat ay SVG na drawing ng AI agent).
 - **Audience (sino ang manonood):** Mga gustong subukan ang studio para sa maliit na negosyo
 - **Format:** vertical (TikTok, Reels)
 - **Haba:** mga 30 segundo
@@ -23,6 +23,6 @@
 - **Mga salitang hindi dapat gamitin:** Walang totoong phone number o address. May "DEMO" label sa title, logo, at CTA.
 
 ## G. Assets at references
-- **Logo:** assets/logo.svg (drawing ni Claude)
-- **Screenshots o recordings na meron na:** assets/pandesal.svg, assets/ensaymada.svg, assets/bakery-front.svg, assets/bakery-kitchen.svg (lahat ay drawing ni Claude)
+- **Logo:** assets/logo.svg (SVG drawing)
+- **Screenshots o recordings na meron na:** assets/pandesal.svg, assets/ensaymada.svg, assets/bakery-front.svg, assets/bakery-kitchen.svg (lahat ay SVG drawing)
 - **Iba pang notes:** Mascot: characters/pandi (idle, talk, blink na SVG)

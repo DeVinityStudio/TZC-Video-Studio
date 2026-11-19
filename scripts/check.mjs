@@ -27,5 +27,7 @@ try {
 } catch {
   bad('Playwright (auto-demo)', 'npm install && npx playwright install chromium');
 }
+const sk = run('node', ['scripts/sync_skills.mjs', '--check']);
+sk.status === 0 ? ok('Skills para sa ibang AI agents (.agents/skills naka-sync)') : bad('Skills para sa ibang AI agents (.agents/skills hindi naka-sync)', 'npm run sync-skills');
 existsSync('.env') ? ok('.env (API keys) — optional') : console.log('  ➖ .env wala pa (optional: para sa ElevenLabs / AI character art)');
 console.log('');

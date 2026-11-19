@@ -18,6 +18,8 @@ Pareho ang laman ng video at ng mga hakbang sa ibaba. Kapag na-stuck ka, bumalik
 | 5 | **VS Code** | https://code.visualstudio.com | |
 | 6 | **Claude Code extension** | Sa VS Code: **Extensions** (Ctrl+Shift+X) → i-search ang **"Claude Code"** → piliin ang **"Claude Code for VS Code"** ng **Anthropic** (may blue verified check) → Install | Maraming kamukhang extension. Ang official ng Anthropic lang ang i-install. |
 | 7 | **Sariling Claude account** | https://claude.ai | Kailangan ng **paid plan (Pro o Max)** para magamit ang Claude Code. Sariling account mo ang gamitin, huwag makihiram. |
+
+> 🤖 **Walang Claude subscription?** Laktawan ang #6 at #7. Puwede ang **Codex** (kasama sa ChatGPT, pati ang Free plan) o iba pang **libreng AI agent**: tingnan ang [AI-AGENTS.md](AI-AGENTS.md) para sa install steps. **Walang AI?** Puwede rin: [MANUAL.md](MANUAL.md).
 | 8 | **GitHub account** | https://github.com | Para makuha ang private repo. |
 
 > 💻 **"Terminal"** = Command Prompt, PowerShell, o ang Terminal sa VS Code (**Terminal → New Terminal**).
@@ -87,12 +89,12 @@ Ito ang gagawin nito: i-install ang packages (`npm install`), ang browser para s
 
 Kapag may ❌ sa dulo: i-install ang kulang, **i-restart ang VS Code**, at patakbuhin ulit ang `node scripts/bootstrap.mjs`. Ligtas itong ulitin.
 
-### Option B: Ipagawa kay Claude Code
-I-click ang **Claude** icon sa VS Code para buksan ang Claude Code panel, tapos i-paste:
+### Option B: Ipagawa sa AI agent (Claude Code, Codex, at iba pa)
+**Claude Code:** i-click ang **Claude** icon sa VS Code para buksan ang Claude Code panel. **Codex o ibang CLI agent:** sa terminal ng VS Code (nasa studio folder), i-type ang `codex` (o `agy`, `opencode`, at iba pa; tingnan ang [AI-AGENTS.md](AI-AGENTS.md)). Tapos i-paste:
 
-> Bagong clone ko ang studio na ito at unang beses ko itong gagamitin. Basahin ang CLAUDE.md at SETUP.md, tapos patakbuhin ang `node scripts/bootstrap.mjs`. Kung may kulang na program (Git, Node.js, Python, ffmpeg), sabihin sa akin kung paano i-install at hintayin ako. Ayusin ang anumang error. Pagkatapos, gawin ang sample: `npm run make -- sample-business-ad --preview`, at sabihin sa akin kung may boses at maayos ang video.
+> Bagong clone ko ang studio na ito at unang beses ko itong gagamitin. Basahin ang AGENTS.md (o CLAUDE.md) at SETUP.md, tapos patakbuhin ang `node scripts/bootstrap.mjs`. Kung may kulang na program (Git, Node.js, Python, ffmpeg), sabihin sa akin kung paano i-install at hintayin ako. Ayusin ang anumang error. Pagkatapos, gawin ang sample: `npm run make -- sample-business-ad --preview`, at sabihin sa akin kung may boses at maayos ang video.
 
-Hihingi ng permiso si Claude bago magpatakbo ng commands. Basahin ang hinihingi, tapos i-click ang **Yes** o **Allow**.
+Hihingi ng permiso ang AI agent bago magpatakbo ng commands. Basahin ang hinihingi, tapos i-click ang **Yes** o **Allow**.
 
 ### ✅ Subukan
 ```
@@ -122,7 +124,7 @@ O kaya patakbuhin ang `npm run setup`, at itatanong nito ang keys.
 - Ang ElevenLabs voice ay **naka-tali sa account ng may-ari nito**. Ang **cloned voice** ng may-ari ng studio (o ng kahit sinong kaklase) ay hindi gagana sa account mo. Hindi rin puwedeng gamitin ang boses ng iba nang walang permiso.
 - Kaya dalawa ang choices mo:
   1. **Libreng Edge TTS:** iwanang blangko ang `ELEVENLABS_API_KEY`. Ito ang default, at maganda na ang Tagalog.
-  2. **Sarili mong ElevenLabs voice:** gamitin ang sarili mong voice ID (mula sa Voice Library ng account mo o sarili mong clone). Sabihin kay Claude: *"Gamitin ang ElevenLabs voice ID ko na `...` para kay kodi"*, o patakbuhin ang `npm run setup`.
+  2. **Sarili mong ElevenLabs voice:** gamitin ang sarili mong voice ID (mula sa Voice Library ng account mo o sarili mong clone). Sabihin sa AI agent: *"Gamitin ang ElevenLabs voice ID ko na `...` para kay kodi"*, o patakbuhin ang `npm run setup`.
 - Kung may error na **"voice not found"** sa ElevenLabs, voice ID ng iba ang nasa character. Palitan ito ng sarili mo, o gumamit ng Edge: `npm run make -- <project> --provider edge`.
 
 ---
@@ -142,10 +144,10 @@ Gagawa ito ng `projects/elikas-defense/` na may `brief.md` at `accounts.local.md
 **3. Ilagay ang test accounts sa `accounts.local.md`** (isang block kada role, hal. Admin at User).
 - Hindi ito napupunta sa GitHub (naka-ignore ang `*.local.md`). Test accounts lang, hindi totoong account.
 
-**4. Isahang prompt sa Claude Code:**
+**4. Isahang prompt sa AI agent mo** (Claude Code, Codex, at iba pa):
 > Gawa ng video gamit ang projects/elikas-defense/brief.md
 
-Babasahin ni Claude ang brief at ang accounts, itatanong lang ang kulang, at **ipapakita muna ang plano** bago magpatakbo ng kahit ano. Lalabas ang video sa `out/<project>.mp4`.
+Babasahin ng AI agent ang brief at ang accounts, itatanong lang ang kulang, at **ipapakita muna ang plano** bago magpatakbo ng kahit ano. Lalabas ang video sa `out/<project>.mp4`.
 
 ### Nasaan ang code ng system?
 - **Nasa ibang folder (Desktop, Downloads, at iba pa)?** I-import sa `sources/`. Hindi kinokopya ang mabibigat na files (node_modules, vendor, .git, build, logs, at video na lampas 50MB).
@@ -166,7 +168,7 @@ Puwede pa ring isahang prompt kahit walang brief. Mga halimbawa:
 | **Business ad** | *"Gawa ng 30-second TikTok ad para sa milk tea shop ko na 'Sip ni Ana'. Brown sugar milk tea ₱79. Nasa projects/sipniana/assets ang logo."* |
 | **Lesson** | *"Programming lesson tungkol sa for loop sa Python, para sa 1st year IT students. Vertical, mga 1 minute."* |
 
-Si Claude ang magtatanong ng kulang, at ipapakita muna niya ang script bago ituloy.
+Ang AI agent ang magtatanong ng kulang, at ipapakita muna nito ang script bago ituloy. Walang AI? Kopyahin ang isang sample at i-edit nang mano-mano: [MANUAL.md](MANUAL.md).
 
 💡 Gumamit ng **sariling pangalan ng project** (hal. `juan-inventory-demo`) para hindi magka-conflict sa updates. Para sa mas detalyadong gabay, basahin ang [GUIDE.md](GUIDE.md).
 
@@ -179,7 +181,7 @@ Kapag may bagong features o ayos ang studio:
 
 Pagkatapos, patakbuhin ulit ang `node scripts/bootstrap.mjs` para ma-install ang anumang bagong packages. Ligtas ito kahit walang nagbago.
 
-⚠️ Kapag lumabas ang **"Your local changes would be overwritten"**, may binago ka sa isang shared file (hal. `studio.config.json` pagkatapos ng `npm run setup`, o isang character). Sabihin kay Claude: *"May error sa git pull. Tulungan mo akong i-save ang changes ko at kunin ang updates."*
+⚠️ Kapag lumabas ang **"Your local changes would be overwritten"**, may binago ka sa isang shared file (hal. `studio.config.json` pagkatapos ng `npm run setup`, o isang character). Sabihin sa AI agent: *"May error sa git pull. Tulungan mo akong i-save ang changes ko at kunin ang updates."*
 
 ---
 
@@ -189,7 +191,7 @@ Pagkatapos, patakbuhin ulit ang `node scripts/bootstrap.mjs` para ma-install ang
    - Sa VS Code, i-click ang branch name sa **ibabang-kaliwa** (`main`) → **Create new branch...** → pangalan, hal. `juan/quiz-template`.
    - Gawin ang changes. Sa **Source Control**, i-click ang **+** sa mga file na **kasama lang sa ambag mo**, mag-type ng message, tapos **Commit**.
    - I-click ang **Publish Branch**. Sa GitHub, i-click ang **Compare & pull request**, ipaliwanag ang ginawa, at **Create pull request**.
-   - O sabihin kay Claude: *"Gumawa ng bagong branch at commit para sa change na ito, tapos tulungan akong gumawa ng Pull Request."*
+   - O sabihin sa AI agent: *"Gumawa ng bagong branch at commit para sa change na ito, tapos tulungan akong gumawa ng Pull Request."*
    - Ang may-ari ang magre-review at magme-merge.
 3. **Hindi kailangang i-push ang sarili mong videos o projects.** Naka-ignore na ang `out/` (videos) at `sources/` (code ng system mo). Ang sarili mong `projects/<pangalan>/` at screenshots sa `public/assets/` ay hayaan lang sa laptop mo. Huwag isama ang mga ito sa commit.
    - Kapag nagtanong ang VS Code ng *"stage all your changes and commit them directly?"*, piliin ang **Cancel** at piliin lang ang files na kailangan.
@@ -208,4 +210,4 @@ Pagkatapos, patakbuhin ulit ang `node scripts/bootstrap.mjs` para ma-install ang
 | **"Repository not found"** | Hindi pa tinanggap ang invite (Hakbang 2), o ibang GitHub account ang naka-login. |
 | **Walang boses ang video** | Kailangan ng internet ang Edge TTS. Patakbuhin ang `npm run check`. |
 | **Mabagal o pumapalya ang install** | Baka nasa OneDrive folder (Hakbang 3). I-clone ulit sa `C:\Users\<pangalan mo>\`. |
-| **Iba pang error** | I-copy ang buong error at i-paste kay Claude Code: *"Ayusin mo ito: ..."* |
+| **Iba pang error** | I-copy ang buong error at i-paste sa AI agent mo (Claude Code, Codex, at iba pa): *"Ayusin mo ito: ..."* |

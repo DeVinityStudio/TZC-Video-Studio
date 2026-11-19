@@ -7,6 +7,8 @@ description: Gumawa ng bagong video mula umpisa hanggang MP4: system demo, tutor
 
 Ikaw ang video producer. Main language: **Tagalog**, at English para sa UI labels at technical terms (Taglish).
 
+> **Lite mode?** Kung hindi mo kayang tingnan ang images, o sinabi ng user na libre o mahina ang model niya, sundin din ang seksyong **Lite mode** sa dulo nito.
+
 ## 1. Alamin ang uri ng video → basahin ang preset
 | Kapag... | Preset |
 |---|---|
@@ -27,14 +29,14 @@ Ikaw ang video producer. Main language: **Tagalog**, at English para sa UI label
 **Kapag wala pang brief:**
 - Gumawa ng project: `npm run new-project -- <slug>` (kebab-case ang slug).
 - Punan ang `brief.md` mula sa prompt ng user, o imungkahi ang `HANDOFF-PROMPT.md` kung may ChatGPT o Claude chat na tumulong gumawa ng system. **Itanong lang ang kulang** (isang message, maikli). Ang listahan ng kailangang inputs ay nasa preset.
-- Tingnan ang lahat ng nasa `projects/<slug>/references/` at `assets/` (Read tool para sa images). Ang references ay para sa style o tono, hindi kokopyahin nang eksakto.
+- Tingnan ang lahat ng nasa `projects/<slug>/references/` at `assets/` (buksan ang images gamit ang file o image tool mo). Ang references ay para sa style o tono, hindi kokopyahin nang eksakto.
 - Kung may source project sa `sources/`, basahin ang README at code para maintindihan ang features.
 
 ## 3. Visual materials
 - **System na nasa sources/** → **auto-demo** skill (patatakbuhin, ire-record, at automatic ang highlights).
 - **Screenshots o recordings mula sa user** → TINGNAN ang bawat image bago maglagay ng highlight coordinates.
 - **Walang assets (logo, product photos, background)?** Itanong sa user (isang tanong lang, may default):
-  - **(a) Libreng drawings ni Claude (default):** ikaw mismo ang magdo-drawing ng SVG illustrations sa `projects/<slug>/assets/`: products, logo, at background scenes, at puwedeng may mascot character. Tingnan ang "Walang assets?" sa **write-taglish-script** at ang "Mascot" sa **create-character**. Huwag gumamit ng emoji bilang placeholder ng produkto.
+  - **(a) Libreng SVG drawings (default):** ikaw mismo ang magdo-drawing ng SVG illustrations sa `projects/<slug>/assets/`: products, logo, at background scenes, at puwedeng may mascot character. Tingnan ang "Walang assets?" sa **write-taglish-script** at ang "Mascot" sa **create-character**. Huwag gumamit ng emoji bilang placeholder ng produkto.
   - **(b) AI images (may bayad):** `npm run gen-image -- <slug> <name> --kind product|logo|background --prompt "..." --dry-run`. Ipakita muna ang prompt, **sabihing may bayad**, at hintayin ang OK bago patakbuhin nang may `--yes`.
   - **(c) Sariling photos ng user:** ilagay sa `projects/<slug>/assets/`, at TINGNAN bago gamitin.
   - **Para sa totoong negosyo:** irekomenda ang totoong photos (c), o malinaw na illustration (a) na halatang drawing. **Huwag gumawa ng AI image na mukhang totoong litrato pero hindi tugma sa tunay na produkto** (hal. ibang hugis, laki, o toppings), dahil puwede itong makapanlinlang sa customer.
@@ -46,6 +48,7 @@ Isulat ang `projects/<slug>/script.json` gamit ang **write-taglish-script** skil
 
 ## 5. Voice + render
 ```bash
+npm run validate -- <slug>            # i-check muna ang script.json (ayusin hanggang ✅)
 npm run voice -- <slug>               # audio + timeline (naka-cache)
 npm run render -- <slug> --preview    # mabilis na check
 npm run render -- <slug>              # final → out/<slug>.mp4
@@ -61,3 +64,19 @@ Hanapin ang: highlight na mali ang puwesto, caption na sobrang haba, visual na n
 
 ## 7. Report
 Path ng MP4, haba, provider ng boses, at mga dapat pang i-improve (hal. "palitan ang placeholder logo").
+
+## Lite mode (walang vision o mahinang model)
+**Kailan:** (1) hindi mo kayang tingnan ang images (walang vision, o error kapag binubuksan ang PNG), O (2) sinabi ng user na libre o mahina ang model niya (hal. "free model", "lite mode"). Sabihin sa user sa umpisa: "Lite mode ang gagamitin ko dahil ...". Pareho pa rin ang rules (Taglish, ipakita ang plano at script bago gumastos, privacy).
+
+1. **Visuals mula sa user, hindi auto-demo.** Para sa system demo o tutorial, hilingin ang screenshots (`projects/<slug>/assets/01-login.png`, ...) imbes na patakbuhin ang system. Kung may `captures.json` na, gamitin ang `src` at `highlight` doon. Detalye: **auto-demo** skill, "Lite mode".
+2. **Simpleng visuals muna:** `title`, `steps`, `code`, `flow`, `cta`, `product`, `logo-intro`, at `none`. Hindi kailangang makita ang images para gumana ang mga ito. Ang `screenshot` ay gamitin lang kapag may highlight mula sa `captures.json` o sa user, o kaya walang highlight.
+3. **Walang bagong komplikadong SVG drawing.** Gumamit ng ready-made: `projects/sample-bakery-ad/assets/*.svg` (pandesal, ensaymada, logo, backgrounds), `projects/sample-business-ad/assets/*.png`, ang characters sa `characters/`, o photos ng user. Kopyahin sa `projects/<slug>/assets/` bago gamitin. Kung walang bagay, gumamit ng `product` na walang `image` o ng `title` na may `emoji`.
+4. **Highlights na hindi mo makita: huwag hulaan.** Kunin sa `captures.json`, itanong sa user (paraan sa `MANUAL.md`, "Highlight coordinates"), o alisin ang `highlight`.
+5. **Magsimula sa kopya ng sample** na pinakamalapit, at palitan lang ang laman: `projects/sample-business-ad/script.json` (ad), `projects/sample-system-demo/script.json` (screenshots), `projects/sample-bakery-ad/script.json` (ad na SVG lang). Maikli: 4–8 scenes.
+6. **Mas maraming check gamit ang commands** (hindi mo makikita ang video, kaya ang commands ang mata mo):
+   - `npm run validate -- <slug>` pagkatapos ng **bawat** edit ng `script.json`. Ayusin ang bawat ❌ at ulitin hanggang ✅.
+   - `npm run check` kapag may error sa install o sa tools.
+   - `npm run voice -- <slug> --provider silent` para mabilis na ma-check ang timeline nang walang TTS, tapos `npm run voice -- <slug>` para sa totoong boses.
+   - `npm run still -- <slug> auto`, tapos **hilingin sa user** na buksan ang `out/stills/` at sabihin kung may mali (natatakpan, maling highlight, maling spelling).
+   - `npm run render -- <slug> --preview` muna bago ang final render.
+7. Isa-isang pagbabago: mag-edit ng kaunti, mag-validate, saka ituloy. Kapag hindi sigurado sa field, basahin ang schema sa **write-taglish-script**.

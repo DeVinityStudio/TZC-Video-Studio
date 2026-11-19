@@ -110,7 +110,7 @@ Halimbawa: tall na VS Code Explorer screenshot na nasa ibaba ang target:
  "lines": [{"who": "kodi", "text": "Buksan ang *SETUP.md*.", "highlight": {"x": 0.085, "y": 0.814, "w": 0.35, "h": 0.021, "label": "SETUP.md"}, "click": true}]}
 ```
 
-### Walang assets? Libreng SVG illustrations ni Claude
+### Walang assets? Libreng SVG illustrations (ikaw ang gagawa)
 Kapag walang logo, product photos, o background (at pinili ng user ang libreng drawings), **ikaw mismo ang magsusulat ng SVG files** sa `projects/<slug>/assets/`. Gumagana ang SVG sa `product.image`, `logo-intro.logo`, `image.src`, at `background`. Halimbawa: `projects/sample-bakery-ad/`.
 
 | Asset | viewBox | Tips |
@@ -124,4 +124,24 @@ Kapag walang logo, product photos, o background (at pinili ng user ang libreng d
 **Proseso:** isulat ang SVG → i-render bilang preview (still o contact sheet) at **TINGNAN** → ayusin kung may sablay (hal. linyang lumalabas sa hugis) → saka gamitin. Para sa **pekeng negosyo o sample**, lagyan ng "DEMO" ang logo, title, at CTA, at walang totoong numero o address.
 
 **Mascot** (hal. pandesal na may mukha) na nagsasalita gaya nina Kodi at Pixie: tingnan ang "Mascot" sa **create-character** skill (`characters/pandi/`).
+
+## I-validate bago mag-voice
+```bash
+npm run validate -- <slug>
+```
+Tinitingnan nito ang JSON, visual types at required fields, kung umiiral ang files, highlight coordinates (0–1, nasa loob ng image), `step` numbers, at kung umiiral ang characters. Ayusin ang bawat ❌ bago ang `npm run voice`. Ang ⚠️ ay paalala lang (hal. mahabang linya).
+
+## Lite mode (walang vision o mahinang model)
+Gamitin kapag hindi mo kayang tingnan ang images, o sinabi ng user na libre o mahina ang model niya.
+- **Kopyahin ang sample na pinakamalapit** at palitan ang laman, imbes na sumulat mula sa wala: `projects/sample-business-ad/script.json` (ad), `projects/sample-system-demo/script.json` (screenshots + highlights), `projects/sample-bakery-ad/script.json` (ad na SVG lang).
+- **Mga ligtas na visual** (hindi kailangang makita ang image): `title`, `steps`, `flow`, `code`, `product`, `cta`, `logo-intro`, `none`.
+  ```json
+  {"visual": {"type": "steps", "title": "Recap", "steps": ["Mag-login", "I-click ang *Add*", "I-save"]},
+   "lines": [{"who": "pixie", "text": "Una, mag-login.", "step": 0}, {"who": "pixie", "text": "Tapos *Add*.", "step": 1}]}
+  ```
+- **`screenshot` + `highlight`:** kopyahin lang ang `src` at `highlight` mula sa `captures.json`, o ang ibinigay ng user. Kung wala, walang `highlight` (buong screen lang).
+- **Mga file:** gamitin lang ang files na nakalista ng `dir projects\<slug>\assets` (o `ls`). Huwag mag-imbento ng filename.
+- **JSON rules na madalas masira:** double quotes (`"`) lang, walang comma pagkatapos ng huling item, walang `//` comments sa `.json`, at ang `step` ay nagsisimula sa `0`.
+- **Mas maikli:** ≤ 20 salita kada linya, 4–8 scenes, magkapares ang `*asterisks*`.
+- **Pagkatapos ng bawat edit:** `npm run validate -- <slug>` hanggang ✅, tapos ipa-check sa user ang `out/stills/` mula sa `npm run still -- <slug> auto`.
 

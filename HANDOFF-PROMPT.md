@@ -1,6 +1,6 @@
-# 🤝 HANDOFF PROMPT: ipasagot ang brief.md sa ChatGPT o Claude
+# 🤝 HANDOFF PROMPT: ipasagot ang brief.md sa ChatGPT, Claude, o Gemini
 
-Kung may ChatGPT o Claude chat na tumulong gumawa ng system ninyo, alam na nito ang features, roles, at paano ito patakbuhin. Ipasagot dito ang `brief.md` para hindi mo na itype lahat.
+Kung may ChatGPT, Claude, o Gemini chat na tumulong gumawa ng system ninyo, alam na nito ang features, roles, at paano ito patakbuhin. Ipasagot dito ang `brief.md` para hindi mo na itype lahat.
 
 ## Paano gamitin
 1. Gumawa muna ng project: `npm run new-project -- <slug>`
@@ -8,13 +8,13 @@ Kung may ChatGPT o Claude chat na tumulong gumawa ng system ninyo, alam na nito 
 3. Kopyahin ang **buong prompt** sa ibaba (nasa loob ng kahon).
 4. Sa dulo ng prompt, i-paste ang **buong laman** ng `projects/<slug>/brief.md`, tapos i-send.
 5. Kopyahin ang sagot pabalik sa `projects/<slug>/brief.md` at i-save.
-6. ⚠️ **Basahin at i-check ang sagot.** Puwedeng magkamali o manghula ang AI (maling URL, feature na wala naman, maling pangalan ng button). Ikaw ang may alam ng totoo. Ayusin bago ibigay kay Claude Code.
+6. ⚠️ **Basahin at i-check ang sagot.** Puwedeng magkamali o manghula ang AI (maling URL, feature na wala naman, maling pangalan ng button). Ikaw ang may alam ng totoo. Ayusin bago ibigay sa AI agent (Claude Code, Codex, at iba pa).
 7. Ang **passwords** ay ikaw ang maglalagay sa `accounts.local.md`. Huwag itong ibigay sa chat.
 
 ## Prompt (kopyahin lahat ng nasa kahon)
 
 ```text
-Tutulungan mo akong punan ang "brief" para sa isang demo video ng system namin. Gagamitin ito ng Claude Code (sa TZC Video Studio) para patakbuhin ang system, i-record ang demo, at isulat ang Taglish script.
+Tutulungan mo akong punan ang "brief" para sa isang demo video ng system namin. Gagamitin ito ng isang AI coding agent (sa TZC Video Studio) para patakbuhin ang system, i-record ang demo, at isulat ang Taglish script.
 
 Gamitin ang lahat ng alam mo tungkol sa system namin mula sa usapan natin (features, roles, pages, buttons, tech stack, paano patakbuhin, database).
 
@@ -37,6 +37,6 @@ Ito ang template (brief.md):
 
 ## Pagkatapos
 - I-save ang sagot sa `projects/<slug>/brief.md` (palitan ang buong laman).
-- Sagutan ang mga "HINDI ALAM", o hayaang itanong ni Claude Code.
+- Sagutan ang mga "HINDI ALAM", o hayaang itanong ng AI agent.
 - Ilagay ang test accounts sa `projects/<slug>/accounts.local.md`.
-- Sa Claude Code: **"Gawa ng video gamit ang projects/<slug>/brief.md"**
+- Sa AI agent mo (Claude Code, Codex, at iba pa; tingnan ang [AI-AGENTS.md](AI-AGENTS.md)): **"Gawa ng video gamit ang projects/<slug>/brief.md"**

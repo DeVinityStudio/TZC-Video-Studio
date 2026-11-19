@@ -1,6 +1,6 @@
 # 🐘 LARAGON: Pagpapatakbo ng Laravel o PHP system para sa video
 
-Para ito sa mga capstone o system na **Laravel o PHP + MySQL**. Kailangang tumatakbo ang system sa laptop mo para ma-record ito ni Claude (auto-demo).
+Para ito sa mga capstone o system na **Laravel o PHP + MySQL**. Kailangang tumatakbo ang system sa laptop mo para ma-record ito ng AI agent (auto-demo).
 
 > Batay ang guide na ito sa **Laragon 2026 v8.7**. Puwedeng bahagyang iba ang itsura sa ibang version.
 
@@ -78,7 +78,7 @@ Mga patakaran sa libreng gamit (Free License Policy at EULA):
 ---
 
 ## 6. Add Laragon to Path (para gumana ang `php` at `mysql` sa terminal)
-Kailangan ito para makapagpatakbo si Claude ng `php artisan`, `composer`, at `mysql` sa terminal ng VS Code. Dalawang paraan, pareho lang ang resulta:
+Kailangan ito para makapagpatakbo ang AI agent ng `php artisan`, `composer`, at `mysql` sa terminal ng VS Code. Dalawang paraan, pareho lang ang resulta:
 
 **Paraan A: sa main window**
 1. I-click ang **Menu** (kaliwang itaas). Puwede ring mag-right-click kahit saan sa window.
@@ -228,10 +228,10 @@ Default ng Laragon: `root` na walang password. Para sa Paraan A, `APP_URL=http:/
 | **`requires ext-zip`**, o pumapalya ang `composer install` | Naka-off ang **`zip`**. I-on sa **Menu → PHP → Extensions → zip**, tapos Stop → Start All. I-check gamit ang `composer check-platform-reqs`. |
 | **Ayaw mag-start ng Apache: port 80 is in use** | May ibang app na gumagamit ng port 80: kadalasan ang **XAMPP** na tumatakbo pa, **Laravel Herd**, **Skype**, o **IIS**. Isara muna ang mga iyon, tapos **Start All** ulit. |
 | **Ayaw mag-start ng MySQL: port 3306 is in use** | May ibang MySQL na tumatakbo, kadalasan ang MySQL ng **XAMPP**. I-Stop ito sa XAMPP Control Panel, tapos **Start All** sa Laragon. |
-| **Hindi pa rin nag-i-start ang MySQL** | I-restart ang laptop, tapos buksan ang Laragon at **Start All** bago ang ibang app. Kung ayaw pa rin, kopyahin ang error sa Laragon at i-paste kay Claude. |
+| **Hindi pa rin nag-i-start ang MySQL** | I-restart ang laptop, tapos buksan ang Laragon at **Start All** bago ang ibang app. Kung ayaw pa rin, kopyahin ang error sa Laragon at i-paste sa AI agent mo. |
 | **Hindi bumubukas ang `http://<pangalan>.test`** | (1) Naka-Start All ba? (2) Na-Stop at Start All ba pagkatapos ilagay ang folder? (3) Walang space ang folder name? (4) Nasa mismong folder ba ang Laravel (hindi sa subfolder)? (5) Na-Yes ba ang permission prompt para sa hosts file? Kung ayaw pa rin, gamitin ang `php artisan serve`. |
 | **"No application encryption key"** (Laravel) | Sa terminal ng project: `php artisan key:generate` |
-| **Iba pang error** | I-copy ang error at i-paste kay Claude Code: *"Ayusin mo ito: ..."* |
+| **Iba pang error** | I-copy ang error at i-paste sa AI agent mo (Claude Code, Codex, at iba pa): *"Ayusin mo ito: ..."* |
 
 ---
 

@@ -13,7 +13,7 @@ AI images para sa video (MAY BAYAD): product photos, logo, at backgrounds mula s
   --yes       huwag nang magtanong (gamitin lang kapag pumayag na ang user sa bayad)
 
 Output: projects/<slug>/assets/<pangalan>.png
-LIBRE na alternatibo: hayaang mag-drawing si Claude ng SVG (tingnan ang write-taglish-script skill).
+LIBRE na alternatibo: hayaang mag-drawing ang AI agent ng SVG (tingnan ang write-taglish-script skill).
 """
 import argparse, base64, io, json, os, sys
 from pathlib import Path
@@ -73,7 +73,7 @@ def main():
     provider = a.provider or img_cfg.get("provider", "none")
     if provider not in ("openai", "gemini"):
         sys.exit("Walang AI image provider. Idagdag ang --provider openai|gemini, o i-set ang imageGen.provider sa studio.config.json.\n"
-                 "Libre na alternatibo: SVG drawings ni Claude.")
+                 "Libre na alternatibo: SVG drawings ng AI agent, o ang ready-made SVGs sa projects/sample-bakery-ad/assets/.")
     cfg = img_cfg.get(provider, {})
     fmt = a.format or cfg_all.get("video", {}).get("defaultFormat", "vertical")
     proj = ROOT / "projects" / a.slug

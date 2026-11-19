@@ -139,7 +139,7 @@ if (failed.length) {
   say('\n⚠️  Pumalya ang mga hakbang na ito (tingnan ang error sa itaas):');
   for (const f of failed) say(`   • ${f}`);
   say('   Kadalasang dahilan: walang internet, o kulang pa ang programs sa itaas. Ayusin, tapos patakbuhin ulit.');
-  say('   Puwede ring i-paste ang error kay Claude Code at ipaayos.');
+  say('   Puwede ring i-paste ang error sa AI agent mo (Claude Code, Codex, at iba pa) at ipaayos.');
 }
 say('');
 process.exit(1);

@@ -1,6 +1,6 @@
 ---
 name: auto-demo
-description: Patakbuhin ang isang project na nasa sources/ (capstone, web system, app), i-click ang features gamit ang Playwright, at awtomatikong kumuha ng screen recording + screenshots + highlight coordinates para sa video. Use when the user put a project folder in sources/ or asks Claude to "i-run/i-demo/i-play ang system" for a video.
+description: Patakbuhin ang isang project na nasa sources/ (capstone, web system, app), i-click ang features gamit ang Playwright, at awtomatikong kumuha ng screen recording + screenshots + highlight coordinates para sa video. Use when the user put a project folder in sources/ or asks the agent to "i-run/i-demo/i-play ang system" for a video.
 ---
 
 # Auto-demo
@@ -65,6 +65,14 @@ Kapag nag-fail: tingnan ang `public/assets/screenshots/<slug>/_error.png`, ayusi
 - Mga screenshot scene na may highlight kada linya = malinaw na tutorial.
 - Para sa tuloy-tuloy na galaw (typing, page transition): `{"type": "video", "src": "<captures.video>", "startFrom": <t × 30>}`.
 - Sundin ang **write-taglish-script** at ang preset.
+
+## Lite mode (walang vision o mahinang model)
+Gamitin kapag hindi mo kayang tingnan ang images (walang vision, o error kapag binubuksan ang PNG), o kapag sinabi ng user na libre o mahina ang model niya. Sabihin sa user: "Lite mode ang gagamitin ko dahil ...".
+- **Default: screenshots mula sa user, hindi auto-demo.** Hilingin sa user na mag-screenshot (Win+Shift+S) ng bawat screen ng feature at ilagay sa `projects/<slug>/assets/` na may malinaw na pangalan (hal. `01-login.png`, `02-dashboard.png`). Huwag patakbuhin ang system nila.
+- **Kung gusto pa rin ng user ang auto-demo** (at kaya mong magpatakbo ng commands): puwede, dahil hindi kailangan ng vision ang `npm run capture`. Kunin ang selectors mula sa source code, at kapag nag-fail, basahin ang error message sa terminal (hindi ang `_error.png`). Pagkatapos, **ang highlights ay galing lang sa `captures.json`**: kopyahin ang `highlight` ng bawat shot nang eksakto.
+- **Kung may `captures.json` na** (pinatakbo ng user o ng ibang agent), gamitin ito: `src` at `highlight` ng bawat shot.
+- **Highlights na hindi mo makita:** huwag hulaan ang coordinates. Itanong sa user (tingnan ang "Highlight coordinates" sa `MANUAL.md`), o gumamit ng screenshot scene na walang `highlight` (buong screen lang, walang zoom).
+- Bago mag-voice at mag-render: `npm run validate -- <slug>` hanggang ✅. Pagkatapos ng `npm run still -- <slug> auto`, hilingin sa user na buksan ang `out/stills/` at kumpirmahin kung tama ang puwesto ng highlights.
 
 ## Privacy
 Sample o test data lang. Kung may lumabas na totoong pangalan, number, o address sa screen, sabihin sa user bago gamitin.

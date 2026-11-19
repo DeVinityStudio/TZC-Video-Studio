@@ -60,7 +60,7 @@ def main():
             print("  ✓ Naka-save sa .env (huwag itong i-commit o i-share)")
 
     img = ask("Character art: paano gagawin ang chibi characters?", [
-        ("none", "Drawing na gawa ni Claude (SVG): LIBRE"),
+        ("none", "SVG drawing (gawa ng AI agent o ng studio): LIBRE"),
         ("openai", "AI image (OpenAI): may bayad, kailangan ng OPENAI_API_KEY"),
         ("gemini", "AI image (Google Gemini): may bayad o free tier, kailangan ng GEMINI_API_KEY"),
     ], cfg.get("imageGen", {}).get("provider", "none"))
@@ -103,7 +103,7 @@ def main():
 
     CONFIG.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
     print("\n✅ Setup saved sa studio.config.json at characters/")
-    print("Susunod: buksan ang Claude Code dito sa folder at sabihin, halimbawa:")
+    print("Susunod: buksan ang AI agent mo dito sa folder (Claude Code, Codex, at iba pa; tingnan ang AI-AGENTS.md) at sabihin, halimbawa:")
     print('   "Gawa tayo ng video tungkol sa <system/topic mo>"')
 
 

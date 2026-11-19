@@ -2,7 +2,7 @@
   "name": "tzc-video-studio",
   "private": true,
   "version": "1.0.0",
-  "description": "Faceless chibi explainer video factory (Taglish voice over) powered by Remotion + Claude Code skills",
+  "description": "Faceless chibi explainer video factory (Taglish voice over) powered by Remotion + AI agent skills (Claude Code, Codex, at iba pa)",
   "scripts": {
     "bootstrap": "node scripts/bootstrap.mjs",
     "setup": "node scripts/py.mjs scripts/setup.py",
@@ -19,6 +19,8 @@
     "new-project": "node scripts/new_project.mjs",
     "capture": "node scripts/demo_capture.mjs",
     "check": "node scripts/check.mjs",
+    "validate": "node scripts/validate_script.mjs",
+    "sync-skills": "node scripts/sync_skills.mjs",
     "still": "node scripts/still.mjs",
     "thumbnail": "node scripts/thumbnail.mjs"
   },
