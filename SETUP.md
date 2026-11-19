@@ -128,7 +128,16 @@ O kaya patakbuhin ang `npm run setup`, at itatanong nito ang keys.
 ---
 
 ## Hakbang 6: Gumawa ng unang video
-1. **Kopyahin ang buong folder ng system mo** sa `sources/`, hal. `sources/Inventory System/`. Hindi ito mapupunta sa GitHub (naka-ignore ang `sources/`).
+1. **I-import ang system mo** sa `sources/`. Hindi kinokopya ang mabibigat na files (node_modules, vendor, .git, build, logs, at video na lampas 50MB), kaya mabilis ito at maliit.
+   - Sa File Explorer, **right-click ang folder** ng system → **Copy as path** (sa Windows 11, nasa unang menu na ito; sa Windows 10, pindutin ang **Shift** habang nagra-right-click).
+   - Sa terminal ng VS Code, i-type ito at i-paste ang path sa loob ng `" "`:
+     ```
+     npm run import -- "C:\Users\juan\Desktop\Inventory System"
+     ```
+   - Ipapakita nito ang laki bago at pagkatapos, at kung paano patakbuhin ang system. Hindi ito mapupunta sa GitHub (naka-ignore ang `sources/`).
+   - Kinokopya rin ang `.env` ng project dahil kailangan ito para tumakbo, pero local lang ito sa laptop mo.
+   - Gusto mong ipasa sa ka-grupo? Idagdag ang `--zip` para makagawa ng malinis na `sources/<pangalan>.zip` (walang `.env`).
+   - 💡 **XAMPP project na kailangang manatili sa `C:\xampp\htdocs\`?** Hindi na kailangang i-import. Sabihin lang kay Claude ang path at URL, hal. *"Nasa C:\xampp\htdocs\elikas ang system namin, at bukas ito sa http://localhost/elikas."*
 2. Sa Claude Code panel, mag-prompt. Mga halimbawa:
 
 | Gusto mo | Halimbawang prompt |

@@ -5,6 +5,14 @@ description: Patakbuhin ang isang project na nasa sources/ (capstone, web system
 
 # Auto-demo
 
+## 0. Ilagay ang project sa sources/
+Kung nasa ibang folder pa ang project ng user, i-import ito (iniiwan ang node_modules, vendor, .git, build, logs, at malalaking video):
+```bash
+npm run import -- "<path ng project>" [--name <pangalan>] [--include-vendor] [--zip]
+```
+- Kung may kaparehong folder na sa `sources/`, **magtanong muna sa user** bago gamitin ang `--force`.
+- **XAMPP projects** na kailangang manatili sa `C:\xampp\htdocs\`: huwag nang i-import. Basahin at i-demo ito kung nasaan ito, gamit ang path at URL na ibibigay ng user (hal. `http://localhost/elikas`).
+
 ## 1. Kilalanin ang project
 ```bash
 npm run detect -- "<folder sa sources/>"
@@ -12,6 +20,7 @@ npm run detect -- "<folder sa sources/>"
 Basahin din ang README, routes o pages, at ang database schema para malaman ang **features** at ang **tamang flow**. Gumawa ng maikling listahan ng features at ipakita sa user: "Ito ang mga nakita ko. Alin ang ipapakita natin?"
 
 ## 2. Patakbuhin
+- **Galing sa `npm run import` ang project?** Wala pa itong dependencies (sadyang hindi kinopya). **Magtanong muna sa user**, tapos i-install sa loob mismo ng `sources/<name>`, hindi sa studio root: `npm install` (may `package.json`), `composer install` (may `composer.json` at walang `vendor/`), `pip install -r requirements.txt` (may `requirements.txt`, mas mabuti sa sariling venv), at iba pa ayon sa detector. Hal. `npm install --prefix "sources/<name>"`, o patakbuhin ang command sa folder na iyon.
 - Sundin ang mga mungkahing `run` command ng detector. **Magtanong bago mag-install ng malalaking bagay o bago gumalaw sa database ng user.**
 - Kailangan kadalasan: `.env`, database (XAMPP/MySQL import ng `.sql`), at isang **test account**. Hingin ang mga ito sa user. Huwag manghula ng passwords.
 - Patakbuhin ang server sa background, tapos i-check na sumasagot ang URL.

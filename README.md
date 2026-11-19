@@ -42,6 +42,7 @@ Buksan ang folder sa **VS Code (Claude Code)** o sa **Claude desktop app**, tapo
 |---|---|
 | `npm run check` | I-check ang requirements |
 | `npm run setup` | Setup wizard |
+| `npm run import -- "<path>" [--zip]` | Ilagay ang project mo sa `sources/` nang walang node_modules, vendor, .git, at iba pang mabibigat |
 | `npm run detect -- <folder>` | Alamin kung paano patakbuhin ang project sa sources/ |
 | `npm run capture -- <slug>` | Auto-demo recording (Playwright) |
 | `npm run voice -- <slug>` | Gumawa ng voice over at timeline |

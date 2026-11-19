@@ -26,10 +26,13 @@ Kung gusto mong pumili ng boses o character art: patakbuhin ang `npm run setup` 
 ## Part 2: Gumawa ng video ng system (hal. E-LIKAS)
 
 ### 1. Ilagay ang project
-Kopyahin ang buong folder ng system sa `sources/`:
+Sa File Explorer, right-click ang folder ng system → **Copy as path** (Windows 10: Shift + right-click). Tapos sa terminal ng VS Code:
 ```
-TZC-Video-Studio/sources/E-LIKAS CAPSTONE PROJECT/
+npm run import -- "C:\Users\juan\Desktop\E-LIKAS CAPSTONE PROJECT"
 ```
+Mapupunta ito sa `sources/E-LIKAS CAPSTONE PROJECT/`. Iniiwan ang mabibigat na files (node_modules, vendor, .git, build, logs, video na >50MB), at ipapakita kung paano patakbuhin ang system. Idagdag ang `--zip` kung ipapasa mo sa ka-grupo.
+
+💡 **XAMPP project na kailangang manatili sa `C:\xampp\htdocs\`?** Huwag nang i-import. Sabihin lang kay Claude ang path at URL (hal. `C:\xampp\htdocs\elikas` at `http://localhost/elikas`).
 
 ### 2. Mag-prompt
 > Gawa tayo ng system demo video ng E-LIKAS (nasa sources/E-LIKAS CAPSTONE PROJECT) para sa capstone defense namin. Horizontal, mga 3 minutes.
