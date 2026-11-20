@@ -29,7 +29,7 @@ Ikaw ang video producer. Main language: **Tagalog**, at English para sa UI label
 
 **Kapag wala pang brief:**
 - Gumawa ng project: `npm run new-project -- <slug>` (kebab-case ang slug).
-- Punan ang `brief.md` mula sa prompt ng user, o imungkahi ang `HANDOFF-PROMPT.md` kung may ChatGPT o Claude chat na tumulong gumawa ng system. **Itanong lang ang kulang** (isang message, maikli). Ang listahan ng kailangang inputs ay nasa preset.
+- Punan ang `brief.md` mula sa prompt ng user, o imungkahi ang `docs/HANDOFF-PROMPT.md` kung may ChatGPT o Claude chat na tumulong gumawa ng system. **Itanong lang ang kulang** (isang message, maikli). Ang listahan ng kailangang inputs ay nasa preset.
 - Tingnan ang lahat ng nasa `projects/<slug>/references/` at `assets/` (buksan ang images gamit ang file o image tool mo). Ang references ay para sa style o tono, hindi kokopyahin nang eksakto.
 - Kung may source project sa `sources/`, basahin ang README at code para maintindihan ang features.
 
@@ -72,7 +72,7 @@ Path ng MP4, haba, provider ng boses, at mga dapat pang i-improve (hal. "palitan
 1. **Visuals mula sa user, hindi auto-demo.** Para sa system demo o tutorial, hilingin ang screenshots (`projects/<slug>/assets/01-login.png`, ...) imbes na patakbuhin ang system. Kung may `captures.json` na, gamitin ang `src` at `highlight` doon. Detalye: **auto-demo** skill, "Lite mode".
 2. **Simpleng visuals muna:** `title`, `steps`, `code`, `flow`, `cta`, `product`, `logo-intro`, at `none`. Hindi kailangang makita ang images para gumana ang mga ito. Ang `screenshot` ay gamitin lang kapag may highlight mula sa `captures.json` o sa user, o kaya walang highlight.
 3. **Walang bagong komplikadong SVG drawing.** Gumamit ng ready-made: `projects/sample-bakery-ad/assets/*.svg` (pandesal, ensaymada, logo, backgrounds), `projects/sample-business-ad/assets/*.png`, ang characters sa `characters/`, o photos ng user. Kopyahin sa `projects/<slug>/assets/` bago gamitin. Kung walang bagay, gumamit ng `product` na walang `image` o ng `title` na may `emoji`.
-4. **Highlights na hindi mo makita: huwag hulaan.** Kunin sa `captures.json`, itanong sa user (paraan sa `MANUAL.md`, "Highlight coordinates"), o alisin ang `highlight`.
+4. **Highlights na hindi mo makita: huwag hulaan.** Kunin sa `captures.json`, itanong sa user (paraan sa `docs/MANUAL.md`, "Highlight coordinates"), o alisin ang `highlight`.
 5. **Magsimula sa kopya ng sample** na pinakamalapit, at palitan lang ang laman: `projects/sample-business-ad/script.json` (ad), `projects/sample-system-demo/script.json` (screenshots), `projects/sample-bakery-ad/script.json` (ad na SVG lang). Maikli: 4–8 scenes.
 6. **Mas maraming check gamit ang commands** (hindi mo makikita ang video, kaya ang commands ang mata mo):
    - `npm run validate -- <slug>` pagkatapos ng **bawat** edit ng `script.json`. Ayusin ang bawat ❌ at ulitin hanggang ✅.

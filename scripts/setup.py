@@ -103,7 +103,7 @@ def main():
 
     CONFIG.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
     print("\n✅ Setup saved sa studio.config.json at characters/")
-    print("Susunod: buksan ang AI agent mo dito sa folder (Claude Code, Codex, at iba pa; tingnan ang AI-AGENTS.md) at sabihin, halimbawa:")
+    print("Susunod: buksan ang AI agent mo dito sa folder (Claude Code, Codex, at iba pa; tingnan ang docs/AI-AGENTS.md) at sabihin, halimbawa:")
     print('   "Gawa tayo ng video tungkol sa <system/topic mo>"')
 
 

@@ -5,7 +5,7 @@
 // Iisang source of truth: .claude/skills/. Ang mga target folder ay GENERATED: huwag i-edit nang direkta.
 // Kinokopya (hindi symlink) para gumana sa Windows nang walang admin o Developer Mode.
 //
-// Bakit .agents/skills lang ang target (na-verify 2026-11-20, tingnan ang AI-AGENTS.md):
+// Bakit .agents/skills lang ang target (na-verify 2026-11-20, tingnan ang docs/AI-AGENTS.md):
 //   Binabasa ito ng Codex CLI, Antigravity CLI, Gemini CLI, OpenCode, Kilo Code, Qwen Code, Goose,
 //   Freebuff/Codebuff, Codewhale (dating DeepSeek TUI), at Crush. Ang Cline ay direktang nagbabasa ng .claude/skills.
 import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync} from 'node:fs';

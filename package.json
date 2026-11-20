@@ -21,6 +21,7 @@
     "check": "node scripts/check.mjs",
     "validate": "node scripts/validate_script.mjs",
     "sync-skills": "node scripts/sync_skills.mjs",
+    "check-links": "node scripts/check_links.mjs",
     "still": "node scripts/still.mjs",
     "thumbnail": "node scripts/thumbnail.mjs"
   },

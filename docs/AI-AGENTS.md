@@ -10,41 +10,87 @@ Hindi lang Claude Code ang puwedeng gumawa ng video dito. Puwede rin ang **Codex
 - Ang **instructions** ng studio ay nasa `AGENTS.md` (para sa lahat) at `CLAUDE.md` (para sa Claude Code). Pareho ang laman.
 - Ang detalyadong "paano gawin" ay nasa **skills**: `.agents/skills/` (para sa karamihan ng agents) at `.claude/skills/` (Claude Code at Cline). Magkapareho rin ang laman.
 - Karamihan ng agents ay **kusang** nagbabasa nito. Kung hindi, sabihin mo lang (tingnan ang [Kapag hindi binabasa ng agent ang AGENTS.md](#kapag-hindi-binabasa-ng-agent-ang-agentsmd)).
-- Kahit anong agent ang gamitin mo, kailangan pa rin ang setup sa [SETUP.md](SETUP.md) (Node, Python, ffmpeg, `node scripts/bootstrap.mjs`). Ang AI agent ay **kapalit lang ng Claude Code**, hindi ng mga program na iyon.
+- Kahit anong agent ang gamitin mo, kailangan pa rin ang [SETUP.md](../SETUP.md) (Node, Python, ffmpeg, `node scripts/bootstrap.mjs`). Ang AI agent ay kapalit lang ng Claude Code, hindi ng mga program na iyon.
 
 ---
 
 ## Table ng mga AI agent
 
-**Vision** = nakakakita ba ng images (screenshots). Kapag **wala** o hindi sigurado, gamitin ang [Lite mode](#-lite-mode).
+Vision = nakakakita ba ng images (screenshots). Kapag wala o hindi sigurado, gamitin ang [Lite mode](#-lite-mode).
 
-| Tool | Presyo | May libreng models? | Vision | Kusang binabasa sa studio | Official install guide |
-|---|---|---|---|---|---|
-| **Claude Code** (Anthropic) | Bayad: Claude Pro o Max | Wala | ✅ Oo | `CLAUDE.md`, `.claude/skills/` | [SETUP.md](SETUP.md) (VS Code extension) |
-| **Codex CLI / IDE** (OpenAI) | Kasama sa ChatGPT **Free**, Go, Plus, Pro, Business, Edu, Enterprise. Limitado ang Free. | ✅ Oo, sa libreng ChatGPT account (limitado ang usage) | ✅ Oo (`-i screenshot.png` o i-paste ang image) | `AGENTS.md`, `.agents/skills/` | [learn.chatgpt.com/docs/codex/cli](https://learn.chatgpt.com/docs/codex/cli) |
-| **Antigravity CLI** `agy` (Google, kapalit ng libreng Gemini CLI) | Libre gamit ang Google account (lingguhang quota). Mas mataas ang quota sa Google AI Pro o Ultra. | ✅ Oo: Gemini 3.8 Flash (at iba pa; tingnan ang models page) | ❓ Hindi na-verify para sa CLI | `AGENTS.md`, `GEMINI.md`, `.agents/skills/` | [antigravity.google/docs/getting-started](https://antigravity.google/docs/getting-started) |
-| **Gemini CLI** (Google) | ⚠️ **Wala nang libre para sa individuals mula 2026-06-18.** Para na lang sa paid Gemini API key at Gemini Code Assist Standard/Enterprise. | ❌ Wala na | ✅ Oo | `GEMINI.md`, `.agents/skills/` | [github.com/google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |
-| **OpenCode** (open source) | Libre ang tool | ✅ Oo, "OpenCode Zen" free models **for a limited time** (hal. Big Pickle, DeepSeek V4.1 Flash Free, MiMo-V2.6-Flash Free). Ang ilan ay nangongolekta ng data. | ❓ Hindi na-verify para sa free models | `AGENTS.md`, `.agents/skills/`, `.claude/skills/` | [opencode.ai/docs](https://opencode.ai/docs) |
-| **Kilo Code** (open source, VS Code + CLI) | Libre ang tool | ✅ Oo, "Auto Free" (`kilo-auto/free`). Puwedeng i-log ng provider ang prompts. | ❓ Hindi na-verify | `AGENTS.md`, `.agents/skills/` | [kilo.ai/docs/cli](https://kilo.ai/docs/cli) |
-| **Freebuff** (Codebuff team) | Libre, may text ads. Walang API key o credit card. Limitado ang oras kada araw sa ilang bansa o kapag naka-VPN. | ✅ Oo: DeepSeek V4.1 Flash (default) at iba pa | ⚠️ Depende sa model: may image support ang GPT-6 Luna ayon sa README. Hindi nakasaad para sa DeepSeek. | `AGENTS.md`; skills sa `.agents/skills/` (ayon sa Codebuff docs) | [github.com/CodebuffAI/freebuff](https://github.com/CodebuffAI/freebuff) |
-| **Cline** (open source, VS Code + CLI) | Libre ang tool; sariling API key o Cline account | ❓ Hindi na-verify (hindi ma-access ang docs.cline.bot) | ❓ Hindi na-verify | `AGENTS.md`, `.claude/skills/` | [github.com/cline/cline](https://github.com/cline/cline) |
-| **Qwen Code** (open source) | Libre ang tool. Ang Qwen OAuth ay para na lang sa Plus o Pro subscription ayon sa docs. | ❌ Walang libreng tier na nakasulat sa docs. Libre lang kung local model (Ollama) | ⚠️ Depende sa model | `QWEN.md` (pointer sa `AGENTS.md`), `.agents/skills/` | [github.com/QwenLM/qwen-code](https://github.com/QwenLM/qwen-code) |
-| **Goose** (open source, Linux Foundation) | Libre ang tool; ikaw ang pipili ng provider | ⚠️ Walang sarili. Puwede ang Gemini free tier (ayon sa goose docs), local models (Ollama), o $10 na libreng credits sa Tetrate | ⚠️ Depende sa provider (hal. Gemini: oo) | `AGENTS.md`, `.agents/skills/` | [goose-docs.ai/docs/getting-started/installation](https://goose-docs.ai/docs/getting-started/installation) |
-| **Codewhale** (dating **DeepSeek TUI**, community) | Libre ang tool; bayad ang DeepSeek API (per token) | ❌ Wala, maliban sa local models | ⚠️ Experimental lang | `AGENTS.md`, `.agents/skills/` (pagkatapos ng `/trust on --save`) | [github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) |
-| **Crush** (Charm, source-available) | Libre ang tool; ikaw ang pipili ng provider | ❌ Walang hosted na libre; local models lang | ⚠️ Depende sa provider | `AGENTS.md`, `.agents/skills/` (bahagyang na-verify) | [github.com/charmbracelet/crush](https://github.com/charmbracelet/crush) |
+| Tool | Presyo | Libreng models | Vision | Install guide |
+|---|---|---|---|---|
+| Claude Code (Anthropic) | Bayad: Claude Pro o Max | Wala | ✅ | [Claude Code sa VS Code](#1-may-claude-subscription-pro-o-max) |
+| Codex (OpenAI) | Kasama sa lahat ng ChatGPT plan, pati Free¹ | ✅ Sa libreng ChatGPT account (limitado) | ✅ | [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) |
+| Antigravity CLI `agy` (Google) | Libre sa Google account (lingguhang quota)² | ✅ Gemini 3.8 Flash at iba pa | ❓ | [Getting started](https://antigravity.google/docs/getting-started) |
+| OpenCode | Libre ang tool | ✅ Zen free models, for a limited time³ | ❓ | [opencode.ai/docs](https://opencode.ai/docs) |
+| Kilo Code | Libre ang tool | ✅ Auto Free (`kilo-auto/free`)⁴ | ❓ | [kilo.ai/docs/cli](https://kilo.ai/docs/cli) |
+| Freebuff | Libre, may text ads⁵ | ✅ DeepSeek V4.1 Flash (default) at iba pa | ⚠️ Depende sa model⁶ | [GitHub](https://github.com/CodebuffAI/freebuff) |
 
-**Hindi isinama:** Roo Code (archived na) at Aider (hindi ko na-check kung aktibo pa). **Mistral Vibe** (open source, Apache-2.0) ay aktibo, pero hindi ko na-verify kung aling folders ang binabasa nito o kung may libreng model.
+✅ = oo · ❓ = hindi na-verify · ⚠️ = depende
+
+<details>
+<summary>Mga paalala sa table (¹–⁶)</summary>
+
+1. Codex: kasama sa ChatGPT Free, Go, Plus, Pro, Business, Edu, at Enterprise. Limitado ang usage ng Free. Vision: `codex -i screenshot.png` o i-paste ang image.
+2. Antigravity CLI: kapalit ito ng libreng Gemini CLI. Mas mataas ang quota sa Google AI Pro o Ultra. Tingnan ang models page para sa iba pang models. Hindi na-verify kung may vision ang CLI.
+3. OpenCode: hal. Big Pickle, DeepSeek V4.1 Flash Free, MiMo-V2.6-Flash Free. Ang ilan ay nangongolekta ng data. Hindi na-verify ang vision ng free models.
+4. Kilo Code: open source, may VS Code extension at CLI. Puwedeng i-log ng provider ang prompts sa Auto Free.
+5. Freebuff: gawa ng Codebuff team. Walang API key o credit card. Limitado ang oras kada araw sa ilang bansa o kapag naka-VPN.
+6. Freebuff: may image support ang GPT-6 Luna ayon sa README. Hindi nakasaad para sa DeepSeek.
+
+</details>
+
+<details>
+<summary>Iba pang AI agents (Gemini CLI, Cline, Qwen Code, Goose, Codewhale, Crush)</summary>
+
+| Tool | Presyo | Libreng models | Vision | Install guide |
+|---|---|---|---|---|
+| Gemini CLI (Google) | ⚠️ Wala nang libre para sa individuals mula 2026-06-18. Para na lang sa paid Gemini API key at Gemini Code Assist Standard/Enterprise. | ❌ Wala na | ✅ | [GitHub](https://github.com/google-gemini/gemini-cli) |
+| Cline (open source, VS Code + CLI) | Libre ang tool; sariling API key o Cline account | ❓ (hindi ma-access ang docs.cline.bot) | ❓ | [GitHub](https://github.com/cline/cline) |
+| Qwen Code (open source) | Libre ang tool. Ang Qwen OAuth ay para na lang sa Plus o Pro subscription ayon sa docs. | ❌ Walang libreng tier sa docs. Libre lang kung local model (Ollama). | ⚠️ Depende sa model | [GitHub](https://github.com/QwenLM/qwen-code) |
+| Goose (open source, Linux Foundation) | Libre ang tool; ikaw ang pipili ng provider | ⚠️ Walang sarili. Puwede ang Gemini free tier (ayon sa goose docs), local models (Ollama), o $10 na libreng credits sa Tetrate. | ⚠️ Depende sa provider (hal. Gemini: oo) | [Installation](https://goose-docs.ai/docs/getting-started/installation) |
+| Codewhale (dating DeepSeek TUI, community) | Libre ang tool; bayad ang DeepSeek API (per token) | ❌ Wala, maliban sa local models | ⚠️ Experimental lang | [GitHub](https://github.com/codewhale-hq/Codewhale) |
+| Crush (Charm, source-available) | Libre ang tool; ikaw ang pipili ng provider | ❌ Walang hosted na libre; local models lang | ⚠️ Depende sa provider | [GitHub](https://github.com/charmbracelet/crush) |
+
+Hindi isinama: Roo Code (archived na) at Aider (hindi ko na-check kung aktibo pa). Aktibo ang Mistral Vibe (open source, Apache-2.0), pero hindi ko na-verify kung aling folders ang binabasa nito o kung may libreng model.
+
+</details>
+
+<details>
+<summary>Aling files ang kusang binabasa ng bawat agent?</summary>
+
+| Tool | Kusang binabasa sa studio |
+|---|---|
+| Claude Code | `CLAUDE.md`, `.claude/skills/` |
+| Codex | `AGENTS.md`, `.agents/skills/` |
+| Antigravity CLI | `AGENTS.md`, `GEMINI.md`, `.agents/skills/` |
+| Gemini CLI | `GEMINI.md`, `.agents/skills/` |
+| OpenCode | `AGENTS.md`, `.agents/skills/`, `.claude/skills/` |
+| Kilo Code | `AGENTS.md`, `.agents/skills/` |
+| Freebuff | `AGENTS.md`; skills sa `.agents/skills/` (ayon sa Codebuff docs) |
+| Cline | `AGENTS.md`, `.claude/skills/` |
+| Qwen Code | `QWEN.md` (pointer sa `AGENTS.md`), `.agents/skills/` |
+| Goose | `AGENTS.md`, `.agents/skills/` |
+| Codewhale | `AGENTS.md`, `.agents/skills/` (pagkatapos ng `/trust on --save`) |
+| Crush | `AGENTS.md`, `.agents/skills/` (bahagyang na-verify) |
+
+</details>
 
 ---
 
 ## Ano ang gagamitin ko? (rekomendasyon)
 
 ### 1. May Claude subscription (Pro o Max)
-Gamitin ang **Claude Code** sa VS Code. Ito ang pinaka-tested sa studio. Sundin ang [SETUP.md](SETUP.md).
+Gamitin ang **Claude Code** sa VS Code. Ito ang pinaka-tested sa studio.
+1. Gawin ang [SETUP.md](../SETUP.md).
+2. Sa VS Code: **Extensions** (Ctrl+Shift+X) → i-search ang "Claude Code" → piliin ang **Claude Code for VS Code** ng **Anthropic** (may blue verified check) → **Install**. Maraming kamukhang extension; ang official lang ang i-install.
+3. I-click ang Claude icon, at mag-login gamit ang sarili mong Claude Pro o Max account (huwag makihiram).
+4. Subukan: *"Gawin ang sample: npm run make -- sample-business-ad --preview, at sabihin kung maayos."*
 
-### 2. May ChatGPT subscription (Plus, Pro, Business, Edu)
-Gamitin ang **Codex**. Kusa nitong binabasa ang `AGENTS.md` at `.agents/skills/`, at nakakakita ito ng screenshots, kaya **normal mode** (hindi lite).
-1. Gawin muna ang [SETUP.md](SETUP.md) Hakbang 1 hanggang 4, pero **laktawan** ang Claude Code extension at Claude account.
+### 2. May ChatGPT (kahit Free)
+Gamitin ang **Codex**. Kasama ito sa lahat ng ChatGPT plan, pati Free (limitado ang usage ng Free). Kusa nitong binabasa ang `AGENTS.md` at `.agents/skills/`, at nakakakita ito ng screenshots, kaya **normal mode** (hindi lite).
+1. Gawin muna ang [SETUP.md](../SETUP.md).
 2. I-install ang Codex CLI. Sa PowerShell (bagong window):
    ```
    powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
@@ -57,13 +103,13 @@ Gamitin ang **Codex**. Kusa nitong binabasa ang `AGENTS.md` at `.agents/skills/`
 
 > Kapag humingi ng permiso ang agent (magpatakbo ng command, gumamit ng internet para sa boses), basahin muna, tapos payagan.
 
-### 3. Walang subscription (libre)
+### 3. Walang subscription
 **Pinakamalakas na libreng option na na-verify ko: Codex gamit ang libreng ChatGPT account.** Pareho ito ng #2, at may vision at kusang binabasa ang skills. Ang kapalit: **limitado ang usage ng Free plan** (hindi nakasulat ang eksaktong limit). Kapag naubos, maghintay o lumipat sa option B.
 
 **A. Codex (libreng ChatGPT account):** sundin ang mga hakbang sa #2. Gumawa ng libreng account sa [chatgpt.com](https://chatgpt.com) kung wala pa. Para makatipid sa limit: maikling video muna (30–60s), at ibigay agad ang lahat ng detalye sa unang prompt.
 
 **B. Antigravity CLI (libreng Google account):** may lingguhang quota at Gemini model. Kusa nitong binabasa ang `AGENTS.md`, `GEMINI.md`, at `.agents/skills/`.
-1. [SETUP.md](SETUP.md) Hakbang 1 hanggang 4 (laktawan ang Claude).
+1. Gawin muna ang [SETUP.md](../SETUP.md).
 2. Sa PowerShell:
    ```
    irm https://antigravity.google/cli/install.ps1 | iex

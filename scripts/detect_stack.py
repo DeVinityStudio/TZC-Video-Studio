@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # Laragon install folder (override with LARAGON_ROOT, hal. kapag nasa D: drive)
 LARAGON = Path(os.environ.get("LARAGON_ROOT", r"C:\laragon"))
-LARAGON_HELP = "Laragon: right-click sa Laragon window (o sa icon sa system tray) → Tools → Path → Add Laragon to Path, tapos isara at buksan ulit ang VS Code. Tingnan ang LARAGON.md."
+LARAGON_HELP = "Laragon: right-click sa Laragon window (o sa icon sa system tray) → Tools → Path → Add Laragon to Path, tapos isara at buksan ulit ang VS Code. Tingnan ang docs/LARAGON.md."
 
 
 def read(p: Path, limit=200_000):
