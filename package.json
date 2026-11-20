@@ -8,6 +8,7 @@
     "setup": "node scripts/py.mjs scripts/setup.py",
     "studio": "remotion studio",
     "voice": "node scripts/py.mjs scripts/tts.py",
+    "pronounce": "node scripts/py.mjs scripts/pronounce.py",
     "render": "node scripts/render.mjs",
     "make": "node scripts/make.mjs",
     "clone-voice": "node scripts/py.mjs scripts/clone_voice.py",

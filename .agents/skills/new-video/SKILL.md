@@ -49,12 +49,15 @@ Isulat ang `projects/<slug>/script.json` gamit ang **write-taglish-script** skil
 
 ## 5. Voice + render
 ```bash
-npm run validate -- <slug>            # i-check muna ang script.json (ayusin hanggang ✅)
-npm run voice -- <slug>               # audio + timeline (naka-cache)
-npm run render -- <slug> --preview    # mabilis na check
-npm run render -- <slug>              # final → out/<slug>.mp4
+npm run validate -- <slug>                    # i-check muna ang script.json (ayusin hanggang ✅)
+npm run voice -- <slug> --draft --dry-run     # babasahin ng boses + listahan ng "Hindi nire-respell" → ayusin ang pronunciation
+npm run make -- <slug> --draft --preview      # libreng boses (Edge) + mabilis na render: pang-check
+npm run voice -- <slug> --final --dry-run     # aling provider at ilang characters (sabihin kung may bayad)
+npm run make -- <slug> --final                # final → out/<slug>.mp4
 ```
-Kapag offline o blocked ang TTS: `--provider silent` para ma-check ang visuals.
+- Bago ang `--final` na may bayad (ElevenLabs, o Azure lampas sa free tier): ipakita ang script at hintayin ang OK.
+- Kapag offline o blocked ang TTS: `--provider silent` para ma-check ang visuals.
+- Detalye ng providers at bigkas: **voice-over** skill.
 
 ## 6. Quality check (huwag laktawan)
 Mag-render ng 3–5 stills sa iba't ibang bahagi at TINGNAN:

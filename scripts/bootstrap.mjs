@@ -264,6 +264,14 @@ if (status.python) {
   if (!pipOk) failed.push('pip install -r requirements.txt');
 } else say('  ⏭️  Nilaktawan dahil wala pang Python.');
 
+// English pronunciation dictionary (CMU, ~3.6 MB) para sa tamang bigkas ng English terms; para gumana rin offline
+let dictOk = false;
+if (status.python) {
+  say('\n  English pronunciation dictionary (para sa tamang bigkas ng English terms):');
+  dictOk = py(['scripts/respell.py', '--download']);
+  if (dictOk) say('  ✅ Handa ang dictionary (.cache/cmudict.dict)');
+}
+
 // ── 5. .env ─────────────────────────────────────────────────────────────────────
 step(5, '.env (sarili mong API keys)');
 let envOk = existsSync('.env');
@@ -284,6 +292,7 @@ for (const k of ORDER) {
 row(npmOk, 'npm packages', 'npm install');
 row(chromiumOk, 'Browser para sa auto-demo (Playwright Chromium)', 'npx playwright install chromium');
 row(pipOk, 'Python packages (boses at images)', status.python ? 'pip install -r requirements.txt' : 'kailangan muna ang Python');
+row(dictOk, 'English pronunciation dictionary', 'walang internet? Kusang ida-download ito sa susunod na npm run voice');
 row(envOk, '.env (optional: API keys)');
 
 const allOk = missing.length === 0 && !nodeUpdated && failed.length === 0;

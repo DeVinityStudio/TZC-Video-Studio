@@ -23,7 +23,7 @@ Paano sagutan:
 - **Characters:**
   > Hal. kodi (teacher) + isko (estudyante). Tingnan ang characters/ para sa iba.
 - **Boses:**
-  > Hal. default (libreng Edge TTS) | ElevenLabs | sariling boses
+  > Hal. default (libreng Edge sa draft; ElevenLabs o Azure sa final kung may key) | Azure (official, may libreng F0) | ElevenLabs | sariling boses | offline (MMS, non-commercial)
 - **Tono:**
   > Hal. professional pero friendly, pang-defense
 

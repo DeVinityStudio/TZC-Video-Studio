@@ -155,7 +155,8 @@ Kung web system ang ipapakita at tumatakbo ito sa laptop mo, puwedeng ang studio
 ---
 
 ## Boses
-- Ibang boses: idagdag ang `--provider gtts` (Google, libre) sa `npm run make`. Lahat ng options: [GUIDE.md](GUIDE.md#4-boses).
+- Habang nag-e-edit: `npm run make -- <slug> --draft --preview` (libre at mabilis). Pang-final: `npm run make -- <slug> --final`.
+- Mali ang bigkas ng English o pangalan? Pakinggan muna: `npm run pronounce -- "E-LIKAS"`, tapos idagdag sa `pronunciation`. Lahat ng options: [GUIDE.md](GUIDE.md#4-boses).
 - Mali ang bigkas: gamitin ang `say` sa line, o idagdag sa `pronunciation` ng `studio.config.json`.
 - Pang-test ng visuals nang walang internet: `npm run make -- <slug> --preview --provider silent`.
 

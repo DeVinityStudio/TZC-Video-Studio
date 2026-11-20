@@ -33,7 +33,7 @@ Gumawa ng explainer video sa pamamagitan ng prompt. Dalawang chibi characters an
 ## Features
 
 - **Auto-demo:** patatakbuhin at ire-record ng AI agent ang system mo, may automatic highlights.
-- **Boses:** Edge TTS at Google TTS (libre), ElevenLabs (bayad), o sarili mong boses.
+- **Boses:** libreng draft (Edge), official na Azure (may libreng tier), ElevenLabs (bayad), offline, o sarili mong boses. Tama ang bigkas ng English terms sa Tagalog voice.
 - **Characters:** gamitin ang meron o gumawa ng bago mula sa description o picture.
 - **Walang assets?** Libreng SVG drawings ng produkto, logo, at background.
 - **Smart camera:** zoom, scroll, cursor clicks, at sound effects.

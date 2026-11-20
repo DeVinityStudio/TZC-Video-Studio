@@ -75,11 +75,77 @@ Libre o mahina ang AI model mo (hal. hindi nito nakikita ang screenshots)? Sabih
 
 ## 4. Boses
 
+### Draft at final
+Dalawang mode para hindi masayang ang pera habang nag-e-edit:
+```
+npm run make -- <slug> --draft --preview   # mabilis at libre (Edge): pang-check ng script at visuals
+npm run make -- <slug> --final             # pinakamagandang boses na available sa iyo
+```
+- `--final` = ElevenLabs (kung may key at voice IDs) → Azure (kung may key) → Edge (kung wala).
+- Hiwalay ang cache ng bawat provider. Ligtas magpabalik-balik: hindi nabubura ang final audio kapag nag-draft ka ulit, at ang binagong linya lang ang ginagawa ulit.
+- Laging tama ang timing ng video, dahil kinukuha ito sa totoong haba ng boses ng provider na ginamit.
+- Gusto mong makita muna ang babasahin at ang dami ng characters nang walang bayad? `npm run voice -- <slug> --final --dry-run`
+
+<details>
+<summary>Palitan ang default (studio.config.json o kada project)</summary>
+
+- Para sa lahat: `tts.draftProvider` at `tts.finalProvider` sa `studio.config.json`.
+- Kada project, sa `script.json`: `"tts": {"draft": "edge", "final": "azure"}`. O `"tts": "edge"` para iisang provider lang.
+- Puwede ring isulat sa `brief.md` (Boses). Ang AI agent ang maglilipat nito sa `script.json`.
+- Mga value: `edge`, `azure`, `elevenlabs`, `mms`, `gtts`, `silent`, `best` (ElevenLabs → Azure → Edge), `auto` (ElevenLabs → Edge).
+
+</details>
+
+### Mga provider
+
+| Provider | Presyo | Kalidad | Tagalog | License | Kailan gagamitin |
+|---|---|---|---|---|---|
+| Edge TTS (`edge`) | Libre | Maganda (Microsoft neural voices) | ✅ Angelo, Blessica | ⚠️ Personal at pag-aaral lang | Default at draft |
+| Azure AI Speech (`azure`) | Libre hanggang 0.5M characters kada buwan (F0), tapos bayad | Maganda (parehong voices ng Edge, official) | ✅ Angelo, Blessica | ✅ Official na serbisyo, may terms ng Microsoft | Libreng final, o kung kailangan ng official na serbisyo |
+| ElevenLabs (`elevenlabs`) | Bayad (may libreng 10k credits kada buwan) | Pinaka-natural, puwede ang sariling boses | ✅ Filipino | ✅ Commercial sa Starter pataas | Final ng mahalagang video |
+| MMS offline (`mms`) | Libre, offline | Simple, isang boses lang | ✅ Tagalog | ❌ Non-commercial (CC-BY-NC 4.0) | Walang internet |
+| Google TTS (`gtts`) | Libre | Medyo robotic, isang boses | ✅ `tl` | ⚠️ Personal at pag-aaral lang | Backup kung down ang Edge |
+
+> ⚠️ **Hindi official na API ang Edge TTS at Google TTS.** Ginagamit ng Edge TTS ang online text-to-speech ng Microsoft Edge browser. Ayos ito sa pag-aaral, school projects, at personal na videos, pero hindi para sa bayad na produkto o ad ng kliyente. Para doon, Azure o ElevenLabs (paid plan).
+
+<details>
+<summary>Detalye ng license at presyo (na-check 2026-11-20)</summary>
+
+- **Azure:** Free (F0) = "0.5 million characters free per month" para sa neural voices ([pricing](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/)). Limit ng F0: 20 requests kada 60 segundo (kusang naghihintay ang studio kapag naabot). Ayon sa [Transparency Note](https://learn.microsoft.com/en-us/legal/cognitive-services/speech-service/text-to-speech/transparency-note) ng Microsoft, puwedeng gamitin ang prebuilt neural voices sa mga use case na sumusunod sa Azure Acceptable Use Policy at sa [Code of Conduct](https://learn.microsoft.com/en-us/legal/ai-code-of-conduct), nang walang registration. Kailangang sabihin sa viewers na AI (synthetic) ang boses, at bawal manggaya ng totoong tao. Hindi ko nabasa ang Microsoft Product Terms. Para sa bayad na proyekto, basahin ito.
+- **ElevenLabs:** ayon sa [pricing page](https://elevenlabs.io/pricing), may 10k credits kada buwan ang Free plan pero walang "Commercial License". Kasama ito simula sa Starter. May Filipino ang `eleven_multilingual_v2` ([models](https://elevenlabs.io/docs/models)).
+- **MMS (`facebook/mms-tts-tgl`):** "The model is licensed as CC-BY-NC 4.0" ([model card](https://huggingface.co/facebook/mms-tts-tgl)). Isang boses (puwedeng ibahin ang pitch kada character).
+- **Edge TTS:** gamit ang [edge-tts](https://github.com/rany2/edge-tts), na kumokonekta sa online TTS ng Microsoft Edge. Walang key at walang opisyal na terms para sa ganitong gamit.
+
+</details>
+
+### Tamang bigkas ng English terms
+Binabasa ng Tagalog voice ang English na parang Tagalog ("Homepage" → "ho-me-pa-ge"). Kaya kusang nire-respell ng studio ang English terms bago ipabasa:
+
+| Sa caption | Babasahin ng boses |
+|---|---|
+| `*OneDrive*` | wan-drayb |
+| `*Homepage*` | hom-peyj |
+| `*Dashboard*` | dash-bord |
+| `*Save*` | seyb |
+
+- Ang naka-`*asterisk*` sa script at ilang siguradong English (login, dashboard, password, at iba pa) ang nire-respell. Hindi nagbabago ang captions.
+- Galing ang bigkas sa [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) (Carnegie Mellon University). Ida-download ito sa `.cache/` sa unang gamit (~3.6 MB).
+- **Pangalan at acronym na wala sa dictionary** (hal. E-LIKAS): idagdag sa `"pronunciation"` ng `script.json` o `studio.config.json`, hal. `{"E-LIKAS": "i-li-kas"}`. Sinasabi ng `npm run voice` kung alin ang walang bigkas.
+- **Pakinggan muna** bago gumawa ng buong video:
+  ```
+  npm run pronounce -- "OneDrive" "Homepage" "E-LIKAS"
+  ```
+  Gagawa ito ng maikling audio ("Buksan ang OneDrive.") sa `out/pronounce/` at ipapakita ang respelling. Idagdag ang `--provider azure` (o iba pa) para sa ibang boses.
+  Subukan ang sariling bigkas bago idagdag sa `pronunciation`: `npm run pronounce -- "Login-1=log-in" "Login-2=lag-in"`.
+- **ElevenLabs:** hindi nire-respell, dahil kaya na nito ang Taglish. Kung may mali, gamitin ang `"pronunciationElevenlabs"`.
+- **I-off kada project:** `"respell": false` sa `script.json`. Para sa isang linya lang, gamitin ang `"say"` (tingnan ang [MANUAL.md](MANUAL.md#boses)).
+
+### Sariling boses at ibang voices
+
 | Option | Presyo | Paano |
 |---|---|---|
-| Edge TTS (Tagalog) | Libre | Default na |
-| Google TTS | Libre | *"Gamitin ang gtts"* |
-| ElevenLabs | Bayad | Ilagay ang `ELEVENLABS_API_KEY` sa `.env` ([API keys](#api-keys-optional)) |
+| Ibang Edge o Azure voice | Libre | `voices.edge` o `voices.azure` sa `characters/<id>/character.json`, hal. `fil-PH-AngeloNeural` |
+| ElevenLabs library voice | Bayad | *"Gamitin ang ElevenLabs voice ID na `...` para kay kodi"* |
 | Sarili mong boses | ElevenLabs paid | Mga recording (1–3 min) sa `voice-samples/<character>/`, tapos *"I-clone ang boses ko para kay kodi."* |
 
 <details>
@@ -93,11 +159,49 @@ Libre o mahina ang AI model mo (hal. hindi nito nakikita ang screenshots)? Sabih
 
 </details>
 
+<details>
+<summary>Azure: paano kumuha ng libreng key (F0)</summary>
+
+1. Gumawa o mag-login sa Azure account: https://portal.azure.com
+2. Gumawa ng Speech resource. Ito ang link sa quickstart ng Microsoft: [Create a Foundry resource for Speech](https://portal.azure.com/#create/Microsoft.CognitiveServicesAIFoundry).
+3. Sa **Pricing tier**, piliin ang **Free F0** kung available.
+4. Pagkatapos ma-deploy: **Go to resource** → **Keys and Endpoint**. Kopyahin ang **Key 1** at ang **Location/Region** (hal. `southeastasia`).
+5. Sa `.env`:
+   ```
+   AZURE_SPEECH_KEY=...
+   AZURE_SPEECH_REGION=southeastasia
+   ```
+6. Subukan: `npm run pronounce -- "OneDrive" --provider azure`
+
+Puwedeng magbago ang itsura ng Azure portal. Error 401 o 403: mali ang key o region.
+
+Word timings: walang word timings ang REST API ng Azure, kaya estimate ang captions. Para sa eksaktong timings, i-install ang official Speech SDK (kusang gagamitin ito): `pip install azure-cognitiveservices-speech`
+
+May Neural HD voices din ang Azure (hal. `fil-PH-Angelo:DragonHDLatestNeural`, ayon sa voice list ng Microsoft). Ilagay sa `voices.azure` ng character kung gusto mo.
+
+</details>
+
+<details>
+<summary>MMS: offline na Tagalog voice (optional)</summary>
+
+- Para sa walang internet. Isang boses lang (puwedeng ibahin ang pitch: `"voices": {"mms": "@1.15"}`).
+- **Non-commercial lang** (CC-BY-NC 4.0). Huwag gamitin sa bayad na produkto o ad ng negosyo.
+- Install (~1 GB kasama ang torch; ~145 MB ang model sa unang gamit, kailangan ng internet sa pag-download):
+  ```
+  pip install -r requirements-offline.txt
+  ```
+- Gamitin: `npm run make -- <slug> --provider mms`. Walang word timings kaya estimate ang captions.
+- Para gumana nang offline ang respelling, patakbuhin muna ang `node scripts/bootstrap.mjs` habang may internet (dina-download nito ang dictionary).
+
+</details>
+
 ## API keys (optional)
 
-Libre ang default. Kailangan lang ng keys para sa ElevenLabs o AI art. Buksan ang `.env` (ginawa ito ng bootstrap) at ilagay ang **sarili mong** keys, o patakbuhin ang `npm run setup`:
+Libre ang default. Kailangan lang ng keys para sa ElevenLabs, Azure, o AI art. Buksan ang `.env` (ginawa ito ng bootstrap) at ilagay ang **sarili mong** keys, o patakbuhin ang `npm run setup`:
 ```
 ELEVENLABS_API_KEY=sk_...   ← https://elevenlabs.io → Profile → API Keys (boses)
+AZURE_SPEECH_KEY=...        ← Azure Speech resource (boses, may libreng F0; tingnan sa Boses)
+AZURE_SPEECH_REGION=...     ← hal. southeastasia
 OPENAI_API_KEY=sk-...       ← https://platform.openai.com/api-keys (AI art)
 GEMINI_API_KEY=...          ← https://aistudio.google.com/apikey (AI art)
 ```

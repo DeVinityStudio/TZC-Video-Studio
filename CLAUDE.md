@@ -12,7 +12,7 @@ Workspace para gumawa ng videos gamit ang prompt: system demos (hal. capstone pr
 - `docs/`: guides para sa users (GUIDE, AI-AGENTS, MANUAL, LARAGON, HANDOFF-PROMPT, COMMANDS). Sa root: README, SETUP, AGENTS, CLAUDE, at ang pointers na GEMINI at QWEN lang.
 
 ## Pipeline
-`npm run new-project -- <slug>` → brief (basahin nang buo; ipakita ang plano bago magpatakbo) → (auto-demo: `npm run capture`) → `script.json` → `npm run validate -- <slug>` → `npm run voice -- <slug>` → `npm run render -- <slug>`
+`npm run new-project -- <slug>` → brief (basahin nang buo; ipakita ang plano bago magpatakbo) → (auto-demo: `npm run capture`) → `script.json` → `npm run validate -- <slug>` → `npm run make -- <slug> --draft --preview` (libreng boses, pang-check) → `npm run make -- <slug> --final`
 
 Bagong clone o kulang ang install: `node scripts/bootstrap.mjs` (tingnan ang `SETUP.md`). Lahat ng commands: `docs/COMMANDS.md`.
 

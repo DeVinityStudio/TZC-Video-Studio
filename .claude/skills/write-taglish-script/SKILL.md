@@ -30,11 +30,20 @@ description: Paano sumulat ng Taglish dialogue script (projects/<slug>/script.js
 7. **CTA:** isang linya (follow, try it, link sa description).
 
 ## Pronunciation
-Kung mali ang bigkas ng TTS sa isang salita, gamitin ang `"say"` para sa TTS habang `"text"` ang lalabas sa caption:
+Kusang binabasa nang tama ng Tagalog voice ang English terms na naka-`*asterisk*` (respelling mula sa English dictionary: `*Homepage*` → "hom-peyj"). Kaya **lagyan ng asterisk ang bawat English UI label at term**. Hindi nagbabago ang caption.
+
+**Pangalan at acronym na wala sa dictionary** (pangalan ng system, brand, lugar, acronym gaya ng E-LIKAS, StockWise, BDRRMO): habang sinusulat ang script, idagdag ang bigkas sa `"pronunciation"` ng `script.json`, sa Tagalog spelling na may gitling:
 ```json
-{"who": "kodi", "text": "I-type ang *SKU* ng produkto.", "say": "I-type ang es-key-yu ng produkto."}
+"pronunciation": {"E-LIKAS": "i-li-kas", "BDRRMO": "bi-di-ar-ar-em-o"}
 ```
-Para sa paulit-ulit na salita, idagdag na lang sa `pronunciation` ng studio.config.json o ng script.
+- Gamitin ang seksyon F ng `brief.md` kung meron.
+- Suriin: `npm run voice -- <slug> --dry-run`. Ang English o pangalan sa listahang "Hindi nire-respell" ay dapat may entry (ayos lang ang Tagalog).
+- Kapag duda: `npm run pronounce -- "E-LIKAS"` para mapakinggan ng user.
+- Isang linya lang ang mali? Gamitin ang `"say"` para sa boses habang `"text"` ang caption:
+  ```json
+  {"who": "kodi", "text": "I-type ang *SKU* ng produkto.", "say": "I-type ang es-key-yu ng produkto."}
+  ```
+- Detalye (ElevenLabs, pag-off ng respelling): **voice-over** skill.
 
 ## Schema
 
@@ -42,7 +51,9 @@ Para sa paulit-ulit na salita, idagdag na lang sa `pronunciation` ng studio.conf
 {
   "title": "Header text sa itaas ng video",
   "format": "vertical",            // o "horizontal"
-  "tts": "edge",                   // optional override ng provider para sa project na ito
+  "tts": {"draft": "edge", "final": "azure"}, // optional: provider kada mode (o "edge" para iisa). Tingnan ang voice-over skill
+  "pronunciation": {"E-LIKAS": "i-li-kas"},   // bigkas ng mga pangalan at acronym na wala sa dictionary
+  "respell": true,                 // optional: false = huwag i-respell ang English terms (default true)
   "theme": {"accent": "#FFD43B"},  // optional
   "music": "assets/music/bg.mp3",  // optional
   "background": "assets/bakery-front.svg", // optional: image sa likod ng buong video (SVG/PNG/JPG, pinupuno ang frame)

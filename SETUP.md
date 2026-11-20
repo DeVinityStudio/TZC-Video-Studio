@@ -96,7 +96,7 @@ Buksan ang `out/sample-business-ad-preview.mp4`. Dapat may boses at gumagalaw an
 
 **Tapos na ang setup.** Susunod: [docs/GUIDE.md](docs/GUIDE.md) para gumawa ng unang video.
 
-Libre ang default (Edge TTS at SVG characters). Para sa ElevenLabs o AI art, tingnan ang [API keys](docs/GUIDE.md#api-keys-optional).
+Libre ang default (Edge TTS at SVG characters). Para sa Azure (may libreng tier), ElevenLabs, o AI art, tingnan ang [API keys](docs/GUIDE.md#api-keys-optional).
 
 ## Kumuha ng updates
 

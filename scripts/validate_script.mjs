@@ -31,8 +31,8 @@ const IMAGE_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
 const VIDEO_EXT = /\.(webm|mp4|mov|m4v)$/i;
 const AUDIO_EXT = /\.(mp3|wav|m4a|ogg|aac)$/i;
 const EMOTIONS = ['happy', 'excited', 'surprised', 'thinking', 'confused', 'neutral', 'sad'];
-const PROVIDERS = ['auto', 'edge', 'gtts', 'elevenlabs', 'silent'];
-const SCRIPT_KEYS = ['title', 'format', 'tts', 'theme', 'music', 'musicVolume', 'background', 'backgroundDim', 'cast', 'sfx', 'sfxVolume', 'scenes', 'pronunciation', 'watermark'];
+const PROVIDERS = ['auto', 'best', 'edge', 'azure', 'elevenlabs', 'mms', 'gtts', 'silent'];
+const SCRIPT_KEYS = ['title', 'format', 'tts', 'theme', 'music', 'musicVolume', 'background', 'backgroundDim', 'cast', 'sfx', 'sfxVolume', 'scenes', 'pronunciation', 'pronunciationElevenlabs', 'respell', 'watermark'];
 const SCENE_KEYS = ['visual', 'lines', 'seconds', 'background', 'backgroundDim'];
 const LINE_KEYS = ['who', 'text', 'say', 'emotion', 'highlight', 'click', 'step'];
 
@@ -115,7 +115,21 @@ function validate(slug) {
   unknownKeys('script', s, SCRIPT_KEYS);
   if (s.title !== undefined && typeof s.title !== 'string') err('title', 'dapat text');
   if (s.format !== undefined && !['vertical', 'horizontal'].includes(s.format)) err('format', `"${s.format}": dapat "vertical" o "horizontal"`);
-  if (s.tts !== undefined && !PROVIDERS.includes(s.tts)) err('tts', `"${s.tts}": dapat isa sa ${PROVIDERS.join(', ')}`);
+  // tts: "edge" (iisang provider) o {"draft": "edge", "final": "azure"}
+  if (typeof s.tts === 'string' && !PROVIDERS.includes(s.tts)) err('tts', `"${s.tts}": dapat isa sa ${PROVIDERS.join(', ')}`);
+  else if (s.tts !== undefined && typeof s.tts === 'object' && s.tts !== null && !Array.isArray(s.tts)) {
+    for (const [k, v] of Object.entries(s.tts)) {
+      if (!['draft', 'final'].includes(k)) warn(`tts.${k}`, 'hindi kilala (puwede: "draft", "final")');
+      else if (!PROVIDERS.includes(v)) err(`tts.${k}`, `"${v}": dapat isa sa ${PROVIDERS.join(', ')}`);
+    }
+  } else if (s.tts !== undefined && typeof s.tts !== 'string') err('tts', 'dapat provider (hal. "edge") o {"draft": "edge", "final": "azure"}');
+  if (s.respell !== undefined && typeof s.respell !== 'boolean' && (typeof s.respell !== 'object' || Array.isArray(s.respell)))
+    err('respell', 'dapat true, false, o {"knownWords": [...], "skipWords": [...]}');
+  for (const key of ['pronunciation', 'pronunciationElevenlabs']) {
+    if (s[key] === undefined) continue;
+    if (typeof s[key] !== 'object' || Array.isArray(s[key])) { err(key, 'dapat object, hal. {"E-LIKAS": "i-li-kas"}'); continue; }
+    for (const [k, v] of Object.entries(s[key])) if (!k.startsWith('_') && !isStr(v)) err(`${key}.${k}`, 'dapat text ang bigkas');
+  }
   if (s.music) checkFile('music', s.music, 'audio');
   if (s.background && s.background !== 'none') checkFile('background', s.background, 'image');
   checkDim('backgroundDim', s.backgroundDim);

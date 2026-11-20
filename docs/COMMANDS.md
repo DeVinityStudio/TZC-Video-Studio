@@ -22,10 +22,12 @@ Lumalabas ang "Usage" kahit tama ang command? Sa PowerShell, minsan nawawala ang
 | `npm run detect -- <folder>` | Alamin kung paano patakbuhin ang project sa `sources/` |
 | `npm run capture -- <slug> --draft` | Auto-demo: i-record ang system (Playwright) |
 | `npm run validate -- <slug>` | I-check ang `script.json` bago mag-voice at mag-render |
-| `npm run voice -- <slug>` | Gumawa ng boses at timeline (`--provider edge`, `gtts`, `elevenlabs`, o `silent`) |
+| `npm run voice -- <slug> [--draft \| --final]` | Gumawa ng boses at timeline. `--provider edge\|azure\|elevenlabs\|mms\|gtts\|silent` para pumili. `--dry-run` = ipakita lang ang babasahin at dami ng characters (walang bayad) |
+| `npm run pronounce -- "OneDrive" "E-LIKAS" [--provider azure]` | Pakinggan ang bigkas ng mga salita → `out/pronounce/`, at ipakita ang respelling. `--dry-run` = respelling lang |
 | `npm run still -- <slug> auto` | Preview images sa `out/stills/` |
 | `npm run render -- <slug> [--preview]` | Gumawa ng MP4 sa `out/` (`--preview` = mabilis, half-res) |
-| `npm run make -- <slug> [--preview]` | Boses + render sa isang command |
+| `npm run make -- <slug> --draft --preview` | Boses + render, mabilis at libre (Edge) para sa pag-check |
+| `npm run make -- <slug> --final` | Boses + render gamit ang pinakamagandang boses (ElevenLabs → Azure → Edge) ([Boses](GUIDE.md#4-boses)) |
 | `npm run thumbnail -- <slug>` | YouTube thumbnail (1280×720) → `out/<slug>-thumbnail.png` |
 | `npm run studio` | Live preview sa browser |
 
