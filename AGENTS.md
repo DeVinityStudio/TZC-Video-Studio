@@ -30,20 +30,23 @@ Kapag **hindi mo kayang tingnan ang images** (walang vision, o error kapag binub
 - `public/assets/`: shared screenshots, recordings, at music. Ang `public/projects/` at `public/characters/` ay generated.
 - `src/`: video engine (Remotion/React). `scripts/`: TTS, auto-demo, characters, validate, at render.
 - `out/`: final MP4s at stills (`out/stills/`).
+- `docs/`: guides para sa users (GUIDE, AI-AGENTS, MANUAL, LARAGON, HANDOFF-PROMPT, COMMANDS). Sa root: README, SETUP, AGENTS, CLAUDE, at ang pointers na GEMINI at QWEN lang.
 
 ## Pipeline
-`npm run new-project -- <slug>` → brief (basahin nang buo; ipakita ang plano bago magpatakbo) → (auto-demo: `npm run capture -- <slug>`) → `script.json` → `npm run validate -- <slug>` → `npm run voice -- <slug>` → `npm run render -- <slug>`
+`npm run new-project -- <slug>` → brief (basahin nang buo; ipakita ang plano bago magpatakbo) → (auto-demo: `npm run capture -- <slug>`) → `script.json` → `npm run validate -- <slug>` → `npm run make -- <slug> --draft --preview` (libreng boses, pang-check) → `npm run make -- <slug> --final`
 
-Bagong clone o kulang ang install: `node scripts/bootstrap.mjs` (tingnan ang `SETUP.md`). Requirements check: `npm run check`.
+Bagong clone o kulang ang install: `node scripts/bootstrap.mjs` (tingnan ang `SETUP.md`). Lahat ng commands: `docs/COMMANDS.md`. Requirements check: `npm run check`.
 
 ### Mga command na madalas gamitin
 | Command | Ginagawa |
 |---|---|
 | `npm run validate -- <slug>` | I-check ang script.json (visual types, files, highlights 0–1, characters). Gamitin bago ang voice at render. |
-| `npm run voice -- <slug> [--provider edge\|gtts\|elevenlabs\|silent]` | Voice over + timeline (naka-cache) |
+| `npm run voice -- <slug> [--draft\|--final] [--dry-run]` | Voice over + timeline (naka-cache kada provider). `--dry-run`: ipakita ang babasahin at characters, walang bayad. |
+| `npm run pronounce -- "E-LIKAS" [--provider azure]` | Pakinggan ang bigkas ng mga salita (`out/pronounce/`) at ang respelling |
 | `npm run still -- <slug> auto` | Preview images sa `out/stills/` |
 | `npm run render -- <slug> [--preview]` | MP4 sa `out/` |
-| `npm run make -- <slug> [--preview]` | Voice + render |
+| `npm run make -- <slug> --draft --preview` | Voice (libreng Edge) + render, pang-check |
+| `npm run make -- <slug> --final` | Voice (ElevenLabs → Azure → Edge) + render. Ipakita muna ang script kung may bayad. |
 | `npm run capture -- <slug> --draft` | Auto-demo recording (Playwright) |
 | `npm run sync-skills [-- --check]` | Kopyahin ang `.claude/skills/` sa `.agents/skills/` |
 
@@ -61,4 +64,4 @@ Bagong clone o kulang ang install: `node scripts/bootstrap.mjs` (tingnan ang `SE
 ## Pag-edit ng skills at instructions
 - **Source of truth ng skills: `.claude/skills/`.** Doon mag-edit, hindi sa `.agents/skills/` (generated). Pagkatapos baguhin, dagdagan, o burahin ang anumang skill, **patakbuhin ang `npm run sync-skills`** at i-commit ang dalawang folder nang sabay.
 - Ang `AGENTS.md` (ito) at `CLAUDE.md` ay dapat pareho ang folder map, pipeline, rules, at listahan ng skills. Kapag binago ang isa, i-update ang isa pa. Ang `GEMINI.md` at `QWEN.md` ay pointer lang dito.
-- Users guide: `AI-AGENTS.md` (aling AI agent ang gagamitin) at `MANUAL.md` (paggawa ng video nang walang AI).
+- Users guide: `docs/AI-AGENTS.md` (aling AI agent ang gagamitin) at `docs/MANUAL.md` (paggawa ng video nang walang AI).

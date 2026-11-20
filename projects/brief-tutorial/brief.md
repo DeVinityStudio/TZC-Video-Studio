@@ -8,7 +8,7 @@
 - **Haba:** target 3–4 minuto; actual duration pagkatapos ng aprubadong voice over.
 - **Characters:** kodi (teacher, left) + isko (bagong user, right)
 - **Boses:** Edge TTS, existing character settings gaya ng studio-tutorial. Script review muna bago voice over.
-- **Tono:** Friendly, malinaw, conversational Tagalog, neutral sa AI brand. Dark-purple background, yellow accents, Terminal cards, screenshots at recap.
+- **Tono:** Friendly, malinaw, conversational Tagalog, neutral sa AI brand. Dark-purple background, yellow accents, Terminal cards, virtual screens at recap.
 
 ## B. Tungkol sa system (kung meron)
 - **Pangalan ng system:** TZC Video Studio
@@ -18,7 +18,7 @@
 - **Tech stack:** Remotion/React, Node.js commands, Python TTS; hindi kailangang ipaliwanag sa video.
 
 ## C. Paano patakbuhin
-- **Nasaan ang code:** Studio root; HANDOFF-PROMPT.md, AI-AGENTS.md, MANUAL.md, projects/_template/brief.md.
+- **Nasaan ang code:** Studio root; docs/HANDOFF-PROMPT.md, docs/AI-AGENTS.md, docs/MANUAL.md, projects/_template/brief.md.
 - **Server:** Wala; file-based editor, generic chat/agent, file-tree at native video cards.
 - **URL kapag tumatakbo:** Wala.
 - **Database:** Wala; walang database operation.
@@ -32,7 +32,7 @@
 - **Dapat makita sa dulo:** Brief = plano; script.json = dialogue at scenes. Alam saan sasagot.
 ### Feature 2:
 - **Role na gagamit:** May AI chat / may AI agent / walang AI agent
-- **Steps (pages at buttons na kiklikin):** A: buong Handoff prompt + buong brief sa chat, ibalik at i-check ang sagot. B: ipabasa ang project code para punan ang brief. C: sariling brief + MANUAL.md + bagong project mula sa sample + edit script + validate.
+- **Steps (pages at buttons na kiklikin):** A: buong Handoff prompt + buong brief sa chat, ibalik at i-check ang sagot. B: ipabasa ang project code para punan ang brief. C: sariling brief + docs/MANUAL.md + bagong project mula sa sample + edit script + validate.
 - **Dapat makita sa dulo:** Tatlong malinaw na pagpipilian. --from ay sa BAGONG project, hindi rerun sa existing folder.
 ### Feature 3:
 - **Role na gagamit:** Bagong user
@@ -49,6 +49,6 @@
 
 ## G. Assets at references
 - **Logo:** Wala; native title card.
-- **Screenshots o recordings na meron na:** Hindi na kailangan. Real files: projects/unang-video/brief.md, HANDOFF-PROMPT.md, MANUAL.md, AI-AGENTS.md at blank accounts template. Demo answer: assets/inventory-brief.md; demo user message: assets/handoff-message.md.
+- **Screenshots o recordings na meron na:** Hindi na kailangan. Real files: projects/unang-video/brief.md, docs/HANDOFF-PROMPT.md, docs/MANUAL.md, docs/AI-AGENTS.md at blank accounts template. Demo answer: assets/inventory-brief.md; demo user message: assets/handoff-message.md.
 - **Mga video na gustong gayahin ang style:** projects/studio-tutorial/script.json at out/stills/studio-tutorial-4631.png (natingnan). Parehong theme, cast placement, maikling usapan at screenshots/Terminal cards.
-- **Iba pang notes:** Huwag mag-commit/push nang walang OK. Huwag i-commit ang MP4. Approved dialogue preserved; split scenes for file/chat transitions. Generic chat marked DEMO; agent prompt remains unsent. Render reads current source files automatically. Deliver five inspected stills plus full-quality MP4.
+- **Iba pang notes:** Pinayagan ang commit sa codex/brief-tutorial-wip; walang merge o push sa main nang walang OK. Huwag i-commit ang MP4. Approved dialogue preserved; split scenes for file/chat transitions. Generic chat marked DEMO; agent prompt remains unsent. Render reads current source files automatically. Kasalukuyang review: libreng Edge draft preview at limang inspected stills.

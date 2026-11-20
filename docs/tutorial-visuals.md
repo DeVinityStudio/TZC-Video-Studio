@@ -17,8 +17,8 @@ All support `title` and `fontSize` (18–40). Editor/chat text wraps without shr
 {
   "visual": {
     "type": "editor",
-    "file": "MANUAL.md",
-    "paths": ["MANUAL.md", "HANDOFF-PROMPT.md"],
+    "file": "docs/MANUAL.md",
+    "paths": ["docs/MANUAL.md", "docs/HANDOFF-PROMPT.md"],
     "focus": {"heading": "Ang 5 hakbang"},
     "fontSize": 26
   },
@@ -28,7 +28,7 @@ All support `title` and `fontSize` (18–40). Editor/chat text wraps without shr
 }
 ```
 
-`file` and `paths` are relative to the **repository root**, unlike media `src`. Changing the file only requires running render or still again: their shared Remotion launcher refreshes the document and recomputes heading locations. Voice audio is unchanged. Changing dialogue or scene structure requires `npm run voice -- <slug>` to rebuild timing (unchanged audio is cached).
+`file` and `paths` are relative to the **repository root**, unlike media `src`. Changing the file only requires running render or still again: their shared Remotion launcher refreshes the document and recomputes heading locations. Voice audio and word timings are unchanged. Changing dialogue or scene structure requires `npm run voice -- <slug>` to rebuild timing (unchanged audio is cached).
 
 For live Studio or a direct Remotion CLI command, run `node scripts/tutorial_sources.mjs <slug>` first and reload. The generated `_content` and `_focus` fields belong to the timeline; do not author these fields in script.json.
 
@@ -67,7 +67,8 @@ npm run voice -- <slug> --provider silent
 npm run render -- <slug> --frames=0-149 --preview
 npm run still -- <slug> auto --scale=1
 # After inspecting the test clip and stills:
-npm run voice -- <slug> --provider edge
+npm run make -- <slug> --draft --preview
+# Full-resolution render with the already generated draft voice:
 npm run render -- <slug>
 ```
 

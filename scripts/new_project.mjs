@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Bagong video project mula sa template:  npm run new-project -- <slug> [--from <sample>]
 //   → projects/<slug>/ (brief.md, accounts.local.md, assets/, references/)
-//   --from <sample>: kopyahin din ang script.json at assets/ ng isang sample (para sa paggawa nang walang AI, tingnan ang MANUAL.md)
+//   --from <sample>: kopyahin din ang script.json at assets/ ng isang sample (para sa paggawa nang walang AI, tingnan ang docs/MANUAL.md)
 import {cpSync, existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -39,7 +39,7 @@ if (source) {
   cpSync(join(source, 'script.json'), join(dest, 'script.json'));
   if (existsSync(join(source, 'assets'))) cpSync(join(source, 'assets'), join(dest, 'assets'), {recursive: true});
   console.log(`
-📋 Kinopya ang script.json at assets/ ng projects/${from}. I-edit ang projects/${slug}/script.json (tingnan ang MANUAL.md), tapos:
+📋 Kinopya ang script.json at assets/ ng projects/${from}. I-edit ang projects/${slug}/script.json (tingnan ang docs/MANUAL.md), tapos:
    npm run validate -- ${slug}
    npm run make -- ${slug} --preview`);
 }
@@ -54,11 +54,11 @@ console.log(`
 Susunod:
   1. Sagutan ang projects/${slug}/brief.md
      O ipasagot sa ChatGPT o Claude chat na tumulong gumawa ng system ninyo:
-     buksan ang HANDOFF-PROMPT.md, kopyahin ang prompt, at i-paste kasama ang laman ng brief.md.
+     buksan ang docs/HANDOFF-PROMPT.md, kopyahin ang prompt, at i-paste kasama ang laman ng brief.md.
   2. Ilagay ang test accounts sa projects/${slug}/accounts.local.md
   3. Kung wala pa ang code sa sources/: npm run import -- "<path ng project>"
      (Laragon o XAMPP project? Puwedeng iwan kung nasaan ito. Isulat lang ang path at URL sa brief.)
-  4. Sabihin sa AI agent mo (Claude Code, Codex, at iba pa; tingnan ang AI-AGENTS.md):
+  4. Sabihin sa AI agent mo (Claude Code, Codex, at iba pa; tingnan ang docs/AI-AGENTS.md):
      "Gawa ng video gamit ang projects/${slug}/brief.md"
-     Walang AI? Tingnan ang MANUAL.md.
+     Walang AI? Tingnan ang docs/MANUAL.md.
 `);

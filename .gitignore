@@ -16,3 +16,5 @@ __pycache__/
 # test accounts at iba pang lokal na notes (may passwords): hindi napupunta sa GitHub
 *.local.md
 !projects/_template/accounts.local.md
+# dictionary at iba pang na-download na data (CMU Pronouncing Dictionary)
+.cache/

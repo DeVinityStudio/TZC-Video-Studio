@@ -8,6 +8,7 @@
     "setup": "node scripts/py.mjs scripts/setup.py",
     "studio": "remotion studio",
     "voice": "node scripts/py.mjs scripts/tts.py",
+    "pronounce": "node scripts/py.mjs scripts/pronounce.py",
     "render": "node scripts/render.mjs",
     "make": "node scripts/make.mjs",
     "clone-voice": "node scripts/py.mjs scripts/clone_voice.py",
@@ -21,6 +22,7 @@
     "check": "node scripts/check.mjs",
     "validate": "node scripts/validate_script.mjs",
     "sync-skills": "node scripts/sync_skills.mjs",
+    "check-links": "node scripts/check_links.mjs",
     "still": "node scripts/still.mjs",
     "thumbnail": "node scripts/thumbnail.mjs"
   },

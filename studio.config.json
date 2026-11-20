@@ -1,10 +1,32 @@
 {
   "tts": {
     "provider": "auto",
-    "_provider_options": "auto = ElevenLabs kung may ELEVENLABS_API_KEY at voice IDs, kung wala Edge TTS. Iba pang choices: 'edge' (libre, natural na Tagalog), 'gtts' (libre, Google, medyo robotic), 'elevenlabs' (bayad, pinaka-natural, puwede ang sarili mong boses), 'silent' (pang-test).",
+    "_provider_options": "Ginagamit kapag walang --draft o --final. auto = ElevenLabs kung may ELEVENLABS_API_KEY at voice IDs, kung wala Edge. Iba pang choices: edge, azure, elevenlabs, mms, gtts, silent, best. Detalye: docs/GUIDE.md#4-boses",
+    "draftProvider": "edge",
+    "finalProvider": "best",
+    "_modes": "npm run make -- <slug> --draft → draftProvider (mabilis at libre). --final → finalProvider. best = ElevenLabs (kung may key at voice IDs) → Azure (kung may AZURE_SPEECH_KEY at AZURE_SPEECH_REGION) → Edge. Override kada project: \"tts\": {\"draft\": \"edge\", \"final\": \"azure\"} sa script.json.",
+    "respell": {
+      "enabled": true,
+      "providers": [
+        "edge",
+        "azure",
+        "mms",
+        "gtts"
+      ],
+      "knownWords": [],
+      "skipWords": [],
+      "words": {},
+      "_note": "Binabasa nang tama ng Tagalog voice ang English terms (hal. Homepage → hom-peyj). Ang naka-*asterisk* at ang mga kilalang English words ang nire-respell. Hindi nagbabago ang captions. Hindi ginagamit sa ElevenLabs. I-off kada project: \"respell\": false sa script.json. words: sariling bigkas ng English word, case-insensitive, gumagana rin sa may unlapi (hal. {\"login\": \"lag-in\"}; built-in na ito). Subukan muna: npm run pronounce -- \"Login-1=lag-in\"."
+    },
     "edge": {
       "rate": "+5%",
       "volume": "+0%"
+    },
+    "azure": {
+      "rate": "+5%",
+      "outputFormat": "audio-24khz-96kbitrate-mono-mp3",
+      "useSdk": true,
+      "_note": "Kailangan ang AZURE_SPEECH_KEY at AZURE_SPEECH_REGION sa .env. useSdk: gamitin ang Azure Speech SDK (pip install azure-cognitiveservices-speech) para sa word timings kung naka-install."
     },
     "elevenlabs": {
       "model": "eleven_multilingual_v2",
@@ -15,6 +37,11 @@
     },
     "gtts": {
       "speed": 1.15
+    },
+    "mms": {
+      "model": "facebook/mms-tts-tgl",
+      "seed": 555,
+      "_note": "Offline Tagalog. Optional install: pip install -r requirements-offline.txt. NON-COMMERCIAL (CC-BY-NC 4.0)."
     }
   },
   "video": {
@@ -32,7 +59,7 @@
     "music": null,
     "musicVolume": 0.07,
     "sfx": true,
-    "sfxVolume": 1.0
+    "sfxVolume": 1
   },
   "pronunciation": {
     "_note": "Palitan ang spelling para mabigkas nang tama ng Tagalog voice. Case-sensitive, buong salita lang. Ang caption ay HINDI nagbabago.",
@@ -44,6 +71,9 @@
     "JSON": "jey-son",
     "OTP": "o-ti-pi",
     "PDF": "pi-di-ef"
+  },
+  "pronunciationElevenlabs": {
+    "_note": "Optional: bigkas para sa ElevenLabs lang (hindi ginagamit doon ang pronunciation sa itaas, dahil kaya nito ang English). Hal. pangalan ng system na mali ang basa."
   },
   "imageGen": {
     "provider": "none",

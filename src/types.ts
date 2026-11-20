@@ -30,6 +30,10 @@ export type Visual =
   | {type: 'logo-intro'; logo?: string; name: string; tagline?: string}
   | {type: 'none'};
 
+// Timing ng isang caption word (whitespace token ng line.text). Tingnan ang docs/TIMELINE.md.
+// start/end: segundo mula sa simula ng audio ng linya. charStart/charEnd: posisyon sa line.text (kasama ang *).
+export type WordTiming = {text: string; start: number; end: number; charStart: number; charEnd: number};
+
 export type TimelineLine = {
   who: string;
   text: string; // caption text (may contain *English term* markup)
@@ -45,6 +49,8 @@ export type TimelineLine = {
   message?: number;
   copy?: boolean;
   selectedPath?: string;
+  words?: WordTiming[]; // word timings (wala sa lumang timeline.json → estimate ang captions)
+  wordTiming?: string; // pinagmulan: "edge" | "azure" | "elevenlabs" | "estimate" | "provider-scaled"
 };
 
 export type TimelineScene = {

@@ -6,7 +6,7 @@ Paano sagutan:
 - Ang mga linyang nagsisimula sa "> Hal." ay halimbawa lang. Puwede mo silang burahin.
 - Kung hindi alam o hindi kailangan, isulat ang "wala" o "hindi alam". Ang AI agent ang magtatanong ng kulang.
 - WALANG PASSWORD DITO. Ang test accounts ay nasa accounts.local.md (hindi napupunta sa GitHub).
-- Puwede ring ipasagot ito sa ChatGPT, Claude, o Gemini chat gamit ang HANDOFF-PROMPT.md.
+- Puwede ring ipasagot ito sa ChatGPT, Claude, o Gemini chat gamit ang docs/HANDOFF-PROMPT.md.
 -->
 
 ## A. Tungkol sa video
@@ -23,7 +23,7 @@ Paano sagutan:
 - **Characters:**
   > Hal. kodi (teacher) + isko (estudyante). Tingnan ang characters/ para sa iba.
 - **Boses:**
-  > Hal. default (libreng Edge TTS) | ElevenLabs | sariling boses
+  > Hal. default (libreng Edge sa draft; ElevenLabs o Azure sa final kung may key) | Azure (official, may libreng F0) | ElevenLabs | sariling boses | offline (MMS, non-commercial)
 - **Tono:**
   > Hal. professional pero friendly, pang-defense
 

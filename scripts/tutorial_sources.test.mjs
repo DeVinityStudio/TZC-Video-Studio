@@ -40,3 +40,11 @@ test('chat focus follows active message and validates controls', () => {
   assert.throws(() => resolveTutorialScene({...scene, lines: [{message: 9}]}), /outside/);
   assert.throws(() => resolveTutorialScene({visual: {type: 'agent-panel', prompt: 'test'}, lines: [{copy: true}]}), /chat-only/);
 });
+
+test('refresh preserves voice word timings and dialogue controls', () => {
+  const words = [{text: 'Demo', start: 0, end: 0.4}];
+  const scene = {visual: {type: 'chat', messages: [{role: 'assistant', text: 'Demo'}]}, lines: [{text: 'Demo', words, wordTiming: 'edge', startFrame: 30, durationInFrames: 15, message: 0, copy: true}]};
+  const refreshed = resolveTutorialScene(scene);
+  assert.deepEqual(refreshed.lines[0], scene.lines[0]);
+  assert.notEqual(refreshed.lines[0].words, words);
+});

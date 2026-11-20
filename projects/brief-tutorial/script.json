@@ -1,614 +1,614 @@
 {
-    "title":  "Paano gamitin ang Brief at Handoff",
-    "format":  "horizontal",
-    "tts":  "edge",
-    "cast":  {
-                 "kodi":  "left",
-                 "isko":  "right"
-             },
-    "theme":  {
-                  "background":  "#1E1B4B",
-                  "panel":  "#ffffff",
-                  "accent":  "#FFD43B",
-                  "text":  "#ffffff"
-              },
-    "pronunciation":  {
-                          "TZC":  "ti-zi-si",
-                          "AI":  "ey-ay",
-                          "npm":  "en-pi-em",
-                          "VS Code":  "vi-es code",
-                          "brief.md":  "brif dot em-di",
-                          "HANDOFF-PROMPT.md":  "handoff prompt dot em-di",
-                          "accounts.local.md":  "accounts dot local dot em-di",
-                          "AGENTS.md":  "agents dot em-di",
-                          "AI-AGENTS.md":  "ey-ay agents dot em-di",
-                          "MANUAL.md":  "manual dot em-di",
-                          "script.json":  "script dot jey-son"
-                      },
-    "scenes":  [
-                   {
-                       "visual":  {
-                                      "type":  "title",
-                                      "emoji":  "🎬",
-                                      "title":  "Brief at Handoff",
-                                      "subtitle":  "Kasunod ng setup • May AI man o wala"
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Kuya Kodi, tapos na ang *setup*! Paano ko ipapaliwanag ang gusto kong video?",
-                                         "emotion":  "thinking"
-                                     },
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Gamit ang *brief*! Para ito sa lahat: may libre o bayad na *AI agent*, o walang AI.",
-                                         "emotion":  "happy"
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "flow",
-                                      "title":  "Brief = plano ng video",
-                                      "nodes":  [
-                                                    "Layunin at detalye",
-                                                    "brief.md",
-                                                    "AI agent o manual"
-                                                ]
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Ang *brief.md* ay questionnaire: paksa, manonood, at gustong ipakita. Hindi pa ito ang mismong *script*."
-                                     },
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Para isang malinaw na utos sa AI, o gabay kapag ako mismo ang gagawa?",
-                                         "emotion":  "thinking"
-                                     },
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Tama! Nasa isang file ang detalye; magtatanong na lang ang agent kung may kulang."
-                                     },
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Kung simple ang video, puwede rin palang direktang *prompt* sa agent, kahit walang brief!",
-                                         "emotion":  "happy"
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "code",
-                                      "filename":  "Terminal — sa studio folder",
-                                      "code":  "npm run new-project -- \u003cslug\u003e\n\n# Halimbawa: palitan ang \u003cslug\u003e\nnpm run new-project -- unang-video\n\n# Kung Usage ang lumabas kahit tama ang command:\nnode scripts/new_project.mjs unang-video",
-                                      "highlightLines":  [
-                                                             4,
-                                                             7
-                                                         ]
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Sa studio folder, buksan ang *Terminal → New Terminal* sa *VS Code*. Patakbuhin ang command sa screen."
-                                     },
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Ano ang *slug*?",
-                                         "emotion":  "confused"
-                                     },
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Pangalan ng project, gaya ng *unang-video*. Maliliit na letra, numero, at gitling; huwag isama ang angle brackets."
-                                     },
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Paano kung *Usage* ang lumabas kahit tama ang command?",
-                                         "emotion":  "confused"
-                                     },
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Puwedeng hindi naipasa ng *PowerShell* ang dalawang gitling. Gamitin ang direktang *node* command na alternatibo sa screen."
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "file-tree",
-                                      "title":  "Bagong video project",
-                                      "paths":  [
-                                                    "projects/unang-video/brief.md",
-                                                    "projects/unang-video/accounts.local.md",
-                                                    "projects/unang-video/assets/",
-                                                    "projects/unang-video/references/",
-                                                    "HANDOFF-PROMPT.md",
-                                                    "MANUAL.md",
-                                                    "AI-AGENTS.md"
-                                                ],
-                                      "selectedPath":  "projects/unang-video/"
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "isko",
-                                         "text":  "May bagong folder na sa *projects*! Dito ko bubuksan ang *brief.md*?"
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "editor",
-                                      "file":  "projects/unang-video/brief.md",
-                                      "paths":  [
-                                                    "projects/unang-video/brief.md",
-                                                    "projects/unang-video/accounts.local.md",
-                                                    "projects/unang-video/assets/",
-                                                    "projects/unang-video/references/",
-                                                    "HANDOFF-PROMPT.md",
-                                                    "MANUAL.md",
-                                                    "AI-AGENTS.md"
-                                                ],
-                                      "focus":  {
-                                                    "heading":  "A. Tungkol sa video"
-                                                },
-                                      "fontSize":  26
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Oo. Sa A: uri, layunin, audience, format, haba, characters, boses, at tono. Sagot pagkatapos ng colon."
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "editor",
-                                      "file":  "projects/unang-video/brief.md",
-                                      "paths":  [
-                                                    "projects/unang-video/brief.md",
-                                                    "projects/unang-video/accounts.local.md",
-                                                    "projects/unang-video/assets/",
-                                                    "projects/unang-video/references/",
-                                                    "HANDOFF-PROMPT.md",
-                                                    "MANUAL.md",
-                                                    "AI-AGENTS.md"
-                                                ],
-                                      "focus":  {
-                                                    "heading":  "B. Tungkol sa system (kung meron)"
-                                                },
-                                      "fontSize":  26
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Sa B: ano ang system, problemang nilulutas, at gumagamit. Sa C: nasaan ang code at paano ito patakbuhin.",
-                                         "focus":  {
-                                                       "heading":  "B. Tungkol sa system (kung meron)"
-                                                   }
-                                     },
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Paano kung ad lang, o hindi ko alam ang technical details?",
-                                         "focus":  {
-                                                       "heading":  "C. Paano patakbuhin"
-                                                   }
-                                     },
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Isulat ang *wala* kung hindi kailangan, o *HINDI ALAM* kung hindi tiyak. Huwag manghula.",
-                                         "focus":  {
-                                                       "lines":  [
-                                                                     4,
-                                                                     7
-                                                                 ]
-                                                   }
-                                     },
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Kung nasa *htdocs* ng *XAMPP* o *www* ng *Laragon*, at doon lang gumagana?",
-                                         "focus":  {
-                                                       "heading":  "C. Paano patakbuhin"
-                                                   }
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "editor",
-                                      "file":  "projects/brief-tutorial/assets/inventory-brief.md",
-                                      "paths":  [
-                                                    "projects/brief-tutorial/assets/inventory-brief.md"
-                                                ],
-                                      "focus":  {
-                                                    "heading":  "C. Paano patakbuhin"
-                                                },
-                                      "title":  "C. Path at URL — DEMO",
-                                      "fontSize":  26
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Huwag kopyahin ang project. Sa C, isulat lang ang kasalukuyang *path* at *URL*, gaya ng halimbawa sa screen."
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "editor",
-                                      "file":  "projects/unang-video/brief.md",
-                                      "paths":  [
-                                                    "projects/unang-video/brief.md",
-                                                    "projects/unang-video/accounts.local.md",
-                                                    "projects/unang-video/assets/",
-                                                    "projects/unang-video/references/",
-                                                    "HANDOFF-PROMPT.md",
-                                                    "MANUAL.md",
-                                                    "AI-AGENTS.md"
-                                                ],
-                                      "focus":  {
-                                                    "heading":  "D. Features na ipapakita (ayon sa priority, pinakamahalaga muna)"
-                                                },
-                                      "fontSize":  26
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Sa D: unahin ang mahalagang features. Ilagay ang role, mga pipindutin, at inaasahang resulta."
-                                     },
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Parang listahan ng eksenang gustong ipakita!",
-                                         "emotion":  "happy"
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "editor",
-                                      "file":  "projects/unang-video/brief.md",
-                                      "paths":  [
-                                                    "projects/unang-video/brief.md",
-                                                    "projects/unang-video/accounts.local.md",
-                                                    "projects/unang-video/assets/",
-                                                    "projects/unang-video/references/",
-                                                    "HANDOFF-PROMPT.md",
-                                                    "MANUAL.md",
-                                                    "AI-AGENTS.md"
-                                                ],
-                                      "focus":  {
-                                                    "heading":  "E. Mga dapat iwasan"
-                                                },
-                                      "fontSize":  26
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Sa E: bawal ipakita, personal data, at hindi tapos na features. Sa F: tamang bigkas ng pangalan at acronym.",
-                                         "focus":  {
-                                                       "heading":  "E. Mga dapat iwasan"
-                                                   }
-                                     },
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Sa G naman ang logo, screenshots, at gustong style?",
-                                         "focus":  {
-                                                       "heading":  "G. Assets at references"
-                                                   }
-                                     },
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Oo! Ilagay ang lokasyon ng files para madaling mahanap.",
-                                         "focus":  {
-                                                       "heading":  "G. Assets at references"
-                                                   }
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "title",
-                                      "title":  "Option A: AI chat + Handoff",
-                                      "subtitle":  "ChatGPT, Claude, o ibang AI chat"
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Puwede bang ipasagot sa *ChatGPT*, *Claude*, o ibang AI chat?"
-                                     },
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Oo. Buksan ang chat na tumulong sa system ninyo. Ang *Handoff* ang paglilipat ng alam nitong detalye papunta sa brief."
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "editor",
-                                      "file":  "HANDOFF-PROMPT.md",
-                                      "paths":  [
-                                                    "HANDOFF-PROMPT.md"
-                                                ],
-                                      "focus":  {
-                                                    "heading":  "Prompt (kopyahin lahat ng nasa kahon)"
-                                                },
-                                      "fontSize":  26
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Sa *HANDOFF-PROMPT.md*, kopyahin ang buong prompt sa kahon, pati mga patakaran. I-paste sa chat."
-                                     },
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Sa placeholder sa dulo, ipapalit ko ang buong laman ng sarili kong *brief.md*, tapos send?",
-                                         "focus":  {
-                                                       "lines":  [
-                                                                     33,
-                                                                     35
-                                                                 ]
-                                                   }
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "chat",
-                                      "title":  "Handoff — buong prompt + brief",
-                                      "messages":  [
-                                                       {
-                                                           "role":  "user",
-                                                           "file":  "projects/brief-tutorial/assets/handoff-message.md"
-                                                       },
-                                                       {
-                                                           "role":  "assistant",
-                                                           "file":  "projects/brief-tutorial/assets/inventory-brief.md",
-                                                           "code":  true
-                                                       }
-                                                   ],
-                                      "message":  0,
-                                      "focus":  {
-                                                    "heading":  "Brief: unang-video"
-                                                },
-                                      "fontSize":  26
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Tama. Kung bagong chat, ibigay ang mahahalagang detalye; walang password, API key, o sikretong files.",
-                                         "message":  0
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "chat",
-                                      "title":  "Halimbawang sagot — Inventory System",
-                                      "messages":  [
-                                                       {
-                                                           "role":  "user",
-                                                           "file":  "projects/brief-tutorial/assets/handoff-message.md"
-                                                       },
-                                                       {
-                                                           "role":  "assistant",
-                                                           "file":  "projects/brief-tutorial/assets/inventory-brief.md",
-                                                           "code":  true
-                                                       }
-                                                   ],
-                                      "message":  1,
-                                      "focus":  {
-                                                    "heading":  "A. Tungkol sa video"
-                                                },
-                                      "fontSize":  26
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Kopyahin ang napunang brief mula sa code block ng sagot. Palitan ang laman ng project mong *brief.md*, at i-save.",
-                                         "message":  1,
-                                         "copy":  true
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "editor",
-                                      "file":  "projects/brief-tutorial/assets/inventory-brief.md",
-                                      "paths":  [
-                                                    "projects/brief-tutorial/assets/inventory-brief.md"
-                                                ],
-                                      "focus":  {
-                                                    "heading":  "B. Tungkol sa system (kung meron)"
-                                                },
-                                      "title":  "Napunang brief — DEMO Inventory System",
-                                      "fontSize":  26
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "isko",
-                                         "text":  "I-check ko muna ang features, buttons, at URL. Ayusin ang mali at *HINDI ALAM*."
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "agent-panel",
-                                      "title":  "AI agent mo",
-                                      "prompt":  "Basahin mo muna ang AGENTS.md.\nBasahin ang README at code sa \u003cpath ng project\u003e.\nPunan ang projects/unang-video/brief.md.\nHuwag manghula; HINDI ALAM kung hindi tiyak.\nHuwag basahin ang secrets o .env.\nHuwag munang patakbuhin o baguhin ang system.",
-                                      "fontSize":  30
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Option B: nasa computer ko ang code. Sino ang puwedeng bumasa?"
-                                     },
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Ang *AI agent* mo, halimbawa *Claude Code*, *Codex*, o *OpenCode*. Ibigay ang tamang folder at ipapuno ang brief."
-                                     },
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Babasa muna; hindi kailangang patakbuhin ang system. Susuriin ko rin ang sagot.",
-                                         "emotion":  "happy"
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "editor",
-                                      "file":  "MANUAL.md",
-                                      "paths":  [
-                                                    "MANUAL.md"
-                                                ],
-                                      "focus":  {
-                                                    "heading":  "1. Kopyahin ang sample na pinakamalapit sa gusto mo"
-                                                },
-                                      "fontSize":  26
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Option C: paano kung wala akong AI?"
-                                     },
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Punan mismo ang brief. Sa *MANUAL.md*, piliin ang *sample-bakery-ad*: may handang drawings, kaya walang screenshots na kailangang ihanda.",
-                                         "focus":  {
-                                                       "lines":  [
-                                                                     23,
-                                                                     23
-                                                                 ]
-                                                   }
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "code",
-                                      "filename":  "Option C — MANUAL.md",
-                                      "code":  "# BAGONG project mula sa sample\nnpm run new-project -- \u003cslug\u003e --from \u003csample\u003e\n\n# May handang drawings; walang screenshots na kailangan\nnpm run new-project -- unang-manual --from sample-bakery-ad",
-                                      "highlightLines":  [
-                                                             5
-                                                         ]
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Bagong project name ang gamitin; hindi uulitin sa folder na mayroon na.",
-                                         "emotion":  "thinking"
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "code",
-                                      "filename":  "Manual workflow — pagkatapos i-edit at i-save",
-                                      "code":  "# Palitan ang text at assets sa script.json\nnpm run validate -- \u003cslug\u003e\n\n# Halimbawa\nnpm run validate -- unang-manual\nnpm run make -- unang-manual --preview\n# Kapag maayos na ang preview:\nnpm run make -- unang-manual",
-                                      "highlightLines":  [
-                                                             5
-                                                         ]
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Sa bagong project, ilagay ang plano sa brief. Palitan ang dialogue at larawan sa kinopyang *script.json*; sundin ang *MANUAL.md*."
-                                     },
-                                     {
-                                         "who":  "isko",
-                                         "text":  "I-save, saka *validate*. Ayusin ang errors bago gumawa at manood ng *preview*; kapag maayos, final video na!",
-                                         "emotion":  "happy"
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "editor",
-                                      "file":  "projects/_template/accounts.local.md",
-                                      "paths":  [
-                                                    "projects/_template/accounts.local.md"
-                                                ],
-                                      "focus":  {
-                                                    "heading":  "Role: Admin"
-                                                },
-                                      "title":  "accounts.local.md — BLANKONG TEMPLATE",
-                                      "fontSize":  26
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Kung kailangan ng login sa demo, saan ang test accounts?"
-                                     },
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Sa project mong *accounts.local.md*. Naka-ignore sa Git, kaya hindi kasama sa normal na upload sa GitHub."
-                                     },
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Test accounts lang. Walang password sa brief, chat, o screenshots."
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "editor",
-                                      "file":  "AI-AGENTS.md",
-                                      "paths":  [
-                                                    "AI-AGENTS.md"
-                                                ],
-                                      "focus":  {
-                                                    "heading":  "Kapag hindi binabasa ng agent ang AGENTS.md"
-                                                },
-                                      "fontSize":  26
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Kung hindi kusang binabasa ng agent ang instructions, sabihin: *Basahin mo muna ang AGENTS.md*. May gabay sa *AI-AGENTS.md*."
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "agent-panel",
-                                      "title":  "Isahang prompt — hindi pa naipapadala",
-                                      "prompt":  "Basahin mo muna ang AGENTS.md\n\nGawa ng video gamit ang\nprojects/unang-video/brief.md",
-                                      "fontSize":  32
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Tapos: *Gawa ng video gamit ang projects/unang-video/brief.md*.",
-                                         "say":  "Tapos: Gawa ng video gamit ang projects, unang-video, brief dot em-di."
-                                     },
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Oo! Palitan ang pangalan ayon sa project mo, at suriin ang plano at script bago ituloy."
-                                     }
-                                 ]
-                   },
-                   {
-                       "visual":  {
-                                      "type":  "steps",
-                                      "title":  "Recap: mula plano hanggang video",
-                                      "steps":  [
-                                                    "Gumawa ng project",
-                                                    "Punan at suriin ang brief A–G",
-                                                    "AI chat, AI agent, o sariling sagot",
-                                                    "Test accounts: accounts.local.md",
-                                                    "AI prompt o MANUAL.md"
-                                                ]
-                                  },
-                       "lines":  [
-                                     {
-                                         "who":  "isko",
-                                         "text":  "Project, brief, at pili ng paraan: AI chat, AI agent, o sariling sagot. I-check, at ihiwalay ang test accounts.",
-                                         "step":  3
-                                     },
-                                     {
-                                         "who":  "kodi",
-                                         "text":  "Tapos, ibigay ang brief sa agent o sundin ang *MANUAL.md*. May malinaw ka nang plano para sa video!",
-                                         "emotion":  "happy",
-                                         "step":  4
-                                     }
-                                 ]
-                   }
-               ]
+  "title": "Paano gamitin ang Brief at Handoff",
+  "format": "horizontal",
+  "tts": "edge",
+  "cast": {
+    "kodi": "left",
+    "isko": "right"
+  },
+  "theme": {
+    "background": "#1E1B4B",
+    "panel": "#ffffff",
+    "accent": "#FFD43B",
+    "text": "#ffffff"
+  },
+  "pronunciation": {
+    "TZC": "ti-zi-si",
+    "AI": "ey-ay",
+    "npm": "en-pi-em",
+    "VS Code": "vi-es code",
+    "brief.md": "brif dot em-di",
+    "docs/HANDOFF-PROMPT.md": "docs, handoff prompt dot em-di",
+    "accounts.local.md": "accounts dot local dot em-di",
+    "AGENTS.md": "agents dot em-di",
+    "docs/AI-AGENTS.md": "docs, ey-ay agents dot em-di",
+    "docs/MANUAL.md": "docs, manual dot em-di",
+    "script.json": "script dot jey-son"
+  },
+  "scenes": [
+    {
+      "visual": {
+        "type": "title",
+        "emoji": "🎬",
+        "title": "Brief at Handoff",
+        "subtitle": "Kasunod ng setup • May AI man o wala"
+      },
+      "lines": [
+        {
+          "who": "isko",
+          "text": "Kuya Kodi, tapos na ang *setup*! Paano ko ipapaliwanag ang gusto kong video?",
+          "emotion": "thinking"
+        },
+        {
+          "who": "kodi",
+          "text": "Gamit ang *brief*! Para ito sa lahat: may libre o bayad na *AI agent*, o walang AI.",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "flow",
+        "title": "Brief = plano ng video",
+        "nodes": [
+          "Layunin at detalye",
+          "brief.md",
+          "AI agent o manual"
+        ]
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Ang *brief.md* ay questionnaire: paksa, manonood, at gustong ipakita. Hindi pa ito ang mismong *script*."
+        },
+        {
+          "who": "isko",
+          "text": "Para isang malinaw na utos sa AI, o gabay kapag ako mismo ang gagawa?",
+          "emotion": "thinking"
+        },
+        {
+          "who": "kodi",
+          "text": "Tama! Nasa isang file ang detalye; magtatanong na lang ang agent kung may kulang."
+        },
+        {
+          "who": "isko",
+          "text": "Kung simple ang video, puwede rin palang direktang *prompt* sa agent, kahit walang brief!",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "code",
+        "filename": "Terminal — sa studio folder",
+        "code": "npm run new-project -- <slug>\n\n# Halimbawa: palitan ang <slug>\nnpm run new-project -- unang-video\n\n# Kung Usage ang lumabas kahit tama ang command:\nnode scripts/new_project.mjs unang-video",
+        "highlightLines": [
+          4,
+          7
+        ]
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Sa studio folder, buksan ang *Terminal → New Terminal* sa *VS Code*. Patakbuhin ang command sa screen."
+        },
+        {
+          "who": "isko",
+          "text": "Ano ang *slug*?",
+          "emotion": "confused"
+        },
+        {
+          "who": "kodi",
+          "text": "Pangalan ng project, gaya ng *unang-video*. Maliliit na letra, numero, at gitling; huwag isama ang angle brackets."
+        },
+        {
+          "who": "isko",
+          "text": "Paano kung *Usage* ang lumabas kahit tama ang command?",
+          "emotion": "confused"
+        },
+        {
+          "who": "kodi",
+          "text": "Puwedeng hindi naipasa ng *PowerShell* ang dalawang gitling. Gamitin ang direktang *node* command na alternatibo sa screen."
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "file-tree",
+        "title": "Bagong video project",
+        "paths": [
+          "projects/unang-video/brief.md",
+          "projects/unang-video/accounts.local.md",
+          "projects/unang-video/assets/",
+          "projects/unang-video/references/",
+          "docs/HANDOFF-PROMPT.md",
+          "docs/MANUAL.md",
+          "docs/AI-AGENTS.md"
+        ],
+        "selectedPath": "projects/unang-video/"
+      },
+      "lines": [
+        {
+          "who": "isko",
+          "text": "May bagong folder na sa *projects*! Dito ko bubuksan ang *brief.md*?"
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "editor",
+        "file": "projects/unang-video/brief.md",
+        "paths": [
+          "projects/unang-video/brief.md",
+          "projects/unang-video/accounts.local.md",
+          "projects/unang-video/assets/",
+          "projects/unang-video/references/",
+          "docs/HANDOFF-PROMPT.md",
+          "docs/MANUAL.md",
+          "docs/AI-AGENTS.md"
+        ],
+        "focus": {
+          "heading": "A. Tungkol sa video"
+        },
+        "fontSize": 26
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Oo. Sa A: uri, layunin, audience, format, haba, characters, boses, at tono. Sagot pagkatapos ng colon."
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "editor",
+        "file": "projects/unang-video/brief.md",
+        "paths": [
+          "projects/unang-video/brief.md",
+          "projects/unang-video/accounts.local.md",
+          "projects/unang-video/assets/",
+          "projects/unang-video/references/",
+          "docs/HANDOFF-PROMPT.md",
+          "docs/MANUAL.md",
+          "docs/AI-AGENTS.md"
+        ],
+        "focus": {
+          "heading": "B. Tungkol sa system (kung meron)"
+        },
+        "fontSize": 26
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Sa B: ano ang system, problemang nilulutas, at gumagamit. Sa C: nasaan ang code at paano ito patakbuhin.",
+          "focus": {
+            "heading": "B. Tungkol sa system (kung meron)"
+          }
+        },
+        {
+          "who": "isko",
+          "text": "Paano kung ad lang, o hindi ko alam ang technical details?",
+          "focus": {
+            "heading": "C. Paano patakbuhin"
+          }
+        },
+        {
+          "who": "kodi",
+          "text": "Isulat ang *wala* kung hindi kailangan, o *HINDI ALAM* kung hindi tiyak. Huwag manghula.",
+          "focus": {
+            "lines": [
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "who": "isko",
+          "text": "Kung nasa *htdocs* ng *XAMPP* o *www* ng *Laragon*, at doon lang gumagana?",
+          "focus": {
+            "heading": "C. Paano patakbuhin"
+          }
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "editor",
+        "file": "projects/brief-tutorial/assets/inventory-brief.md",
+        "paths": [
+          "projects/brief-tutorial/assets/inventory-brief.md"
+        ],
+        "focus": {
+          "heading": "C. Paano patakbuhin"
+        },
+        "title": "C. Path at URL — DEMO",
+        "fontSize": 26
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Huwag kopyahin ang project. Sa C, isulat lang ang kasalukuyang *path* at *URL*, gaya ng halimbawa sa screen."
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "editor",
+        "file": "projects/unang-video/brief.md",
+        "paths": [
+          "projects/unang-video/brief.md",
+          "projects/unang-video/accounts.local.md",
+          "projects/unang-video/assets/",
+          "projects/unang-video/references/",
+          "docs/HANDOFF-PROMPT.md",
+          "docs/MANUAL.md",
+          "docs/AI-AGENTS.md"
+        ],
+        "focus": {
+          "heading": "D. Features na ipapakita (ayon sa priority, pinakamahalaga muna)"
+        },
+        "fontSize": 26
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Sa D: unahin ang mahalagang features. Ilagay ang role, mga pipindutin, at inaasahang resulta."
+        },
+        {
+          "who": "isko",
+          "text": "Parang listahan ng eksenang gustong ipakita!",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "editor",
+        "file": "projects/unang-video/brief.md",
+        "paths": [
+          "projects/unang-video/brief.md",
+          "projects/unang-video/accounts.local.md",
+          "projects/unang-video/assets/",
+          "projects/unang-video/references/",
+          "docs/HANDOFF-PROMPT.md",
+          "docs/MANUAL.md",
+          "docs/AI-AGENTS.md"
+        ],
+        "focus": {
+          "heading": "E. Mga dapat iwasan"
+        },
+        "fontSize": 26
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Sa E: bawal ipakita, personal data, at hindi tapos na features. Sa F: tamang bigkas ng pangalan at acronym.",
+          "focus": {
+            "heading": "E. Mga dapat iwasan"
+          }
+        },
+        {
+          "who": "isko",
+          "text": "Sa G naman ang logo, screenshots, at gustong style?",
+          "focus": {
+            "heading": "G. Assets at references"
+          }
+        },
+        {
+          "who": "kodi",
+          "text": "Oo! Ilagay ang lokasyon ng files para madaling mahanap.",
+          "focus": {
+            "heading": "G. Assets at references"
+          }
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "title",
+        "title": "Option A: AI chat + Handoff",
+        "subtitle": "ChatGPT, Claude, o ibang AI chat"
+      },
+      "lines": [
+        {
+          "who": "isko",
+          "text": "Puwede bang ipasagot sa *ChatGPT*, *Claude*, o ibang AI chat?"
+        },
+        {
+          "who": "kodi",
+          "text": "Oo. Buksan ang chat na tumulong sa system ninyo. Ang *Handoff* ang paglilipat ng alam nitong detalye papunta sa brief."
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "editor",
+        "file": "docs/HANDOFF-PROMPT.md",
+        "paths": [
+          "docs/HANDOFF-PROMPT.md"
+        ],
+        "focus": {
+          "heading": "Prompt (kopyahin lahat ng nasa kahon)"
+        },
+        "fontSize": 26
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Sa *docs/HANDOFF-PROMPT.md*, kopyahin ang buong prompt sa kahon, pati mga patakaran. I-paste sa chat."
+        },
+        {
+          "who": "isko",
+          "text": "Sa placeholder sa dulo, ipapalit ko ang buong laman ng sarili kong *brief.md*, tapos send?",
+          "focus": {
+            "lines": [
+              33,
+              35
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "chat",
+        "title": "Handoff — buong prompt + brief",
+        "messages": [
+          {
+            "role": "user",
+            "file": "projects/brief-tutorial/assets/handoff-message.md"
+          },
+          {
+            "role": "assistant",
+            "file": "projects/brief-tutorial/assets/inventory-brief.md",
+            "code": true
+          }
+        ],
+        "message": 0,
+        "focus": {
+          "heading": "Brief: unang-video"
+        },
+        "fontSize": 26
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Tama. Kung bagong chat, ibigay ang mahahalagang detalye; walang password, API key, o sikretong files.",
+          "message": 0
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "chat",
+        "title": "Halimbawang sagot — Inventory System",
+        "messages": [
+          {
+            "role": "user",
+            "file": "projects/brief-tutorial/assets/handoff-message.md"
+          },
+          {
+            "role": "assistant",
+            "file": "projects/brief-tutorial/assets/inventory-brief.md",
+            "code": true
+          }
+        ],
+        "message": 1,
+        "focus": {
+          "heading": "A. Tungkol sa video"
+        },
+        "fontSize": 26
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Kopyahin ang napunang brief mula sa code block ng sagot. Palitan ang laman ng project mong *brief.md*, at i-save.",
+          "message": 1,
+          "copy": true
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "editor",
+        "file": "projects/brief-tutorial/assets/inventory-brief.md",
+        "paths": [
+          "projects/brief-tutorial/assets/inventory-brief.md"
+        ],
+        "focus": {
+          "heading": "B. Tungkol sa system (kung meron)"
+        },
+        "title": "Napunang brief — DEMO Inventory System",
+        "fontSize": 26
+      },
+      "lines": [
+        {
+          "who": "isko",
+          "text": "I-check ko muna ang features, buttons, at URL. Ayusin ang mali at *HINDI ALAM*."
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "agent-panel",
+        "title": "AI agent mo",
+        "prompt": "Basahin mo muna ang AGENTS.md.\nBasahin ang README at code sa <path ng project>.\nPunan ang projects/unang-video/brief.md.\nHuwag manghula; HINDI ALAM kung hindi tiyak.\nHuwag basahin ang secrets o .env.\nHuwag munang patakbuhin o baguhin ang system.",
+        "fontSize": 30
+      },
+      "lines": [
+        {
+          "who": "isko",
+          "text": "Option B: nasa computer ko ang code. Sino ang puwedeng bumasa?"
+        },
+        {
+          "who": "kodi",
+          "text": "Ang *AI agent* mo, halimbawa *Claude Code*, *Codex*, o *OpenCode*. Ibigay ang tamang folder at ipapuno ang brief."
+        },
+        {
+          "who": "isko",
+          "text": "Babasa muna; hindi kailangang patakbuhin ang system. Susuriin ko rin ang sagot.",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "editor",
+        "file": "docs/MANUAL.md",
+        "paths": [
+          "docs/MANUAL.md"
+        ],
+        "focus": {
+          "heading": "1. Kopyahin ang sample na pinakamalapit sa gusto mo"
+        },
+        "fontSize": 26
+      },
+      "lines": [
+        {
+          "who": "isko",
+          "text": "Option C: paano kung wala akong AI?"
+        },
+        {
+          "who": "kodi",
+          "text": "Punan mismo ang brief. Sa *docs/MANUAL.md*, piliin ang *sample-bakery-ad*: may handang drawings, kaya walang screenshots na kailangang ihanda.",
+          "focus": {
+            "lines": [
+              23,
+              23
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "code",
+        "filename": "Option C — docs/MANUAL.md",
+        "code": "# BAGONG project mula sa sample\nnpm run new-project -- <slug> --from <sample>\n\n# May handang drawings; walang screenshots na kailangan\nnpm run new-project -- unang-manual --from sample-bakery-ad",
+        "highlightLines": [
+          5
+        ]
+      },
+      "lines": [
+        {
+          "who": "isko",
+          "text": "Bagong project name ang gamitin; hindi uulitin sa folder na mayroon na.",
+          "emotion": "thinking"
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "code",
+        "filename": "Manual workflow — pagkatapos i-edit at i-save",
+        "code": "# Palitan ang text at assets sa script.json\nnpm run validate -- <slug>\n\n# Halimbawa\nnpm run validate -- unang-manual\nnpm run make -- unang-manual --draft --preview\n# Kapag maayos na ang preview:\nnpm run make -- unang-manual --final",
+        "highlightLines": [
+          5
+        ]
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Sa bagong project, ilagay ang plano sa brief. Palitan ang dialogue at larawan sa kinopyang *script.json*; sundin ang *docs/MANUAL.md*."
+        },
+        {
+          "who": "isko",
+          "text": "I-save, saka *validate*. Ayusin ang errors bago gumawa at manood ng *preview*; kapag maayos, final video na!",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "editor",
+        "file": "projects/_template/accounts.local.md",
+        "paths": [
+          "projects/_template/accounts.local.md"
+        ],
+        "focus": {
+          "heading": "Role: Admin"
+        },
+        "title": "accounts.local.md — BLANKONG TEMPLATE",
+        "fontSize": 26
+      },
+      "lines": [
+        {
+          "who": "isko",
+          "text": "Kung kailangan ng login sa demo, saan ang test accounts?"
+        },
+        {
+          "who": "kodi",
+          "text": "Sa project mong *accounts.local.md*. Naka-ignore sa Git, kaya hindi kasama sa normal na upload sa GitHub."
+        },
+        {
+          "who": "isko",
+          "text": "Test accounts lang. Walang password sa brief, chat, o screenshots."
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "editor",
+        "file": "docs/AI-AGENTS.md",
+        "paths": [
+          "docs/AI-AGENTS.md"
+        ],
+        "focus": {
+          "heading": "Kapag hindi binabasa ng agent ang AGENTS.md"
+        },
+        "fontSize": 26
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Kung hindi kusang binabasa ng agent ang instructions, sabihin: *Basahin mo muna ang AGENTS.md*. May gabay sa *docs/AI-AGENTS.md*."
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "agent-panel",
+        "title": "Isahang prompt — hindi pa naipapadala",
+        "prompt": "Basahin mo muna ang AGENTS.md\n\nGawa ng video gamit ang\nprojects/unang-video/brief.md",
+        "fontSize": 32
+      },
+      "lines": [
+        {
+          "who": "isko",
+          "text": "Tapos: *Gawa ng video gamit ang projects/unang-video/brief.md*.",
+          "say": "Tapos: Gawa ng video gamit ang projects, unang-video, brief dot em-di."
+        },
+        {
+          "who": "kodi",
+          "text": "Oo! Palitan ang pangalan ayon sa project mo, at suriin ang plano at script bago ituloy."
+        }
+      ]
+    },
+    {
+      "visual": {
+        "type": "steps",
+        "title": "Recap: mula plano hanggang video",
+        "steps": [
+          "Gumawa ng project",
+          "Punan at suriin ang brief A–G",
+          "AI chat, AI agent, o sariling sagot",
+          "Test accounts: accounts.local.md",
+          "AI prompt o docs/MANUAL.md"
+        ]
+      },
+      "lines": [
+        {
+          "who": "isko",
+          "text": "Project, brief, at pili ng paraan: AI chat, AI agent, o sariling sagot. I-check, at ihiwalay ang test accounts.",
+          "step": 3
+        },
+        {
+          "who": "kodi",
+          "text": "Tapos, ibigay ang brief sa agent o sundin ang *docs/MANUAL.md*. May malinaw ka nang plano para sa video!",
+          "emotion": "happy",
+          "step": 4
+        }
+      ]
+    }
+  ]
 }

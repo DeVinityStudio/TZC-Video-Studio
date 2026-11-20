@@ -4,7 +4,7 @@ Puwedeng gumawa ng video kahit walang AI agent. Ikaw mismo ang magsusulat ng scr
 
 **Pinakabagay ito sa:** simpleng **business ads** (logo, produkto, presyo, contact) at **lessons** (title, steps, code, flow). Kaya rin ang system demo gamit ang sarili mong screenshots, pero mas matagal dahil mano-mano ang highlights.
 
-**Kailangan:** tapos na ang [SETUP.md](SETUP.md) Hakbang 1 hanggang 4 (puwedeng laktawan ang Claude Code at Claude account), at **VS Code** para sa pag-edit (nagiging pula ang mali sa JSON, kaya madaling makita).
+**Kailangan:** tapos na ang [SETUP.md](../SETUP.md) (hindi kailangan ang AI agent), at VS Code para sa pag-edit (nagiging pula ang mali sa JSON, kaya madaling makita).
 
 ---
 
@@ -118,7 +118,7 @@ Sa `code`, ang `\n` ay bagong linya. Kumpletong listahan ng options: `.claude/sk
 
 ### Tutorials na walang screenshots
 
-Para sa tutorial ng files at prompts, puwedeng gamitin ang `editor`, `chat`, `agent-panel`, at `file-tree` nang walang screenshots. May code examples at heading/line highlights sa [Tutorial visuals](docs/tutorial-visuals.md). Ang editor ay kumukuha ng tunay na file sa repo; ang chat ay malinaw na demo, hindi tunay na AI request.
+Para sa tutorial ng files at prompts, puwedeng gamitin ang `editor`, `chat`, `agent-panel`, at `file-tree` nang walang screenshots. May code examples at heading/line highlights sa [Tutorial visuals](tutorial-visuals.md). Ang editor ay kumukuha ng tunay na file sa repo; ang chat ay malinaw na demo, hindi tunay na AI request.
 
 ### Mga madalas na mali sa JSON
 - Gumamit ng **double quotes** `"..."`, hindi single quotes.
@@ -162,11 +162,11 @@ Kung web system ang ipapakita at tumatakbo ito sa laptop mo, puwedeng ang studio
 
 ---
 
-## Boses at iba pa
-- **Default na boses:** Edge TTS (libre, Tagalog, kailangan ng internet).
-- **Ibang boses:** `npm run make -- <slug> --provider gtts` (Google, libre) o tingnan ang [GUIDE.md](GUIDE.md) Part 5.
-- **Mali ang bigkas:** gamitin ang `say` sa line, o idagdag sa `pronunciation` ng `studio.config.json`.
-- **Walang internet (pang-test lang ng visuals):** `npm run make -- <slug> --preview --provider silent`.
+## Boses
+- Habang nag-e-edit: `npm run make -- <slug> --draft --preview` (libre at mabilis). Pang-final: `npm run make -- <slug> --final`.
+- Mali ang bigkas ng English o pangalan? Pakinggan muna: `npm run pronounce -- "E-LIKAS"`, tapos idagdag sa `pronunciation`. Lahat ng options: [GUIDE.md](GUIDE.md#4-boses).
+- Mali ang bigkas: gamitin ang `say` sa line, o idagdag sa `pronunciation` ng `studio.config.json`.
+- Pang-test ng visuals nang walang internet: `npm run make -- <slug> --preview --provider silent`.
 
 ## Kapag may error
 | Error | Ayos |
@@ -175,4 +175,5 @@ Kung web system ang ipapakita at tumatakbo ito sa laptop mo, puwedeng ang studio
 | "Walang file '...'" | Mali ang pangalan ng file o wala sa `projects/<slug>/assets/`. Tingnan ang spelling at extension (`.png` vs `.jpg`). |
 | "Unknown character" | Ang `who` ay dapat isa sa mga folder sa `characters/` (hal. `kodi`, `pixie`). |
 | Walang boses | Kailangan ng internet ang Edge TTS. Patakbuhin ang `npm run check`. |
-| Iba pa | Tingnan ang [SETUP.md](SETUP.md#-mga-karaniwang-problema-windows). |
+| Lumalabas ang "Usage" kahit tama ang command | Gumamit ng Command Prompt o ng [direktang command](../SETUP.md#direktang-commands-kapag-may-problema-ang-npm-run). |
+| Iba pa | Tingnan ang [Mga karaniwang problema](../SETUP.md#mga-karaniwang-problema). |

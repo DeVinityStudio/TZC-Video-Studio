@@ -2,19 +2,28 @@
 """
 Voice-over + timeline builder.
 
-  python3 scripts/tts.py <project-slug> [--provider auto|edge|gtts|elevenlabs|silent] [--force]
+  python3 scripts/tts.py <project-slug> [--draft | --final] [--provider edge|azure|elevenlabs|mms|gtts|silent|auto|best]
+                                        [--force] [--dry-run]
+
+  --draft     mabilis at libreng boses para sa pag-check (tts.draftProvider, default: edge)
+  --final     pinakamagandang boses (tts.finalProvider, default: best = ElevenLabs → Azure → Edge)
+  --dry-run   ipakita lang ang provider at ang babasahin ng boses (may respelling); walang API call o bayad
 
 Reads   projects/<slug>/script.json  +  studio.config.json
-Writes  public/projects/<slug>/audio/*.mp3  and  public/projects/<slug>/timeline.json
+Writes  public/projects/<slug>/audio/<provider>/*.mp3 (+ .timing.json)  and  public/projects/<slug>/timeline.json
 
-Audio is cached by content hash, so re-running only re-generates lines you changed
-(important para hindi masayang ang ElevenLabs credits).
+Hiwalay ang cache ng bawat provider, kaya ang paglipat mula draft papuntang final (at pabalik) ay hindi
+nagbubura ng audio, at ang binagong linya lang ang nire-regenerate (para hindi masayang ang ElevenLabs credits).
+Ang timing ng video ay laging galing sa totoong haba ng audio ng provider na ginamit.
+Word timings (para sa captions): tingnan ang docs/TIMELINE.md.
 """
-import argparse, asyncio, hashlib, json, os, re, shutil, subprocess, sys, urllib.request, urllib.error
+import argparse, hashlib, json, shutil, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from studio_lib import ROOT, PUBLIC, load_env, load_config, load_characters, sync_character  # noqa: E402
+from tts_providers import (TTSError, map_timings, preflight, requested_provider, resolve_provider,  # noqa: E402
+                           respeller_for, synthesize, voice_for)
 
 FILE_FIELDS = ("src", "image", "logo")
 
@@ -42,6 +51,7 @@ def ffprobe_duration(path: Path) -> float:
 
 def svg_size(path: Path):
     """Width/height of an SVG from its viewBox (or width/height attributes)."""
+    import re
     head = path.read_text(encoding="utf-8", errors="ignore")[:4000]
     num = r"[-\d.]+"
     m = re.search(r"viewBox\s*=\s*[\"']\s*" + num + r"[\s,]+" + num + r"[\s,]+([\d.]+)[\s,]+([\d.]+)", head)
@@ -64,84 +74,9 @@ def image_size(path: Path):
         return None
 
 
-def spoken_text(line: dict, pron: dict) -> str:
-    text = line.get("say") or line["text"]
-    text = text.replace("*", "")
-    for word, sub in pron.items():
-        if word.startswith("_"):
-            continue
-        text = re.sub(rf"(?<![\w-]){re.escape(word)}(?![\w-])", sub, text)
-    return text
-
-
-# ---------------- providers ----------------
-async def edge_tts_save(text, voice, out: Path, cfg, pitch=None, rate=None):
-    try:
-        import edge_tts
-    except ImportError:
-        sys.exit("Kulang ang edge-tts. I-install:  pip install edge-tts")
-    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
-    kw = {"rate": rate or cfg.get("rate", "+0%"), "volume": cfg.get("volume", "+0%"), "pitch": pitch or "+0Hz"}
-    if proxy:
-        kw["proxy"] = proxy
-    await edge_tts.Communicate(text, voice, **kw).save(str(out))
-
-
-def elevenlabs_save(text, voice_id, out: Path, cfg):
-    key = os.environ.get(cfg.get("apiKeyEnv", "ELEVENLABS_API_KEY"))
-    if not key:
-        raise RuntimeError("Walang ELEVENLABS_API_KEY")
-    body = json.dumps({
-        "text": text,
-        "model_id": cfg.get("model", "eleven_multilingual_v2"),
-        "voice_settings": {k: cfg[k] for k in ("stability", "similarity_boost", "style") if k in cfg},
-    }).encode()
-    req = urllib.request.Request(
-        f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
-        data=body, headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
-    try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            out.write_bytes(r.read())
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"ElevenLabs error {e.code}: {e.read().decode(errors='ignore')[:300]}")
-
-
-def gtts_save(text, voice, out: Path, cfg):
-    """Google Translate TTS (libre, may Tagalog 'tl'). Isang boses lang, kaya may optional pitch para mag-iba ang characters.
-    voice format: "tl" o "tl@1.2" (1.2 = mas mataas na boses, 0.85 = mas mababa)."""
-    try:
-        from gtts import gTTS
-    except ImportError:
-        sys.exit("Kulang ang gTTS. I-install:  pip install gTTS")
-    lang, _, pitch = voice.partition("@")
-    raw = out.with_suffix(".raw.mp3")
-    gTTS(text=text, lang=lang or "tl", slow=False).save(str(raw))
-    speed = float(cfg.get("speed", 1.15))
-    pitch = float(pitch or 1.0)
-    # pitch shift (asetrate) then correct tempo so only pitch changes, plus overall speed-up (gTTS is slow)
-    filt = f"asetrate=24000*{pitch},aresample=24000,atempo={speed / pitch:.4f}"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-filter:a", filt, str(out)], check=True)
-    raw.unlink(missing_ok=True)
-
-
-def silent_save(text, out: Path):
-    words = len(text.split())
-    dur = max(1.2, words / 2.6 + 0.3)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
-                    "-t", f"{dur:.2f}", "-q:a", "9", str(out)], check=True)
-
-
-def choose_provider(requested, chars, cast, tts_cfg):
-    if requested != "auto":
-        return requested
-    el = tts_cfg.get("elevenlabs", {})
-    has_key = bool(os.environ.get(el.get("apiKeyEnv", "ELEVENLABS_API_KEY")))
-    all_voices = all(chars[c].get("voices", {}).get("elevenlabs") for c in cast)
-    if has_key and all_voices:
-        return "elevenlabs"
-    if has_key and not all_voices:
-        print("! May ELEVENLABS_API_KEY pero kulang ang voice IDs sa studio.config.json → Edge TTS muna.")
-    return "edge"
+def audio_hash(provider, vkey, text, tts_cfg):
+    # Parehong formula gaya ng dati, para magamit pa ang lumang cache (hal. ElevenLabs) nang walang bayad.
+    return hashlib.sha1(f"{provider}|{vkey}|{text}|{json.dumps(tts_cfg.get(provider, {}), sort_keys=True)}".encode()).hexdigest()[:10]
 
 
 def main():
@@ -149,7 +84,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("project")
     ap.add_argument("--provider", default=None)
+    ap.add_argument("--mode", choices=["draft", "final"], default=None)
+    ap.add_argument("--draft", action="store_const", const="draft", dest="mode")
+    ap.add_argument("--final", action="store_const", const="final", dest="mode")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
     cfg = load_config()
@@ -160,16 +99,29 @@ def main():
 
     tts_cfg, vcfg = cfg["tts"], cfg["video"]
     chars = load_characters()
-    pron = {**cfg.get("pronunciation", {}), **script.get("pronunciation", {})}
     cast = sorted({l["who"] for s in script["scenes"] for l in s.get("lines", [])})
     for c in cast:
         if c not in chars:
             sys.exit(f"Unknown character '{c}'. Gumawa ng characters/{c}/character.json (tingnan ang create-character skill).")
-    provider = choose_provider(a.provider or script.get("tts") or tts_cfg.get("provider", "auto"), chars, cast, tts_cfg)
-    print(f"▶ TTS provider: {provider}")
+    try:
+        provider = resolve_provider(requested_provider(a.provider, a.mode, script, tts_cfg), tts_cfg, chars, cast)
+    except TTSError as e:
+        sys.exit(f"❌ {e}")
+    respeller = respeller_for(provider, cfg, script)
+    print(f"▶ TTS provider: {provider}{f'  (--{a.mode})' if a.mode else ''}"
+          f"{'  · respelling: on' if respeller.enabled else ''}")
+
+    problem = preflight(provider, tts_cfg, chars, cast)
+    if a.dry_run:
+        if problem:
+            print(f"ℹ️  Hindi pa handa ang {provider} (ok lang sa --dry-run): {problem.splitlines()[0]}")
+        return dry_run(script, provider, respeller, chars)
+    if problem:
+        sys.exit(f"❌ {problem}")
 
     out_dir = PUBLIC / "projects" / a.project
-    audio_dir = out_dir / "audio"
+    audio_root = out_dir / "audio"
+    audio_dir = audio_root / provider  # hiwalay na cache kada provider
     audio_dir.mkdir(parents=True, exist_ok=True)
 
     fps = vcfg.get("fps", 30)
@@ -181,6 +133,8 @@ def main():
     frame = 0
     scenes_out = []
     n = 0
+    timing_sources = {}
+    legacy_names = set()  # mga pangalan ng lumang audio (bago ang respelling) ng provider na ito
     for si, scene in enumerate(script["scenes"]):
         visual = dict(scene.get("visual", {"type": "none"}))
         for field in FILE_FIELDS:
@@ -197,36 +151,49 @@ def main():
         for line in scene.get("lines", []):
             n += 1
             who = line["who"]
-            text = spoken_text(line, pron)
-            voice = chars[who].get("voices", {}).get(provider, "") if provider != "silent" else "silent"
-            # optional per-character Edge tweaks (hal. mas batang boses): voices.edgePitch "+20Hz", voices.edgeRate "+10%"
+            caption_text, words = respeller.build(line["text"])
+            say_used = bool(line.get("say"))
+            text = respeller.build(line["say"])[0] if say_used else caption_text
+            voice = voice_for(provider, chars[who])
+            # optional per-character tweaks (hal. mas batang boses): voices.edgePitch "+20Hz", voices.edgeRate "+10%"
             vopts = chars[who].get("voices", {})
-            e_pitch, e_rate = (vopts.get("edgePitch"), vopts.get("edgeRate")) if provider == "edge" else (None, None)
+            e_pitch, e_rate = ((vopts.get("edgePitch"), vopts.get("edgeRate")) if provider == "edge" else
+                               (vopts.get("azurePitch"), vopts.get("azureRate")) if provider == "azure" else (None, None))
             vkey = voice + (f"@{e_pitch}" if e_pitch else "") + (f"@{e_rate}" if e_rate else "")  # same key as before when unset
-            h = hashlib.sha1(f"{provider}|{vkey}|{text}|{json.dumps(tts_cfg.get(provider, {}), sort_keys=True)}".encode()).hexdigest()[:10]
-            fname = f"{n:03d}-{who}-{h}.mp3"
+            fname = f"{n:03d}-{who}-{audio_hash(provider, vkey, text, tts_cfg)}.mp3"
             path = audio_dir / fname
-            if a.force or not path.exists() or path.stat().st_size == 0:
+            timing_path = path.with_suffix(".timing.json")
+            legacy = audio_root / fname  # lumang lokasyon (bago ang hiwalay na cache kada provider)
+            if not path.exists() and legacy.exists() and not a.force:
+                legacy.replace(path)
+            # Libreng provider na may word timings (Edge): gawin ulit ang lumang audio na walang timing file.
+            # Ang may bayad o limit (ElevenLabs, Azure) ay hindi inuulit; estimate ang timing para walang gastos.
+            no_timing = provider == "edge" and path.exists() and not timing_path.exists()
+            if a.force or no_timing or not path.exists() or path.stat().st_size == 0:
                 print(f"  🎙  {n:03d} {who}: {text[:70]}")
-                if provider == "edge":
-                    asyncio.run(edge_tts_save(text, voice, path, tts_cfg.get("edge", {}), e_pitch, e_rate))
-                elif provider == "elevenlabs":
-                    elevenlabs_save(text, voice, path, tts_cfg.get("elevenlabs", {}))
-                elif provider == "gtts":
-                    gtts_save(text, voice, path, tts_cfg.get("gtts", {}))
-                elif provider == "silent":
-                    silent_save(text, path)
-                else:
-                    sys.exit(f"Unknown provider {provider}")
+                try:
+                    raw = synthesize(provider, text, voice, path, tts_cfg, vopts)
+                except TTSError as e:
+                    path.unlink(missing_ok=True)
+                    sys.exit(f"❌ {e}")
+                timing_path.write_text(json.dumps({"spoken": text, "timing": raw}, ensure_ascii=False), encoding="utf-8")
             else:
                 print(f"  ✓  {n:03d} cached")
-            dur = int(round(ffprobe_duration(path) * fps))
-            entry = {"who": who, "text": line["text"], "audio": f"projects/{a.project}/audio/{fname}",
-                     "startFrame": frame, "durationInFrames": dur}
+            raw = None
+            if timing_path.exists():
+                raw = json.loads(timing_path.read_text(encoding="utf-8")).get("timing")
+            seconds = ffprobe_duration(path)
+            dur = int(round(seconds * fps))
+            word_times, source = map_timings(words, text, raw, seconds, say_used)
+            src_name = provider if source == "provider" else source
+            timing_sources[src_name] = timing_sources.get(src_name, 0) + 1
+            entry = {"who": who, "text": line["text"], "audio": f"projects/{a.project}/audio/{provider}/{fname}",
+                     "startFrame": frame, "durationInFrames": dur, "words": word_times, "wordTiming": src_name}
             for k in ("emotion", "highlight", "step", "click", "focus", "message", "copy", "selectedPath"):
                 if k in line:
                     entry[k] = line[k]
             lines_out.append(entry)
+            legacy_names.add(f"{n:03d}-{who}-{audio_hash(provider, vkey, legacy_spoken(line, cfg, script), tts_cfg)}.mp3")
             frame += dur + int(gap_line * fps)
         if not lines_out:  # silent scene, e.g. a pure title card
             frame += int(scene.get("seconds", 2) * fps)
@@ -238,10 +205,14 @@ def main():
             scene_out["backgroundDim"] = scene["backgroundDim"]
         scenes_out.append(scene_out)
 
-    # drop stale audio files
+    # drop stale audio of THIS provider only (ang cache ng ibang provider ay iniiwan para sa draft ↔ final)
     used = {Path(l["audio"]).name for s in scenes_out for l in s["lines"]}
-    for f in audio_dir.glob("*.mp3"):
-        if f.name not in used:
+    for f in list(audio_dir.glob("*.mp3")) + list(audio_dir.glob("*.timing.json")):
+        if f.name.replace(".timing.json", ".mp3") not in used:
+            f.unlink()
+    # lumang audio sa audio/ (bago ang hiwalay na cache) na sa provider na ito at hindi na tugma: burahin
+    for f in audio_root.glob("*.mp3"):
+        if f.name in legacy_names:
             f.unlink()
 
     theme = {**vcfg.get("theme", {}), **script.get("theme", {})}
@@ -256,6 +227,7 @@ def main():
         "title": script.get("title", a.project),
         "fps": fps, "width": width, "height": height, "format": fmt,
         "lipsync": "synthetic" if provider == "silent" else "audio",
+        "ttsProvider": provider,
         "theme": theme,
         "music": resolve_file(m, a.project) if (m := script.get("music", vcfg.get("music"))) else None,
         "musicVolume": script.get("musicVolume", vcfg.get("musicVolume", 0.07)),
@@ -271,7 +243,46 @@ def main():
     }
     (out_dir / "timeline.json").write_text(json.dumps(timeline, indent=2, ensure_ascii=False), encoding="utf-8")
     subprocess.run(["node", str(ROOT / "scripts" / "tutorial_sources.mjs"), a.project], check=True)
-    print(f"✅ timeline.json ready — {frame / fps:.1f}s, {n} lines, {fmt} {width}x{height}")
+    report_unknown(respeller)
+    srcs = ", ".join(f"{k}: {v}" for k, v in timing_sources.items())
+    print(f"✅ timeline.json ready — {frame / fps:.1f}s, {n} lines, {fmt} {width}x{height} · word timings ({srcs})")
+
+
+def legacy_spoken(line, cfg, script):
+    """Ang text na binabasa ng lumang bersyon (bago ang respelling), para makilala ang lumang cache files."""
+    import re
+    text = (line.get("say") or line["text"]).replace("*", "")
+    pron = {**cfg.get("pronunciation", {}), **script.get("pronunciation", {})}
+    for word, sub in pron.items():
+        if not word.startswith("_"):
+            text = re.sub(rf"(?<![\w-]){re.escape(word)}(?![\w-])", sub, text)
+    return text
+
+
+def report_unknown(respeller):
+    if respeller.unknown:
+        print("ℹ️  Hindi nire-respell (wala sa English dictionary, babasahin nang parang Tagalog): "
+              + ", ".join(sorted(respeller.unknown)))
+        print("   Ayos lang kung Tagalog ang mga ito. Kung English o pangalan na mali ang basa (hal. E-LIKAS), idagdag sa")
+        print('   "pronunciation" ng script.json, hal. {"E-LIKAS": "i-li-kas"}. Pakinggan: npm run pronounce -- "<salita>"')
+
+
+def dry_run(script, provider, respeller, chars):
+    total, n = 0, 0
+    for scene in script["scenes"]:
+        for line in scene.get("lines", []):
+            n += 1
+            spoken = respeller.build(line["say"])[0] if line.get("say") else respeller.build(line["text"])[0]
+            total += len(spoken)
+            plain = line["text"].replace("*", "")
+            mark = f"\n        🔊 {spoken}" if spoken != plain else ""
+            print(f"  {n:03d} {line['who']:6} [{voice_for(provider, chars[line['who']]) or '-'}] {plain}{mark}")
+    print(f"\n(--dry-run) {n} lines, {total:,} characters. Walang ginawang audio o API call.")
+    if provider == "azure":
+        print("   Azure Free (F0): 0.5 million characters kada buwan para sa neural voices (ayon sa Azure pricing page).")
+    elif provider == "elevenlabs":
+        print("   ElevenLabs: may bayad batay sa characters/credits ng plan mo. Tingnan ang dashboard ng account mo.")
+    report_unknown(respeller)
 
 
 if __name__ == "__main__":

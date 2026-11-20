@@ -3,15 +3,40 @@ import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {tokenize} from './markup';
 import type {CharacterInfo, TimelineLine} from './types';
 
-// Karaoke-style caption: words light up in proportion to the line's progress.
+// Karaoke-style caption: words light up as they are spoken.
+// With word timings from the TTS provider (line.words, see docs/TIMELINE.md) each word lights up exactly when
+// it is said; without them (old timeline.json) words light up in proportion to the line's progress.
 // *English terms* are shown in the accent colour so viewers see the exact label on screen.
+const LEAD_SEC = 0.04; // light the word a hair before it is heard
+
+// Character position of each caption token inside line.text (tokens drop the * of English terms).
+const tokenPositions = (text: string, words: string[]) => {
+  let cursor = 0;
+  return words.map((w) => {
+    const i = text.indexOf(w, cursor);
+    if (i < 0) return cursor;
+    cursor = i + w.length;
+    return i;
+  });
+};
+
 export const Captions: React.FC<{line: TimelineLine; character: CharacterInfo; accent: string; w: number; h: number; vertical: boolean}> = ({line, character, accent, w, h, vertical}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const local = frame - line.startFrame;
   const tokens = tokenize(line.text);
-  const progress = Math.min(1, local / Math.max(1, line.durationInFrames * 0.92));
-  const lit = Math.ceil(progress * tokens.length);
+  let isLit: (i: number) => boolean;
+  if (line.words && line.words.length) {
+    const t = local / fps + LEAD_SEC;
+    // lit up to the end of the last word that has started
+    const litUntil = line.words.reduce((m, wd) => (wd.start <= t ? Math.max(m, wd.charEnd) : m), -1);
+    const pos = tokenPositions(line.text, tokens.map((tk) => tk.word));
+    isLit = (i) => pos[i] < litUntil;
+  } else {
+    const progress = Math.min(1, local / Math.max(1, line.durationInFrames * 0.92));
+    const lit = Math.ceil(progress * tokens.length);
+    isLit = (i) => i < lit;
+  }
   const pop = spring({frame: local, fps, config: {damping: 15, mass: 0.6}});
   const len = line.text.length;
   const fontSize = vertical ? (len > 120 ? 40 : len > 80 ? 46 : 52) : len > 140 ? 32 : len > 90 ? 36 : 40;
@@ -39,7 +64,7 @@ export const Captions: React.FC<{line: TimelineLine; character: CharacterInfo; a
           <span
             key={i}
             style={{
-              opacity: i < lit ? 1 : 0.35,
+              opacity: isLit(i) ? 1 : 0.35,
               color: t.term ? '#111' : undefined,
               background: t.term ? accent : undefined,
               borderRadius: 8,

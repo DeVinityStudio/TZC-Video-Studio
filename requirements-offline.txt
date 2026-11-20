@@ -1,0 +1,8 @@
+# OPTIONAL: offline na Tagalog voice (provider "mms", facebook/mms-tts-tgl).
+# Hindi kailangan sa normal na gamit. Mabigat ito (~1 GB kasama ang torch) at ~145 MB ang model sa unang gamit.
+#   pip install -r requirements-offline.txt
+#
+# ⚠️ License ng model: CC-BY-NC 4.0 (NON-COMMERCIAL). Huwag gamitin sa bayad na produkto o ad ng negosyo.
+#    https://huggingface.co/facebook/mms-tts-tgl
+torch
+transformers>=4.33
