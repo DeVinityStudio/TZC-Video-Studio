@@ -10,6 +10,7 @@ import {ScreenshotView} from './visuals/ScreenshotView';
 import {FlowView, StepsView} from './visuals/StepsView';
 import {TitleView} from './visuals/TitleView';
 import {CtaView, LogoIntroView, ProductView} from './visuals/AdViews';
+import {TutorialView} from './visuals/TutorialViews';
 
 const Background: React.FC<{color: string; accent: string}> = ({color, accent}) => {
   const frame = useCurrentFrame();
@@ -66,6 +67,12 @@ const SceneVisual: React.FC<{scene: TimelineScene; w: number; h: number; accent:
 
   let content: React.ReactNode = null;
   switch (v.type) {
+    case 'editor':
+    case 'chat':
+    case 'agent-panel':
+    case 'file-tree':
+      content = <TutorialView scene={scene} w={w} h={h} accent={accent} />;
+      break;
     case 'title':
       content = <TitleView title={v.title} subtitle={v.subtitle} emoji={v.emoji} w={w} h={h} accent={accent} />;
       break;

@@ -25,7 +25,8 @@ export const CodeView: React.FC<{code: string; filename?: string; highlightLines
   const visible = code.slice(0, shown);
   const lines = visible.split('\n');
   const allLines = code.split('\n').length;
-  const fontSize = Math.min(34, Math.floor((h - 120) / (allLines * 1.55)));
+  const longestLine = Math.max(1, ...code.split('\n').map(l => l.length));
+  const fontSize = Math.min(34, Math.floor((h - 120) / (allLines * 1.55)), Math.floor((w * 0.96 - 110) / (longestLine * 0.61)));
   const done = shown >= total;
   return (
     <div style={{width: w, height: h, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>

@@ -10,7 +10,10 @@ if (!slug || !existsSync(tl)) {
   console.error('Usage: npm run still -- <slug> <frame...|auto>   (patakbuhin muna ang npm run voice -- <slug>)');
   process.exit(1);
 }
-let list = frames.length && frames[0] !== 'auto' ? frames.map(Number) : [];
+const scale = frames.find(x => x.startsWith('--scale=')) ?? '--scale=0.5';
+const positions = frames.filter(x => !x.startsWith('--'));
+let list = positions.length && positions[0] !== 'auto' ? positions.map(Number) : [];
+if (list.some(x => !Number.isInteger(x) || x < 0)) throw new Error('Frames must be nonnegative integers');
 if (!list.length) {
   const t = JSON.parse(readFileSync(tl, 'utf8'));
   // middle of a few lines spread across the video
@@ -21,6 +24,7 @@ if (!list.length) {
 mkdirSync('out/stills', {recursive: true});
 for (const f of list) {
   const out = `out/stills/${slug}-${f}.png`;
-  const r = remotion(['still', 'src/index.ts', 'Video', out, `--frame=${f}`, '--scale=0.5', '--log=error'], {project: slug});
+  const r = remotion(['still', 'src/index.ts', 'Video', out, `--frame=${f}`, scale, '--log=error'], {project: slug});
+  if (r.status !== 0) process.exit(r.status ?? 1);
   if (r.status === 0) console.log(`📸 ${out}`);
 }

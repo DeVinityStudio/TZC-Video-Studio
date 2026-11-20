@@ -2,8 +2,10 @@
 import {spawnSync} from 'node:child_process';
 import {mkdirSync, writeFileSync} from 'node:fs';
 import path from 'node:path';
+import {refreshTutorialSources} from './tutorial_sources.mjs';
 
 export const remotion = (args, props) => {
+  if (props?.project) refreshTutorialSources(props.project);
   const extra = [];
   if (props) {
     mkdirSync('out/.props', {recursive: true});

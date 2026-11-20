@@ -8,11 +8,16 @@
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {resolveTutorialScene, TUTORIAL_TYPES} from './tutorial_sources.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 
 const VISUALS = {
+  editor: [['file'], ['paths', 'title', 'fontSize', 'focus']],
+  chat: [['messages'], ['message', 'title', 'fontSize', 'focus']],
+  'agent-panel': [[], ['prompt', 'file', 'title', 'fontSize', 'focus']],
+  'file-tree': [['paths'], ['selectedPath', 'title', 'fontSize']],
   // type: [required fields, optional fields]
   title: [['title'], ['subtitle', 'emoji']],
   screenshot: [['src'], ['frame', 'fit', 'url', 'zoom', 'highlight', 'cursor', 'caption']],
@@ -34,7 +39,7 @@ const EMOTIONS = ['happy', 'excited', 'surprised', 'thinking', 'confused', 'neut
 const PROVIDERS = ['auto', 'edge', 'gtts', 'elevenlabs', 'silent'];
 const SCRIPT_KEYS = ['title', 'format', 'tts', 'theme', 'music', 'musicVolume', 'background', 'backgroundDim', 'cast', 'sfx', 'sfxVolume', 'scenes', 'pronunciation', 'watermark'];
 const SCENE_KEYS = ['visual', 'lines', 'seconds', 'background', 'backgroundDim'];
-const LINE_KEYS = ['who', 'text', 'say', 'emotion', 'highlight', 'click', 'step'];
+const LINE_KEYS = ['who', 'text', 'say', 'emotion', 'highlight', 'click', 'step', 'focus', 'message', 'copy', 'selectedPath'];
 
 const characters = new Set(
   existsSync(join(ROOT, 'characters'))
@@ -148,6 +153,9 @@ function validate(slug) {
     checkDim(`${W}.backgroundDim`, scene.backgroundDim);
     const v = scene.visual ?? {type: 'none'};
     const type = v.type;
+    if (TUTORIAL_TYPES.includes(type)) {
+      try { resolveTutorialScene(scene); } catch (e) { err(`${W}.visual`, e.message); }
+    }
     if (!type) err(`${W}.visual`, 'walang "type"');
     else if (!VISUALS[type]) err(`${W}.visual.type`, `"${type}" ay hindi kilala. Puwede: ${Object.keys(VISUALS).join(', ')}`);
     else {
@@ -197,6 +205,9 @@ function validate(slug) {
       totalLines++;
       if (typeof l !== 'object' || l === null || Array.isArray(l)) return err(L, 'dapat object {"who": ..., "text": ...}');
       unknownKeys(L, l, LINE_KEYS);
+      for (const k of ['focus', 'message', 'copy', 'selectedPath']) {
+        if (l[k] !== undefined && !TUTORIAL_TYPES.includes(type)) err(`${L}.${k}`, 'requires a tutorial visual');
+      }
       if (!isStr(l.who)) err(L, 'kulang ang "who" (pangalan ng character, hal. "kodi")');
       else {
         speakers.add(l.who);

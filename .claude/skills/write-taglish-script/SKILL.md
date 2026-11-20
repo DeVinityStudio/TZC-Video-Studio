@@ -79,6 +79,10 @@ Para sa paulit-ulit na salita, idagdag na lang sa `pronunciation` ng studio.conf
 | `video` | `src`, `frame?`, `fit?`, `startFrom?` (frames), `muted?`, `url?` | screen recording ng system, AI-generated clip |
 | `image` | `src`, `frame?` (default `none`), `fit?` (default `contain`), `caption?` | diagram, photo, AI art |
 | `code` | `code`, `filename?`, `highlightLines?` | programming lesson (typewriter effect) |
+| `editor` | `file`, `paths[]?`, `focus?`, `title?`, `fontSize?` | tunay na repo text file, file tree, line numbers, auto-scroll |
+| `chat` | `messages[]`, `message?`, `focus?`, `title?`, `fontSize?` | generic demo chat, user/assistant, code block at Copy |
+| `agent-panel` | `prompt` o `file`, `focus?`, `title?`, `fontSize?` | generic typed prompt, laging draft/unsent |
+| `file-tree` | `paths[]`, `selectedPath?`, `title?`, `fontSize?` | tunay na repo file/folder paths, highlighted selection |
 | `steps` | `title?`, `steps[]` | recap, how-to list |
 | `flow` | `title?`, `nodes[]` | paano gumagana ang system (A ➜ B ➜ C) |
 | `product` | `image?`, `name`, `price?`, `oldPrice?`, `tagline?`, `badges[]?` | ads: produkto + presyo |
@@ -88,7 +92,25 @@ Para sa paulit-ulit na salita, idagdag na lang sa `pronunciation` ng studio.conf
 
 Ang file paths (`src`, `image`, `logo`, `music`) ay hinahanap muna sa `projects/<slug>/` (hal. `assets/logo.png`), tapos sa `public/`. Ang `video` at `screenshot` ay puwedeng may `zoom` at `highlight`: pan at zoom ang camera papunta sa highlight ng bawat linya. Ang highlight coordinates ay fractions ng image (0–1): `x,y` = top-left corner at `w,h` = laki. Tingnan muna ang screenshot bago maglagay ng coordinates.
 
-### Screenshot camera, frame, at sound (para sa `screenshot`, `video`, `image`)
+### File-based tutorial visuals (walang screenshots)
+
+Para sa walkthrough ng studio docs, gamitin ang `editor` kaysa screenshot. Ang `file` at `paths` ay **repo-root relative**, gumagamit ng `/` (iba sa project-relative media `src`). Binabasa muli ang tunay na file sa bawat `npm run render`, `still`, at `thumbnail`; file-content edits lang ay hindi nangangailangan ng panibagong voice. Pagkatapos baguhin ang script/scene structure, patakbuhin ulit ang voice (cached) para i-update ang timeline. Para sa live Studio, i-refresh muna gamit ang `node scripts/tutorial_sources.mjs <slug>` at i-reload. Ang direct Remotion CLI ay kailangan din ng refresh na iyon.
+
+```json
+{"visual":{"type":"editor","file":"MANUAL.md","paths":["MANUAL.md","HANDOFF-PROMPT.md"],"focus":{"heading":"Ang 5 hakbang"},"fontSize":26},
+ "lines":[{"who":"kodi","text":"Dito ang unang hakbang.","focus":{"heading":"1. Kopyahin ang sample na pinakamalapit sa gusto mo"}},
+          {"who":"isko","text":"Kita ko ang mga command!","focus":{"lines":[20,24]}}]}
+```
+
+- `focus`: **isa lang** sa `{ "heading": "eksaktong heading" }` o `{ "lines": [start, end] }`. Inclusive at **1-based** ang lines. Optional ang `#` sa heading. Dapat unique ang heading. Per-dialogue `focus` ang scroll/highlight; nananatili ang huling focus kung walang kasunod.
+- `paths`: explicit list ng umiiral na files/folders; `/` sa dulo ng folder. Hindi ini-scan ang buong repo. Sa `file-tree`, `selectedPath` sa visual o dialogue ang pagpili.
+- `chat.messages`: `{ "role": "user" | "assistant", "text": "...", "file": "repo/path.md", "code": true }`. Puwedeng text, file, o pareho (text muna, saka file). `message` sa visual/dialogue ang **0-based** message index; `focus` para sa napiling message; `copy: true` sa dialogue para sa visual Copy → Copied animation. **DEMO** ang label: huwag ipresenta bilang tunay na AI response.
+- `agent-panel`: exactly one of `prompt` o `file`. Typed animation at “Hindi pa naipapadala”; walang totoong send, network request, o brand logo.
+- Font default 25–27px; `fontSize` 18–40. Panatilihing 25+ sa tutorial, mag-scroll sa mahahalagang linya kaysa paliitin ang buong dokumento. Tingnan ang horizontal **at** vertical stills.
+- Text-only files hanggang 500 KB. Bawal ang paths sa labas ng repo, `.env*`, private/config directories at `*.local.*`. Ang blankong `projects/_template/accounts.local.md` lang ang exception; huwag punan iyon. Para sa napunang demo, gumawa ng hiwalay na malinaw na sample fixture, walang tunay na data.
+- Nasa `docs/tutorial-visuals.md` ang kumpletong workflow. Test clip: `npm run render -- <slug> --frames=0-149 --preview` → `out/<slug>-test.mp4`. Full-size stills: `npm run still -- <slug> auto --scale=1`.
+
+### Screenshot camera settings
 Awtomatiko ang camera, kaya highlights lang ang ilalagay mo kada linya:
 
 | Option | Saan | Ginagawa |

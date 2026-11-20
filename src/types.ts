@@ -9,8 +9,15 @@ export type FrameType = 'browser' | 'window' | 'none';
 // 'smart' fills the panel and lets the camera show the relevant part; 'contain' shows the whole image.
 export type FitMode = 'smart' | 'contain';
 type MediaOpts = {frame?: FrameType; fit?: FitMode; url?: string; size?: {w: number; h: number}};
+export type TextFocus = {heading: string; lines?: never} | {lines: [number, number]; heading?: never};
+type TextOptions = {title?: string; fontSize?: number; focus?: TextFocus; _content?: string; _focus?: [number, number]};
+export type ChatMessage = {role: 'user' | 'assistant'; text?: string; file?: string; code?: boolean; _content?: string};
 
 export type Visual =
+  | ({type: 'editor'; file: string; paths?: string[]} & TextOptions)
+  | ({type: 'chat'; messages: ChatMessage[]; message?: number} & TextOptions)
+  | ({type: 'agent-panel'; prompt?: string; file?: string} & TextOptions)
+  | {type: 'file-tree'; paths: string[]; selectedPath?: string; title?: string; fontSize?: number}
   | {type: 'title'; title: string; subtitle?: string; emoji?: string}
   | ({type: 'screenshot'; src: string; highlight?: Highlight; zoom?: number; caption?: string; cursor?: boolean} & MediaOpts)
   | ({type: 'video'; src: string; startFrom?: number; muted?: boolean; caption?: string; zoom?: number; highlight?: Highlight; cursor?: boolean} & MediaOpts)
@@ -33,6 +40,11 @@ export type TimelineLine = {
   highlight?: Highlight; // per-line override for screenshot highlight
   step?: number; // per-line reveal index for steps/flow
   click?: boolean; // screenshot: cursor clicks the highlight (ripple + click sound)
+  focus?: TextFocus;
+  _focus?: [number, number]; // generated from heading/range on every render
+  message?: number;
+  copy?: boolean;
+  selectedPath?: string;
 };
 
 export type TimelineScene = {

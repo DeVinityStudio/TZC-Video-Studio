@@ -223,7 +223,7 @@ def main():
             dur = int(round(ffprobe_duration(path) * fps))
             entry = {"who": who, "text": line["text"], "audio": f"projects/{a.project}/audio/{fname}",
                      "startFrame": frame, "durationInFrames": dur}
-            for k in ("emotion", "highlight", "step", "click"):
+            for k in ("emotion", "highlight", "step", "click", "focus", "message", "copy", "selectedPath"):
                 if k in line:
                     entry[k] = line[k]
             lines_out.append(entry)
@@ -270,6 +270,7 @@ def main():
         "durationInFrames": frame + fps,
     }
     (out_dir / "timeline.json").write_text(json.dumps(timeline, indent=2, ensure_ascii=False), encoding="utf-8")
+    subprocess.run(["node", str(ROOT / "scripts" / "tutorial_sources.mjs"), a.project], check=True)
     print(f"✅ timeline.json ready — {frame / fps:.1f}s, {n} lines, {fmt} {width}x{height}")
 
 

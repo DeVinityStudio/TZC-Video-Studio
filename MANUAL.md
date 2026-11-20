@@ -108,9 +108,17 @@ Bawat scene ay may **`visual`** (ano ang nasa screen) at **`lines`** (sino ang n
 | `screenshot` | `src`, `url`, `zoom`, `frame` | `{"type": "screenshot", "src": "assets/01-login.png", "url": "myapp.test/login", "zoom": 1.6}` |
 | `image` | `src`, `caption` | `{"type": "image", "src": "assets/diagram.png"}` |
 | `video` | `src`, `startFrom` | `{"type": "video", "src": "assets/demo.mp4"}` |
+| `editor` | `file`, optional `paths`, `focus` | Totoong repo file, line numbers, scroll at highlight |
+| `chat` | `messages`, optional `message`, `focus` | Generic demo chat at code block na may Copy |
+| `agent-panel` | `prompt` o `file` | Typed prompt na hindi pa naka-send |
+| `file-tree` | `paths`, optional `selectedPath` | File/folder list na may highlight |
 | `none` | wala | `{"type": "none"}` (characters at captions lang) |
 
 Sa `code`, ang `\n` ay bagong linya. Kumpletong listahan ng options: `.claude/skills/write-taglish-script/SKILL.md`.
+
+### Tutorials na walang screenshots
+
+Para sa tutorial ng files at prompts, puwedeng gamitin ang `editor`, `chat`, `agent-panel`, at `file-tree` nang walang screenshots. May code examples at heading/line highlights sa [Tutorial visuals](docs/tutorial-visuals.md). Ang editor ay kumukuha ng tunay na file sa repo; ang chat ay malinaw na demo, hindi tunay na AI request.
 
 ### Mga madalas na mali sa JSON
 - Gumamit ng **double quotes** `"..."`, hindi single quotes.

@@ -82,3 +82,7 @@ npm run make -- sample-business-ad --preview
 | Walang AI | Ikaw ang mag-e-edit ng `script.json` ([MANUAL.md](MANUAL.md)) |
 
 Para sa developers: ang instructions ay nasa `AGENTS.md` (lahat ng agents) at `CLAUDE.md` (Claude Code). Ang skills ay nasa `.claude/skills/` (source) at `.agents/skills/` (kopya, gawa ng `npm run sync-skills`).
+
+### Tutorials na walang screenshots
+
+May reusable `editor` (tunay na repo files + scroll/highlight), `chat` (generic demo conversation), `agent-panel` (unsent prompt), at `file-tree` visuals. Kapag nagbago ang source document, `npm run render` lang ulit; reread nito ang file. Tingnan ang [tutorial visuals guide](docs/tutorial-visuals.md) para sa schema at examples.
