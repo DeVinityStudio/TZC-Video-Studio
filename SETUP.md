@@ -73,10 +73,10 @@ Wala nang "Add python.exe to PATH" na checkbox ang installer ng python.org, kaya
 Private ang repo, kaya kailangan ka munang i-invite.
 
 1. Ibigay sa may-ari ang GitHub username mo.
-2. Buksan ang email na *"invited you to collaborate on tiannzcris/TZC-Video-Studio"*.
+2. Buksan ang email na *"invited you to collaborate on DeVinityStudio/TZC-Video-Studio"*.
    I-click ang **View invitation**, tapos **Accept invitation**.
 3. Walang email?
-   Buksan ito habang naka-login: https://github.com/tiannzcris/TZC-Video-Studio/invitations
+   Buksan ito habang naka-login: https://github.com/DeVinityStudio/TZC-Video-Studio/invitations
 
 Mag-e-expire ang invite pagkalipas ng 7 araw.
 Kapag nag-expire, magpa-invite ulit.
@@ -87,7 +87,7 @@ Kapag nag-expire, magpa-invite ulit.
 Mas mabuti ang `C:\Users\<pangalan mo>\`.
 
 1. Sa VS Code: **Ctrl+Shift+P** → i-type ang `Git: Clone` → Enter.
-2. I-paste: `https://github.com/tiannzcris/TZC-Video-Studio.git`
+2. I-paste: `https://github.com/DeVinityStudio/TZC-Video-Studio.git`
 3. Piliin ang folder (hal. `C:\Users\juan`), tapos **Select as Repository Destination**.
 4. Kapag may GitHub sign-in, mag-login sa browser at i-Authorize.
 5. I-click ang **Open**, tapos **Yes, I trust the authors**.
@@ -97,7 +97,7 @@ Mas mabuti ang `C:\Users\<pangalan mo>\`.
 
 ```
 cd %USERPROFILE%
-git clone https://github.com/tiannzcris/TZC-Video-Studio.git
+git clone https://github.com/DeVinityStudio/TZC-Video-Studio.git
 code TZC-Video-Studio
 ```
 Sa PowerShell, puwede ring `cd ~` sa unang linya.
