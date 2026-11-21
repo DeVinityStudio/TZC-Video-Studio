@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // One command: voice over + render.
 //   npm run make -- <project> [--draft | --final] [--preview] [--provider edge|azure|elevenlabs|mms|gtts|silent]
-//   --draft  mabilis at libreng boses para sa pag-check (tts.draftProvider, default: edge-multilingual)
-//   --final  pinakamagandang boses (tts.finalProvider, default: ElevenLabs kapag handa, kung hindi edge-multilingual)
+//   --draft  mabilis at libreng boses para sa pag-check (tts.draftProvider, default: edge)
+//   --final  pinakamagandang boses (tts.finalProvider, default: ElevenLabs kapag handa, kung hindi edge)
 import {spawnSync} from 'node:child_process';
 const args = process.argv.slice(2);
 const project = args[0];

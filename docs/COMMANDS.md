@@ -27,8 +27,8 @@ Lumalabas ang "Usage" kahit tama ang command? Sa PowerShell, minsan nawawala ang
 | `npm run still -- <slug> auto` | Preview images sa `out/stills/` |
 | `npm run render -- <slug> [--preview]` | Gumawa ng MP4 sa `out/` (`--preview` = mabilis, half-res) |
 | `npm run english-test -- ["pangungusap na may *English*"]` | Ikumpara ang paraan ng English na tono (respelling, multilingual, palit-boses, ElevenLabs) → `out/pronounce/english-test/` |
-| `npm run make -- <slug> --draft --preview` | Boses + render, mabilis at libre (Edge multilingual) para sa pag-check |
-| `npm run make -- <slug> --final` | Boses + render: ElevenLabs kapag may key at voice IDs, kung wala Edge multilingual ([Boses](GUIDE.md#4-boses)) |
+| `npm run make -- <slug> --draft --preview` | Boses + render, mabilis at libre (Edge, Tagalog voice) para sa pag-check |
+| `npm run make -- <slug> --final` | Boses + render: ElevenLabs kapag may key at voice IDs, kung wala Edge ([Boses](GUIDE.md#4-boses)) |
 | `npm run thumbnail -- <slug>` | YouTube thumbnail (1280×720) → `out/<slug>-thumbnail.png` |
 | `npm run studio` | Live preview sa browser |
 

@@ -177,10 +177,10 @@ May API key (OpenAI o Gemini) at handang magbayad? Ang studio na ang gagawa ng p
 ### Draft at final
 Dalawang mode para hindi masayang ang pera habang nag-e-edit:
 ```
-npm run make -- <slug> --draft --preview   # mabilis at libre (Edge multilingual): pang-check ng script at visuals
+npm run make -- <slug> --draft --preview   # mabilis at libre (Edge, Tagalog voice): pang-check ng script at visuals
 npm run make -- <slug> --final             # pinakamagandang boses na available sa iyo
 ```
-- `--final` = ElevenLabs (kung may key at voice IDs); kung wala, Edge multilingual din. Para sa Azure: `"tts": {"final": "azure"}`.
+- `--final` = ElevenLabs (kung may key at voice IDs); kung wala, Edge (Tagalog voice) din. Para sa Azure: `"tts": {"final": "azure"}`.
 - Hiwalay ang cache ng bawat provider. Ligtas magpabalik-balik: hindi nabubura ang final audio kapag nag-draft ka ulit, at ang binagong linya lang ang ginagawa ulit.
 - Laging tama ang timing ng video, dahil kinukuha ito sa totoong haba ng boses ng provider na ginamit.
 - Gusto mong makita muna ang babasahin at ang dami ng characters nang walang bayad? `npm run voice -- <slug> --final --dry-run`
@@ -191,7 +191,7 @@ npm run make -- <slug> --final             # pinakamagandang boses na available 
 - Para sa lahat: `tts.draftProvider` at `tts.finalProvider` sa `studio.config.json`.
 - Kada project, sa `script.json`: `"tts": {"draft": "edge", "final": "azure"}`. O `"tts": "edge"` para iisang provider lang.
 - Puwede ring isulat sa `brief.md` (Boses). Ang AI agent ang maglilipat nito sa `script.json`.
-- Mga value: `edge-multilingual`, `edge-switch`, `edge`, `azure`, `elevenlabs`, `mms`, `gtts`, `silent`, `best` at `auto` (ElevenLabs kapag handa, kung hindi `edge-multilingual`).
+- Mga value: `edge`, `edge-multilingual`, `edge-switch`, `azure`, `elevenlabs`, `mms`, `gtts`, `silent`, `best` at `auto` (ElevenLabs kapag handa, kung hindi `edge`).
 
 </details>
 
@@ -199,9 +199,9 @@ npm run make -- <slug> --final             # pinakamagandang boses na available 
 
 | Provider | Presyo | Kalidad | Tagalog | License | Kailan gagamitin |
 |---|---|---|---|---|---|
-| Edge multilingual (`edge-multilingual`) | Libre | Natural na Taglish: English ang tunog ng English words | ✅ Multilingual voices (Andrew, Ava, Brian) | ⚠️ Personal at pag-aaral lang | **Default** (draft, at final kapag walang ElevenLabs) |
+| Edge multilingual (`edge-multilingual`) | Libre | English ang tunog ng English words, pero tunog-English din ang Tagalog | ⚠️ Multilingual voices (Andrew, Ava, Brian) | ⚠️ Personal at pag-aaral lang | Option |
 | Edge palit-boses (`edge-switch`) | Libre | fil-PH sa Tagalog, en-PH (James, Rosa) sa English | ✅ Angelo, Blessica | ⚠️ Personal at pag-aaral lang | Option |
-| Edge Tagalog (`edge`) | Libre | fil-PH voice + respelling ng English | ✅ Angelo, Blessica | ⚠️ Personal at pag-aaral lang | Option |
+| Edge Tagalog (`edge`) | Libre | fil-PH voice + respelling ng English | ✅ Angelo, Blessica | ⚠️ Personal at pag-aaral lang | **Default** (draft, at final kapag walang ElevenLabs) |
 | Azure AI Speech (`azure`) | Libre hanggang 0.5M characters kada buwan (F0), tapos bayad | Maganda (parehong voices ng Edge, official) | ✅ Angelo, Blessica | ✅ Official na serbisyo, may terms ng Microsoft | Libreng final, o kung kailangan ng official na serbisyo |
 | ElevenLabs (`elevenlabs`) | Bayad (may libreng 10k credits kada buwan) | Pinaka-natural, puwede ang sariling boses | ✅ Filipino | ✅ Commercial sa Starter pataas | Final ng mahalagang video |
 | MMS offline (`mms`) | Libre, offline | Simple, isang boses lang | ✅ Tagalog | ❌ Non-commercial (CC-BY-NC 4.0) | Walang internet |

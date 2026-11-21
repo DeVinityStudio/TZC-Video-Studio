@@ -5,8 +5,8 @@ Voice-over + timeline builder.
   python3 scripts/tts.py <project-slug> [--draft | --final] [--provider edge|azure|elevenlabs|mms|gtts|silent|auto|best]
                                         [--force] [--dry-run]
 
-  --draft     mabilis at libreng boses para sa pag-check (tts.draftProvider, default: edge-multilingual)
-  --final     pinakamagandang boses (tts.finalProvider, default: best = ElevenLabs kapag handa, kung hindi edge-multilingual)
+  --draft     mabilis at libreng boses para sa pag-check (tts.draftProvider, default: edge)
+  --final     pinakamagandang boses (tts.finalProvider, default: best = ElevenLabs kapag handa, kung hindi edge)
   --dry-run   ipakita lang ang provider at ang babasahin ng boses (may respelling); walang API call o bayad
 
 Reads   projects/<slug>/script.json  +  studio.config.json

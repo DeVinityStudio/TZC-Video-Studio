@@ -37,11 +37,11 @@ Ang AI agent ang sumusulat ng script. Ang **boses** ay gawa ng `npm run voice` o
 
 | AI agent (sumusulat ng script) | Boses (gawa ng `npm run make`) | Gumagana? |
 |---|---|---|
-| Claude Code o Codex (bayad o Free) | Libreng Edge multilingual | ✅ |
+| Claude Code o Codex (bayad o Free) | Libreng Edge | ✅ |
 | Claude Code o Codex | ElevenLabs (sariling key) | ✅ |
-| Libreng AI (OpenCode, Kilo Auto Free, Freebuff) | Libreng Edge multilingual | ✅ |
+| Libreng AI (OpenCode, Kilo Auto Free, Freebuff) | Libreng Edge | ✅ |
 | Libreng AI | ElevenLabs (sariling key) | ✅ |
-| Walang AI ([MANUAL.md](MANUAL.md)) | Libreng Edge multilingual o ElevenLabs | ✅ |
+| Walang AI ([MANUAL.md](MANUAL.md)) | Libreng Edge o ElevenLabs | ✅ |
 
 ### Libre vs. may bayad na AI
 

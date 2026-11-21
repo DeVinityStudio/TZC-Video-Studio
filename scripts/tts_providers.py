@@ -8,10 +8,10 @@ Bawat provider ay gumagawa ng MP3 at nagbabalik ng "raw timing" (o None):
 Ang map_timings() ang nagma-map nito pabalik sa ORIHINAL na caption words (hindi sa respelling).
 
 Providers:
-  edge-multilingual  DEFAULT na draft. Libre (Edge). Iisang multilingual voice kada character (hal. Andrew, Ava) na
-              hiwalay na nagbabasa ng Tagalog at English na bahagi, kaya English ang tunog ng English words. May word timings.
+  edge        DEFAULT. Libre, hindi official na API (personal at pag-aaral lang). fil-PH voice + respelling. May word timings.
+  edge-multilingual  Libre (Edge). Iisang multilingual voice kada character (hal. Andrew, Ava) na hiwalay na nagbabasa
+              ng Tagalog at English na bahagi. English ang tunog ng English words, pero tunog-English din ang Tagalog.
   edge-switch Libre (Edge). fil-PH voice sa Tagalog + en-PH voice sa English na bahagi.
-  edge        Libre, hindi official na API (personal at pag-aaral lang). fil-PH voice + respelling. May word timings.
   azure       Official Azure AI Speech (REST), may free tier (F0). Word timings kapag naka-install ang Speech SDK.
   elevenlabs  Bayad, pinaka-natural, puwede ang sariling boses. May word timings. Hindi nire-respell ang text.
   mms         Offline Tagalog (facebook/mms-tts-tgl), optional install, NON-COMMERCIAL license, isang boses.
@@ -59,7 +59,7 @@ def elevenlabs_ready(tts_cfg, chars, cast):
 
 
 def resolve_provider(requested, tts_cfg, chars, cast, quiet=False):
-    """auto at best = ElevenLabs kung handa (may key at voice IDs), kung hindi edge-multilingual."""
+    """auto at best = ElevenLabs kung handa (may key at voice IDs), kung hindi edge."""
     if requested in PROVIDERS:
         return requested
     if requested not in ("auto", "best"):
@@ -69,7 +69,7 @@ def resolve_provider(requested, tts_cfg, chars, cast, quiet=False):
         return "elevenlabs"
     if has_key and not quiet:
         print("! May ELEVENLABS_API_KEY pero kulang ang ElevenLabs voice IDs ng characters.")
-    return "edge-multilingual"
+    return "edge"
 
 
 def requested_provider(cli_provider, mode, script, tts_cfg):
@@ -82,7 +82,7 @@ def requested_provider(cli_provider, mode, script, tts_cfg):
     if isinstance(st, dict) and mode and st.get(mode):
         return st[mode]
     if mode == "draft":
-        return tts_cfg.get("draftProvider", "edge-multilingual")
+        return tts_cfg.get("draftProvider", "edge")
     if mode == "final":
         return tts_cfg.get("finalProvider", "best")
     return tts_cfg.get("provider", "auto")

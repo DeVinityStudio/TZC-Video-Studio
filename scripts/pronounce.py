@@ -37,7 +37,7 @@ def main():
     load_env()
     ap = argparse.ArgumentParser(description="Pakinggan ang bigkas ng mga salita.")
     ap.add_argument("words", nargs="+")
-    ap.add_argument("--provider", default="edge-multilingual",
+    ap.add_argument("--provider", default="edge",
                     choices=["edge-multilingual", "edge-switch", "edge", "azure", "elevenlabs", "mms", "gtts"])
     ap.add_argument("--character", default=None, help="hal. kodi: boses, pitch, at rate ng character")
     ap.add_argument("--voice", default=None, help="hal. fil-PH-AngeloNeural, o ElevenLabs voice ID")

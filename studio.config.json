@@ -1,10 +1,10 @@
 {
   "tts": {
     "provider": "auto",
-    "_provider_options": "Ginagamit kapag walang --draft o --final. auto/best = ElevenLabs kung may ELEVENLABS_API_KEY at voice IDs, kung wala edge-multilingual. Iba pang choices: edge-multilingual (default, multilingual voice na English ang tunog ng English words), edge-switch (fil-PH + en-PH na palit-boses), edge (fil-PH + respelling), azure, elevenlabs, mms, gtts, silent. Detalye: docs/GUIDE.md#4-boses",
-    "draftProvider": "edge-multilingual",
+    "_provider_options": "Ginagamit kapag walang --draft o --final. auto/best = ElevenLabs kung may ELEVENLABS_API_KEY at voice IDs, kung wala edge. Iba pang choices: edge (default, fil-PH voice + respelling: Tagalog ang tunog ng Tagalog), edge-multilingual (multilingual voice: English ang tunog ng English words, pero tunog-English din ang Tagalog), edge-switch (fil-PH + en-PH na palit-boses), azure, elevenlabs, mms, gtts, silent. Detalye: docs/GUIDE.md#4-boses",
+    "draftProvider": "edge",
     "finalProvider": "best",
-    "_modes": "npm run make -- <slug> --draft → draftProvider (edge-multilingual: libre). --final → finalProvider (best = ElevenLabs kung may key at voice IDs, kung wala edge-multilingual). Override kada project: \"tts\": {\"draft\": \"edge\", \"final\": \"azure\"} sa script.json.",
+    "_modes": "npm run make -- <slug> --draft → draftProvider (edge: libre). --final → finalProvider (best = ElevenLabs kung may key at voice IDs, kung wala edge). Override kada project: \"tts\": {\"draft\": \"edge\", \"final\": \"azure\"} sa script.json.",
     "respell": {
       "enabled": true,
       "providers": [

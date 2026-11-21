@@ -46,7 +46,7 @@ Bagong clone o kulang ang install: `node scripts/bootstrap.mjs` (tingnan ang `SE
 | `npm run still -- <slug> auto` | Preview images sa `out/stills/` |
 | `npm run render -- <slug> [--preview]` | MP4 sa `out/` |
 | `npm run make -- <slug> --draft --preview` | Voice (libreng Edge) + render, pang-check |
-| `npm run make -- <slug> --final` | Voice (ElevenLabs kapag may key at voice IDs, kung wala Edge multilingual) + render. Ipakita muna ang script kung may bayad. |
+| `npm run make -- <slug> --final` | Voice (ElevenLabs kapag may key at voice IDs, kung wala Edge) + render. Ipakita muna ang script kung may bayad. |
 | `npm run capture -- <slug> --draft` | Auto-demo recording (Playwright) |
 | `npm run sync-skills [-- --check]` | Kopyahin ang `.claude/skills/` sa `.agents/skills/` |
 
