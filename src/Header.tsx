@@ -62,7 +62,8 @@ const SeriesChips: React.FC<{t: Timeline; L: Layout; vertical: boolean}> = ({t, 
   const fs = vertical ? 26 : 22;
   const chip: React.CSSProperties = {fontWeight: 800, fontSize: fs, padding: '6px 16px', borderRadius: 999};
   return (
-    <div style={{...rectStyle(L.series), display: 'flex', alignItems: 'center', justifyContent: 'space-between', pointerEvents: 'none'}}>
+    // Horizontal: the beat title sits top-left, so both chips go to the right.
+    <div style={{...rectStyle(L.series), display: 'flex', alignItems: 'center', justifyContent: vertical ? 'space-between' : 'flex-end', gap: 12, pointerEvents: 'none'}}>
       <div style={{...chip, background: theme.mode === 'light' ? '#fff' : 'rgba(255,255,255,.12)', color: theme.text, border: `2px solid ${theme.primary}33`}}>
         {[s.brand, s.handle].filter(Boolean).join(' · ') || ' '}
       </div>
