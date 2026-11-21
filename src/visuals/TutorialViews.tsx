@@ -100,14 +100,17 @@ export const TutorialView: React.FC<{scene: TimelineScene; w: number; h: number;
   const fontSize = v.fontSize ?? (w < 1100 ? 25 : 27);
   const cues = (initial: Range, lines = scene.lines): Cue[] => [{at: 0, range: initial}, ...lines.filter(l => l._focus).map(l => ({at: l.startFrame - scene.startFrame, range: l._focus}))];
   if (v.type === 'file-tree') {
-    const selected = [...started].reverse().find(l => l.selectedPath)?.selectedPath ?? v.selectedPath;
-    return <Shell title={v.title ?? 'Project files'} badge="FOLDERS & FILES" {...{w, h, accent}}><Tree paths={v.paths} selected={selected} w={w - 4} h={h - 64} fontSize={fontSize + 5} accent={accent} /></Shell>;
+    // _paths/_selectedPath: ipinapakitang pangalan (showAs), kung meron
+    const line = [...started].reverse().find(l => l.selectedPath);
+    const selected = line ? (line._selectedPath ?? line.selectedPath) : (v._selectedPath ?? v.selectedPath);
+    return <Shell title={v.title ?? 'Project files'} badge="FOLDERS & FILES" {...{w, h, accent}}><Tree paths={v._paths ?? v.paths} selected={selected} w={w - 4} h={h - 64} fontSize={fontSize + 5} accent={accent} /></Shell>;
   }
   if (v.type === 'editor') {
     const sidebar = Math.round(w * 0.23);
-    return <Shell title={v.title ?? v.file} badge="EDITOR" {...{w, h, accent}}>
+    const file = v._file ?? v.file;
+    return <Shell title={v.title ?? file} badge="EDITOR" {...{w, h, accent}}>
       <div style={{display: 'flex'}}>
-        <Tree paths={v.paths ?? [v.file]} selected={v.file} w={sidebar} h={h - 64} fontSize={19} accent={accent} />
+        <Tree paths={v._paths ?? v.paths ?? [file]} selected={file} w={sidebar} h={h - 64} fontSize={19} accent={accent} />
         <TextPane content={v._content ?? ''} w={w - sidebar - 4} h={h - 64} fontSize={fontSize} accent={accent} cues={cues(v._focus)} frame={frame} />
       </div>
     </Shell>;

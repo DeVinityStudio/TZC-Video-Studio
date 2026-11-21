@@ -57,16 +57,28 @@ export function resolveTutorialScene(scene, root = ROOT) {
   const result = structuredClone(scene), v = result.visual;
   if (v.fontSize !== undefined) assert(Number.isFinite(v.fontSize) && v.fontSize >= 18 && v.fontSize <= 40, 'fontSize must be 18..40');
   if (v.title !== undefined) assert(text(v.title), 'title must be text');
+  // showAs: {"unang-video": "aking-video"} = palitan ang ipinapakitang text (file name, paths, laman) habang
+  // binabasa pa rin ang totoong file. Para sa demo files na iba ang pangalan sa itinuturo ng video.
+  let show = (s) => s;
+  if (v.showAs !== undefined) {
+    assert(['editor', 'file-tree', 'agent-panel'].includes(v.type), 'showAs is for editor, file-tree, and agent-panel');
+    assert(v.showAs && typeof v.showAs === 'object' && !Array.isArray(v.showAs) && Object.entries(v.showAs).every(([a, b]) => text(a) && typeof b === 'string'), 'showAs must be {"shown text": "replacement"}');
+    show = (s) => (typeof s === 'string' ? Object.entries(v.showAs).reduce((acc, [a, b]) => acc.split(a).join(b), s) : s);
+  }
   if (v.type === 'editor') {
-    v._content = readRepoText(v.file, root);
+    v._content = show(readRepoText(v.file, root));
     if (v.paths) tree(v.paths, root);
+    v._file = show(v.file);
+    if (v.paths) v._paths = v.paths.map(show);
     v._focus = resolveFocus(v._content, v.focus);
   } else if (v.type === 'file-tree') {
     tree(v.paths, root);
     selection(v.selectedPath, v.paths);
+    v._paths = v.paths.map(show);
+    if (v.selectedPath !== undefined) v._selectedPath = show(v.selectedPath);
   } else if (v.type === 'agent-panel') {
     assert(text(v.prompt) !== text(v.file), 'agent-panel needs exactly one of prompt or file');
-    v._content = v.file ? readRepoText(v.file, root) : v.prompt;
+    v._content = show(v.file ? readRepoText(v.file, root) : v.prompt);
     v._focus = resolveFocus(v._content, v.focus);
   } else {
     assert(Array.isArray(v.messages) && v.messages.length > 0, 'chat requires messages');
@@ -87,7 +99,7 @@ export function resolveTutorialScene(scene, root = ROOT) {
       message = l.message;
     }
     if (l.copy !== undefined) assert(v.type === 'chat' && typeof l.copy === 'boolean', 'copy is a chat-only boolean');
-    if (l.selectedPath !== undefined) { assert(v.type === 'file-tree', 'selectedPath is file-tree only'); selection(l.selectedPath, v.paths); }
+    if (l.selectedPath !== undefined) { assert(v.type === 'file-tree', 'selectedPath is file-tree only'); selection(l.selectedPath, v.paths); l._selectedPath = show(l.selectedPath); }
     if (l.focus !== undefined) {
       assert(v.type !== 'file-tree', 'file-tree uses selectedPath instead of focus');
       l._focus = resolveFocus(v.type === 'chat' ? v.messages[message]._content : v._content, l.focus);

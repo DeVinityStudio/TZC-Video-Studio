@@ -11,13 +11,15 @@ export type FitMode = 'smart' | 'contain';
 type MediaOpts = {frame?: FrameType; fit?: FitMode; url?: string; size?: {w: number; h: number}};
 export type TextFocus = {heading: string; lines?: never} | {lines: [number, number]; heading?: never};
 type TextOptions = {title?: string; fontSize?: number; focus?: TextFocus; _content?: string; _focus?: [number, number]};
+// showAs: ipinapakitang text na papalitan (hal. {"unang-video": "aking-video"}); _file/_paths/_selectedPath = resulta
+type ShowAs = {showAs?: Record<string, string>; _file?: string; _paths?: string[]; _selectedPath?: string};
 export type ChatMessage = {role: 'user' | 'assistant'; text?: string; file?: string; code?: boolean; _content?: string};
 
 export type Visual =
-  | ({type: 'editor'; file: string; paths?: string[]} & TextOptions)
+  | ({type: 'editor'; file: string; paths?: string[]} & TextOptions & ShowAs)
   | ({type: 'chat'; messages: ChatMessage[]; message?: number} & TextOptions)
-  | ({type: 'agent-panel'; prompt?: string; file?: string} & TextOptions)
-  | {type: 'file-tree'; paths: string[]; selectedPath?: string; title?: string; fontSize?: number}
+  | ({type: 'agent-panel'; prompt?: string; file?: string} & TextOptions & ShowAs)
+  | ({type: 'file-tree'; paths: string[]; selectedPath?: string; title?: string; fontSize?: number} & ShowAs)
   | {type: 'title'; title: string; subtitle?: string; emoji?: string}
   | ({type: 'screenshot'; src: string; highlight?: Highlight; zoom?: number; caption?: string; cursor?: boolean} & MediaOpts)
   | ({type: 'video'; src: string; startFrom?: number; muted?: boolean; caption?: string; zoom?: number; highlight?: Highlight; cursor?: boolean} & MediaOpts)
@@ -70,6 +72,7 @@ export type TimelineLine = {
   message?: number;
   copy?: boolean;
   selectedPath?: string;
+  _selectedPath?: string; // ipinapakitang selectedPath (showAs)
   pose?: Pose; // character pose for this line (auto when missing)
   title?: string; // beat title shown at the top from this line on
   words?: WordTiming[]; // word timings (wala sa lumang timeline.json → estimate ang captions)

@@ -9,6 +9,7 @@ Heading names are exact and unique, with optional Markdown `#`; line ranges are 
 Line numbers refer to original source lines, even when text wraps.
 A focus stays active until the next cue.
 File-tree paths may end with `/` for folders.
+Optional `showAs` (editor, file-tree, agent-panel) changes only the shown text, e.g. `"showAs": {"unang-video": "aking-video"}`: the real file is still read, but its name, paths and content are displayed with the replacement. Focus headings use the shown text.
 
 ### editor
 

@@ -14,10 +14,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 
 const VISUALS = {
-  editor: [['file'], ['paths', 'title', 'fontSize', 'focus']],
+  editor: [['file'], ['paths', 'title', 'fontSize', 'focus', 'showAs']],
   chat: [['messages'], ['message', 'title', 'fontSize', 'focus']],
-  'agent-panel': [[], ['prompt', 'file', 'title', 'fontSize', 'focus']],
-  'file-tree': [['paths'], ['selectedPath', 'title', 'fontSize']],
+  'agent-panel': [[], ['prompt', 'file', 'title', 'fontSize', 'focus', 'showAs']],
+  'file-tree': [['paths'], ['selectedPath', 'title', 'fontSize', 'showAs']],
   // type: [required fields, optional fields]
   title: [['title'], ['subtitle', 'emoji']],
   screenshot: [['src'], ['frame', 'fit', 'url', 'zoom', 'highlight', 'cursor', 'caption']],
