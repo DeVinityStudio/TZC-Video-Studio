@@ -1,22 +1,24 @@
 # 🎬 TZC Video Studio
 
-Gumawa ng explainer video sa pamamagitan ng prompt. Dalawang chibi characters ang nag-uusap sa **Taglish**, may boses, captions, at visuals. Bagay sa capstone system demo, tutorial, programming lesson, at business ad.
+> 💡 Tip: Sa VS Code, pindutin ang Ctrl + Shift + V para makita ang file na ito nang maayos (Markdown Preview).
+
+Gumawa ng explainer video sa pamamagitan ng prompt.
+Dalawang chibi characters ang nag-uusap sa **Taglish**, may boses, captions, at visuals.
+Bagay sa capstone system demo, tutorial, programming lesson, at business ad.
 
 🎥 [Setup video tutorial (5 min)](https://youtu.be/cCciYtC5tWU)
 
 ## Saan ako magsisimula?
 
-| Sitwasyon mo | Basahin |
-|---|---|
-| Bago ka pa lang dito | [SETUP.md](SETUP.md) |
-| May Claude Pro o Max | [Claude Code](docs/AI-AGENTS.md#1-may-claude-subscription-pro-o-max) |
-| May ChatGPT o Codex (kahit Free) | [Codex](docs/AI-AGENTS.md#2-may-chatgpt-kahit-free) |
-| Walang subscription | [Libreng AI agents](docs/AI-AGENTS.md#3-walang-subscription) |
-| Ayaw o walang AI | [Manual na paggawa](docs/MANUAL.md) |
-| Laravel o PHP ang system mo | [Laragon](docs/LARAGON.md) |
-| May ChatGPT o Claude chat na alam ang system mo | [Handoff prompt](docs/HANDOFF-PROMPT.md) |
-| Handa nang gumawa ng video | [Gabay](docs/GUIDE.md) |
-| Gusto mong makatipid sa AI usage | [💡 Makatipid sa AI usage](docs/GUIDE.md#-makatipid-sa-ai-usage) |
+- **Bago ka pa lang dito:** [SETUP.md](SETUP.md)
+- **May Claude Pro o Max:** [Claude Code](docs/AI-AGENTS.md#1-may-claude-subscription-pro-o-max)
+- **May ChatGPT o Codex (kahit Free):** [Codex](docs/AI-AGENTS.md#2-may-chatgpt-kahit-free)
+- **Walang subscription:** [Libreng AI agents](docs/AI-AGENTS.md#3-walang-subscription)
+- **Ayaw o walang AI:** [Manual na paggawa](docs/MANUAL.md)
+- **Laravel o PHP ang system mo:** [Laragon](docs/LARAGON.md)
+- **May ChatGPT o Claude chat na alam ang system mo:** [Handoff prompt](docs/HANDOFF-PROMPT.md)
+- **Handa nang gumawa ng video:** [Gabay](docs/GUIDE.md)
+- **Gusto mong makatipid sa AI usage:** [💡 Makatipid sa AI usage](docs/GUIDE.md#-makatipid-sa-ai-usage)
 
 ## Quick start
 
@@ -34,7 +36,8 @@ Gumawa ng explainer video sa pamamagitan ng prompt. Dalawang chibi characters an
 ## Features
 
 - **Auto-demo:** patatakbuhin at ire-record ng AI agent ang system mo, may automatic highlights.
-- **Boses:** libreng draft (Edge), official na Azure (may libreng tier), ElevenLabs (bayad), offline, o sarili mong boses. Tama ang bigkas ng English terms sa Tagalog voice.
+- **Boses:** libreng draft (Edge), official na Azure (may libreng tier), ElevenLabs (bayad), offline, o sarili mong boses.
+  Tama ang bigkas ng English terms sa Tagalog voice.
 - **Characters:** gamitin ang meron o gumawa ng bago mula sa description o picture.
 - **Walang assets?** Libreng SVG drawings ng produkto, logo, at background.
 - **Smart camera:** zoom, scroll, cursor clicks, at sound effects.
@@ -54,13 +57,17 @@ Lahat ng commands: [docs/COMMANDS.md](docs/COMMANDS.md).
 
 ### Tutorials na walang screenshots
 
-May reusable `editor` (tunay na repo files + scroll/highlight), `chat` (generic demo conversation), `agent-panel` (unsent prompt), at `file-tree` visuals. Kapag nagbago ang source document, `npm run render` lang ulit; reread nito ang file. Tingnan ang [tutorial visuals guide](docs/tutorial-visuals.md) para sa schema at examples.
+May reusable `editor` (tunay na repo files + scroll/highlight), `chat` (generic demo conversation), `agent-panel` (unsent prompt), at `file-tree` visuals.
+Kapag nagbago ang source document, `npm run render` lang ulit; reread nito ang file.
+Tingnan ang [tutorial visuals guide](docs/tutorial-visuals.md) para sa schema at examples.
 
 <details>
 <summary>Para sa developers at AI agents</summary>
 
-- Instructions: `AGENTS.md` (lahat ng AI agents) at `CLAUDE.md` (Claude Code). Pointers: `GEMINI.md`, `QWEN.md`.
-- Skills: `.claude/skills/` ang source. Ang `.agents/skills/` ay kopya na gawa ng `npm run sync-skills`.
+- Instructions: `AGENTS.md` (lahat ng AI agents) at `CLAUDE.md` (Claude Code).
+  Pointers: `GEMINI.md`, `QWEN.md`.
+- Skills: `.claude/skills/` ang source.
+  Ang `.agents/skills/` ay kopya na gawa ng `npm run sync-skills`.
 - Engine: Remotion (React) sa `src/`. Scripts sa `scripts/`.
 - Docs check: `npm run check-links`.
 

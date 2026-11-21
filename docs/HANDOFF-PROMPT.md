@@ -1,15 +1,20 @@
 # 🤝 HANDOFF PROMPT: ipasagot ang brief.md sa ChatGPT, Claude, o Gemini
 
-Kung may ChatGPT, Claude, o Gemini chat na tumulong gumawa ng system ninyo, alam na nito ang features, roles, at paano ito patakbuhin. Ipasagot dito ang `brief.md` para hindi mo na itype lahat.
+Kung may ChatGPT, Claude, o Gemini chat na tumulong gumawa ng system ninyo, alam na nito ang features, roles, at paano ito patakbuhin.
+Ipasagot dito ang `brief.md` para hindi mo na itype lahat.
 
 ## Paano gamitin
+
 1. Gumawa muna ng project: `npm run new-project -- <slug>`
 2. Buksan ang **parehong chat** na tumulong gumawa ng system (o bagong chat kung saan puwede mong i-paste ang mahahalagang files ng code).
 3. Kopyahin ang **buong prompt** sa ibaba (nasa loob ng kahon).
 4. Sa dulo ng prompt, i-paste ang **buong laman** ng `projects/<slug>/brief.md`, tapos i-send.
 5. Kopyahin ang sagot pabalik sa `projects/<slug>/brief.md` at i-save.
-6. ⚠️ **Basahin at i-check ang sagot.** Puwedeng magkamali o manghula ang AI (maling URL, feature na wala naman, maling pangalan ng button). Ikaw ang may alam ng totoo. Ayusin bago ibigay sa AI agent (Claude Code, Codex, at iba pa).
-7. Ang **passwords** ay ikaw ang maglalagay sa `accounts.local.md`. Huwag itong ibigay sa chat.
+6. ⚠️ **Basahin at i-check ang sagot.** Puwedeng magkamali o manghula ang AI (maling URL, feature na wala naman, maling pangalan ng button).
+   Ikaw ang may alam ng totoo.
+   Ayusin bago ibigay sa AI agent (Claude Code, Codex, at iba pa).
+7. Ang **passwords** ay ikaw ang maglalagay sa `accounts.local.md`.
+   Huwag itong ibigay sa chat.
 
 ## Prompt (kopyahin lahat ng nasa kahon)
 
@@ -36,6 +41,7 @@ Ito ang template (brief.md):
 ```
 
 ## Pagkatapos
+
 - I-save ang sagot sa `projects/<slug>/brief.md` (palitan ang buong laman).
 - Sagutan ang mga "HINDI ALAM", o hayaang itanong ng AI agent.
 - Ilagay ang test accounts sa `projects/<slug>/accounts.local.md`.
