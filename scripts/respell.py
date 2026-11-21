@@ -372,6 +372,24 @@ class Respeller:
                 in_term = True
             elif ends_term:
                 in_term = False
+        # pronunciation map na may espasyo ("VS Code": "vi-es kowd"): itugma sa magkakasunod na salita at hatiin ang
+        # bigkas sa kanila, para manatiling tugma ang word timings sa bawat caption word
+        for key, value in self.pron.items():
+            names = key.split()
+            if len(names) < 2:
+                continue
+            parts, n = value.split(), len(names)
+            if len(parts) < n:
+                continue
+            pieces = [" ".join(parts[:len(parts) - n + 1])] + parts[len(parts) - n + 1:]
+            for i in range(len(out) - n + 1):
+                seg = out[i:i + n]
+                if any("pron" in s for s in seg) or [s["core"] for s in seg] != names:
+                    continue
+                if any(s["trail"].strip() for s in seg[:-1]) or any(s["lead"].strip() for s in seg[1:]):
+                    continue  # may bantas sa gitna ("VS, Code"): hindi iisang pangalan
+                for s, p in zip(seg, pieces):
+                    s["pron"] = p
         # numero sa English na konteksto: nasa *term*, o katabi ng English word ("*Windows* 11", "PHP 8.3")
         for i, t in enumerate(out):
             if t["number"] and not t["price"] and self.numbers.get("englishNearTerms", True):
@@ -388,6 +406,8 @@ class Respeller:
         core = t["core"]
         if not core:
             return ""
+        if "pron" in t:  # bahagi ng multi-word na pronunciation (hal. "VS Code")
+            return t["pron"]
         if t["price"] and t["number"]:
             words = price_words(core, self.numbers.get("price", "keep"))
             if words:
@@ -412,7 +432,7 @@ class Respeller:
         for t in self.tokens(caption):
             core = self.spoken_core(t)
             spoken = t["lead"] + core + t["trail"]
-            mapped = t["core"] in self.pron  # pangalan na may Tagalog na bigkas (hal. E-LIKAS) → Tagalog na bahagi
+            mapped = t["core"] in self.pron or "pron" in t  # pangalan na may Tagalog na bigkas (hal. E-LIKAS) → Tagalog na bahagi
             # Taglish na pandiwa ("mag-login", "i-click", "i-install") → Tagalog na bahagi, gaya ng natural na pagsasalita
             prefixed = "-" in t["core"] and t["core"].split("-")[0].lower() in TAGALOG_PREFIXES
             self.last_tokens.append((spoken, bool(t["english"] and not mapped and not prefixed and re.search(r"[A-Za-z0-9]", t["core"]))))

@@ -81,7 +81,7 @@
     "sfxVolume": 1
   },
   "pronunciation": {
-    "_note": "Palitan ang spelling para mabigkas nang tama ng Tagalog voice. Case-sensitive, buong salita lang. Ang caption ay HINDI nagbabago.",
+    "_note": "Palitan ang spelling para mabigkas nang tama ng Tagalog voice. Case-sensitive, buong salita lang. Puwede ang pangalang may espasyo (hal. \"VS Code\"). Ang caption ay HINDI nagbabago.",
     "SQL": "es-kyu-el",
     "API": "ey-pi-ay",
     "UI": "yu-ay",
@@ -89,7 +89,11 @@
     "CRUD": "krad",
     "JSON": "jey-son",
     "OTP": "o-ti-pi",
-    "PDF": "pi-di-ef"
+    "PDF": "pi-di-ef",
+    "VS Code": "vi-es kowd",
+    "Reels": "rils",
+    "zero": "zi-row",
+    "Zero": "zi-row"
   },
   "pronunciationElevenlabs": {
     "_note": "Optional: bigkas para sa ElevenLabs lang (hindi ginagamit doon ang pronunciation sa itaas, dahil kaya nito ang English). Hal. pangalan ng system na mali ang basa."

@@ -38,7 +38,7 @@ Binabasa ng fil-PH voice ang English na parang Tagalog. Kaya sa `edge`, `azure`,
 
 **Ikaw (ang agent) ang bahala sa mga pangalan at acronym na wala sa dictionary:**
 1. Habang sinusulat ang script, ilista ang mga bagong pangalan ng system, brand, tao, at acronym (hal. E-LIKAS, StockWise, BDRRMO). Gamitin ang seksyon F ng `brief.md` kung meron.
-2. Idagdag ang bigkas sa `"pronunciation"` ng `script.json` (Tagalog spelling na may gitling): `{"E-LIKAS": "i-li-kas", "BDRRMO": "bi-di-ar-ar-em-o"}`. Case-sensitive at buong salita.
+2. Idagdag ang bigkas sa `"pronunciation"` ng `script.json` (Tagalog spelling na may gitling): `{"E-LIKAS": "i-li-kas", "BDRRMO": "bi-di-ar-ar-em-o"}`. Case-sensitive at buong salita. Puwede ang pangalang may espasyo (hal. `"VS Code": "vi-es kowd"`); hinahati ang bigkas sa bawat salita.
 3. Suriin: `npm run voice -- <slug> --dry-run`. Nililista nito sa dulo ang "Hindi nire-respell". Ang English o pangalan doon ay dapat may entry (ayos lang ang Tagalog na salita).
 4. Ipapakinig sa user ang mga duda: `npm run pronounce -- "E-LIKAS" "StockWise"` → `out/pronounce/*.mp3` (may `--provider`, `--project <slug>`, at `--dry-run`).
 5. Para sa mga alternatibong bigkas, gamitin ang `"Label=bigkas"`: `npm run pronounce -- "Login-1=log-in" "Login-2=lag-in"` → `Login-1-edge.mp3`, ... Ipapili sa user, tapos ilagay ang napili sa `pronunciation`. May `--out <folder>` din.
