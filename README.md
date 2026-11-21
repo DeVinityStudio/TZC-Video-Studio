@@ -16,6 +16,7 @@ Gumawa ng explainer video sa pamamagitan ng prompt. Dalawang chibi characters an
 | Laravel o PHP ang system mo | [Laragon](docs/LARAGON.md) |
 | May ChatGPT o Claude chat na alam ang system mo | [Handoff prompt](docs/HANDOFF-PROMPT.md) |
 | Handa nang gumawa ng video | [Gabay](docs/GUIDE.md) |
+| Gusto mong makatipid sa AI usage | [💡 Makatipid sa AI usage](docs/GUIDE.md#-makatipid-sa-ai-usage) |
 
 ## Quick start
 

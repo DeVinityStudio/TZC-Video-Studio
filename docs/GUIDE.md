@@ -66,6 +66,39 @@ Libre ang SVG drawings. May AI images din (may bayad), pero para sa totoong nego
 
 Libre o mahina ang AI model mo (hal. hindi nito nakikita ang screenshots)? Sabihin: *"Gamitin ang lite mode."* Detalye sa [AI-AGENTS.md](AI-AGENTS.md#-lite-mode).
 
+## 💡 Makatipid sa AI usage
+
+Ang AI agent ay para sa **paggawa at pag-aayos ng script**. Ang final na video ay isang command lang na kaya mong patakbuhin mismo, kaya **zero AI usage** ito:
+```
+npm run make -- <slug> --final
+```
+Lumalabas ang "Usage" sa PowerShell (kinakain ang `--`)? Gamitin ang direktang command:
+```
+node scripts/make.mjs <slug> --final
+```
+
+**Ang daloy:**
+1. Ipagawa sa AI agent ang script at ang draft (`--draft`, libreng boses).
+2. Panoorin ang draft at sabihin sa AI ang dapat ayusin. Ulitin hanggang okay na.
+3. Ikaw mismo ang magpatakbo ng `--final` (ang command sa itaas).
+4. Buksan ang `out/<slug>.mp4`.
+
+**Iba pang command na kaya mo nang walang AI:**
+
+| Gusto mo | Command | Direktang command |
+|---|---|---|
+| Tingnan ang ilang frame | `npm run still -- <slug> auto` | `node scripts/still.mjs <slug> auto` |
+| Mabilis na preview | `npm run render -- <slug> --preview` | `node scripts/render.mjs <slug> --preview` |
+| I-check ang script | `npm run validate -- <slug>` | `node scripts/validate_script.mjs <slug>` |
+| Pakinggan ang bigkas | `npm run pronounce -- "E-LIKAS"` | `node scripts/py.mjs scripts/pronounce.py "E-LIKAS"` |
+
+**Mga tip:**
+- Kumpletuhin ang `brief.md`. Mas kaunti ang tanong ng AI, mas kaunti ang usage.
+- Gamitin ang AI sa mahihirap na bahagi: pagsulat ng script, auto-demo, at pag-check ng stills. Ang pagpapatakbo ng commands ay kaya mo na.
+- Isang mensahe na may lahat ng ayos ("Palitan ang linya 3, paikliin ang scene 5, ayusin ang highlight sa scene 7") ay mas tipid kaysa tatlong magkakahiwalay na mensahe.
+
+**ElevenLabs credits:** sa `--final` lang ito nagagastos (libre ang `--draft`). Naka-cache ang audio, kaya ang binagong linya lang ang muling ginagawa. Huwag gumamit ng `--force` maliban kung kailangan, dahil uulitin nito ang lahat ng linya (at gagastos ulit).
+
 ## Style ng video (Style 2.0)
 
 Ang default: maliwanag na background, maiikling captions na lumalabas habang binibigkas, maikling title sa itaas na nagbabago, at mga character na kumikilos. Sabihin lang sa AI agent kung iba ang gusto mo, o ilagay sa `script.json`.

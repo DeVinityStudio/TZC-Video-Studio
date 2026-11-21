@@ -62,6 +62,13 @@ npm run make -- <slug> --final                # final → out/<slug>.mp4
 - Kapag offline o blocked ang TTS: `--provider silent` para ma-check ang visuals.
 - Detalye ng providers at bigkas: **voice-over** skill.
 
+**Makatipid sa AI usage (rule):** pagkatapos ma-approve ng user ang draft, sabihin sa kanila na kaya nilang patakbuhin mismo ang final (zero AI usage), at ibigay ang eksaktong command:
+```
+npm run make -- <slug> --final
+node scripts/make.mjs <slug> --final      # kapag kinakain ng PowerShell ang "--"
+```
+Lalabas ito sa `out/<slug>.mp4`. **Patakbuhin lang ng agent ang final kung hihilingin ng user.** Paliwanag para sa user: `docs/GUIDE.md`, "Makatipid sa AI usage".
+
 ## 6. Quality check (huwag laktawan)
 Mag-render ng 3–5 stills sa iba't ibang bahagi at TINGNAN:
 ```bash

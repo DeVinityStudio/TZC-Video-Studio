@@ -14,6 +14,56 @@ Hindi lang Claude Code ang puwedeng gumawa ng video dito. Puwede rin ang **Codex
 
 ---
 
+## Kotse at gasolina: paano gumagana ang AI agent
+
+Para sa hindi programmer, isipin ito bilang **kotse at gasolina**:
+- **Ang tool ang kotse:** Claude Code, Codex, OpenCode, Cline, Kilo Code, at iba pa. Ito ang nagbabasa ng files, nagpapatakbo ng commands, at sumusunod sa `AGENTS.md`.
+- **Ang model ang utak o gasolina:** Claude, GPT, DeepSeek, Gemini, at iba pa. Ito ang nag-iisip at sumusulat ng script.
+- Libre ang open-source na tool (OpenCode, Cline, Kilo Code), pero ang utak ay puwedeng:
+  - **libre pero limitado** (free models, daily o weekly limit),
+  - **bayad** (subscription gaya ng Claude Pro o ChatGPT Plus, o API key na bayad kada gamit), o
+  - **local** (tumatakbo sa sarili mong PC; kailangan ng malakas na laptop).
+
+**Mga uri ng tool:**
+
+| Uri | Mga halimbawa | Paano gamitin |
+|---|---|---|
+| VS Code extension na may login | Claude Code, Codex | I-install sa VS Code, mag-login gamit ang account mo |
+| Open-source na VS Code extension | Cline, Kilo Code | I-install sa VS Code, pumili ng model (libre o sariling API key) |
+| CLI sa terminal | OpenCode, Codex CLI, Antigravity CLI, Freebuff | I-type ang pangalan sa terminal ng studio folder |
+
+### AI agent vs. boses: magkahiwalay sila
+Ang AI agent ang sumusulat ng script. Ang **boses** ay gawa ng `npm run voice` o `npm run make`, hindi ng AI agent. Kaya gagana ang ElevenLabs kahit libreng AI o walang AI, basta nasa `.env` ang `ELEVENLABS_API_KEY`.
+
+| AI agent (sumusulat ng script) | Boses (gawa ng `npm run make`) | Gumagana? |
+|---|---|---|
+| Claude Code o Codex (bayad o Free) | Libreng Edge multilingual | ✅ |
+| Claude Code o Codex | ElevenLabs (sariling key) | ✅ |
+| Libreng AI (OpenCode, Kilo Auto Free, Freebuff) | Libreng Edge multilingual | ✅ |
+| Libreng AI | ElevenLabs (sariling key) | ✅ |
+| Walang AI ([MANUAL.md](MANUAL.md)) | Libreng Edge multilingual o ElevenLabs | ✅ |
+
+### Libre vs. may bayad na AI
+
+| | Libreng AI (free models) | May bayad (Claude Pro/Max, ChatGPT Plus, API key) |
+|---|---|---|
+| Kalidad ng script | Okay sa simpleng video; mas madalas magkamali sa Taglish at sa schema | Mas natural ang Taglish, mas kaunting ayos |
+| Vision (nakakakita ng screenshots) | Madalas wala o hindi sigurado → [Lite mode](#-lite-mode) | Kadalasang meron (Claude, GPT) |
+| Auto-demo (pagpapatakbo ng system mo) | Mahirap; mas mabuting ikaw ang mag-screenshot | Kaya, may automatic na highlights |
+| Malalaking gawain (maraming eksena, maraming file) | Madalas maputol o malito; hatiin sa maliliit na hakbang | Kaya nang tuloy-tuloy |
+| Limit | Mababa at pabago-bago (kada araw o linggo) | Mas mataas; may limit pa rin ang subscription |
+| Bilis | Puwedeng mabagal kapag maraming gumagamit | Kadalasang mas mabilis |
+
+Para makatipid kahit anong AI ang gamit mo: [💡 Makatipid sa AI usage](GUIDE.md#-makatipid-sa-ai-usage).
+
+### ElevenLabs plans
+Ayon sa [ElevenLabs pricing page](https://elevenlabs.io/pricing) (na-check 2026-11-20):
+- **Free:** may limitadong credits kada buwan (10k), pero walang "Commercial License". Pang-personal at pag-aaral lang.
+- **Starter pataas:** kasama na ang Commercial License. Ito ang kailangan para sa bayad na proyekto o ad ng kliyente.
+- Pabago-bago ang presyo at promos, kaya i-check ang pricing page bago bumili.
+
+---
+
 ## Table ng mga AI agent
 
 Vision = nakakakita ba ng images (screenshots). Kapag wala o hindi sigurado, gamitin ang [Lite mode](#-lite-mode).
@@ -104,6 +154,8 @@ Gamitin ang **Codex**. Kasama ito sa lahat ng ChatGPT plan, pati Free (limitado 
 > Kapag humingi ng permiso ang agent (magpatakbo ng command, gumamit ng internet para sa boses), basahin muna, tapos payagan.
 
 ### 3. Walang subscription
+Tip: ipagawa sa AI ang script at draft, tapos ikaw mismo ang magpatakbo ng final para makatipid ([💡 Makatipid sa AI usage](GUIDE.md#-makatipid-sa-ai-usage)).
+
 **Pinakamalakas na libreng option na na-verify ko: Codex gamit ang libreng ChatGPT account.** Pareho ito ng #2, at may vision at kusang binabasa ang skills. Ang kapalit: **limitado ang usage ng Free plan** (hindi nakasulat ang eksaktong limit). Kapag naubos, maghintay o lumipat sa option B.
 
 **A. Codex (libreng ChatGPT account):** sundin ang mga hakbang sa #2. Gumawa ng libreng account sa [chatgpt.com](https://chatgpt.com) kung wala pa. Para makatipid sa limit: maikling video muna (30–60s), at ibigay agad ang lahat ng detalye sa unang prompt.
