@@ -14,14 +14,14 @@
     "TZC": "ti-zi-si",
     "AI": "ey-ay",
     "npm": "en-pi-em",
-    "VS Code": "vi-es code",
     "brief.md": "brif dot em-di",
     "docs/HANDOFF-PROMPT.md": "docs, handoff prompt dot em-di",
     "accounts.local.md": "accounts dot local dot em-di",
     "AGENTS.md": "agents dot em-di",
     "docs/AI-AGENTS.md": "docs, ey-ay agents dot em-di",
     "docs/MANUAL.md": "docs, manual dot em-di",
-    "script.json": "script dot jey-son"
+    "script.json": "script dot jey-son",
+    "aking-video": "aking bid-i-o"
   },
   "scenes": [
     {
@@ -30,13 +30,14 @@
         "type": "title",
         "emoji": "🎬",
         "title": "Brief at Handoff",
-        "subtitle": "Kasunod ng setup • May AI man o wala"
+        "subtitle": "Kasunod ng Tutorial #1 • May AI man o wala"
       },
       "lines": [
         {
           "who": "isko",
-          "text": "Kuya Kodi, tapos na ang *setup*! Paano ko ipapaliwanag ang gusto kong video?",
-          "emotion": "thinking"
+          "text": "Kuya Kodi, nagawa ko na ang *aking-video* sa *Tutorial #1*! Paano ko ipapaliwanag ang gusto kong video?",
+          "emotion": "thinking",
+          "say": "Kuya Kodi, nagawa ko na ang aking bid-i-o sa unang tutorial! Paano ko ipapaliwanag ang gusto kong bid-i-o?"
         },
         {
           "who": "kodi",
@@ -82,7 +83,7 @@
       "visual": {
         "type": "code",
         "filename": "Terminal — sa studio folder",
-        "code": "npm run new-project -- <slug>\n\n# Halimbawa: palitan ang <slug>\nnpm run new-project -- unang-video\n\n# Kung Usage ang lumabas kahit tama ang command:\nnode scripts/new_project.mjs unang-video",
+        "code": "npm run new-project -- <slug>\n\n# Halimbawa: palitan ang <slug>\nnpm run new-project -- aking-video\n\n# Kung Usage ang lumabas kahit tama ang command:\nnode scripts/new_project.mjs aking-video",
         "highlightLines": [
           4,
           7
@@ -91,7 +92,7 @@
       "lines": [
         {
           "who": "kodi",
-          "text": "Sa studio folder, buksan ang *Terminal → New Terminal* sa *VS Code*. Patakbuhin ang command sa screen."
+          "text": "Wala ka pang project? Sa studio folder, buksan ang *Terminal → New Terminal* sa *VS Code*. Patakbuhin ang command sa screen."
         },
         {
           "who": "isko",
@@ -100,7 +101,7 @@
         },
         {
           "who": "kodi",
-          "text": "Pangalan ng project, gaya ng *unang-video*. Maliliit na letra, numero, at gitling; huwag isama ang angle brackets."
+          "text": "Pangalan ng project, gaya ng *aking-video*. Maliliit na letra, numero, at gitling; huwag isama ang angle brackets."
         },
         {
           "who": "isko",
@@ -127,7 +128,10 @@
           "docs/MANUAL.md",
           "docs/AI-AGENTS.md"
         ],
-        "selectedPath": "projects/unang-video/"
+        "selectedPath": "projects/unang-video/",
+        "showAs": {
+          "unang-video": "aking-video"
+        }
       },
       "lines": [
         {
@@ -153,7 +157,10 @@
         "focus": {
           "heading": "A. Tungkol sa video"
         },
-        "fontSize": 26
+        "fontSize": 26,
+        "showAs": {
+          "unang-video": "aking-video"
+        }
       },
       "lines": [
         {
@@ -179,7 +186,10 @@
         "focus": {
           "heading": "B. Tungkol sa system (kung meron)"
         },
-        "fontSize": 26
+        "fontSize": 26,
+        "showAs": {
+          "unang-video": "aking-video"
+        }
       },
       "lines": [
         {
@@ -253,7 +263,10 @@
         "focus": {
           "heading": "D. Features na ipapakita (ayon sa priority, pinakamahalaga muna)"
         },
-        "fontSize": 26
+        "fontSize": 26,
+        "showAs": {
+          "unang-video": "aking-video"
+        }
       },
       "lines": [
         {
@@ -284,7 +297,10 @@
         "focus": {
           "heading": "E. Mga dapat iwasan"
         },
-        "fontSize": 26
+        "fontSize": 26,
+        "showAs": {
+          "unang-video": "aking-video"
+        }
       },
       "lines": [
         {
@@ -376,7 +392,7 @@
         ],
         "message": 0,
         "focus": {
-          "heading": "Brief: unang-video"
+          "heading": "Brief: aking-video"
         },
         "fontSize": 26
       },
@@ -445,7 +461,7 @@
       "visual": {
         "type": "agent-panel",
         "title": "AI agent mo",
-        "prompt": "Basahin mo muna ang AGENTS.md.\nBasahin ang README at code sa <path ng project>.\nPunan ang projects/unang-video/brief.md.\nHuwag manghula; HINDI ALAM kung hindi tiyak.\nHuwag basahin ang secrets o .env.\nHuwag munang patakbuhin o baguhin ang system.",
+        "prompt": "Basahin mo muna ang AGENTS.md.\nBasahin ang README at code sa <path ng project>.\nPunan ang projects/aking-video/brief.md.\nHuwag manghula; HINDI ALAM kung hindi tiyak.\nHuwag basahin ang secrets o .env.\nHuwag munang patakbuhin o baguhin ang system.",
         "fontSize": 30
       },
       "lines": [
@@ -588,14 +604,14 @@
       "visual": {
         "type": "agent-panel",
         "title": "Isahang prompt — hindi pa naipapadala",
-        "prompt": "Basahin mo muna ang AGENTS.md\n\nGawa ng video gamit ang\nprojects/unang-video/brief.md",
+        "prompt": "Basahin mo muna ang AGENTS.md\n\nGawa ng video gamit ang\nprojects/aking-video/brief.md",
         "fontSize": 32
       },
       "lines": [
         {
           "who": "isko",
-          "text": "Tapos: *Gawa ng video gamit ang projects/unang-video/brief.md*.",
-          "say": "Tapos: Gawa ng video gamit ang projects, unang-video, brief dot em-di."
+          "text": "Tapos: *Gawa ng video gamit ang projects/aking-video/brief.md*.",
+          "say": "Tapos: Gawa ng video gamit ang projects, aking-video, brief dot em-di."
         },
         {
           "who": "kodi",

@@ -16,7 +16,7 @@ MGA PATAKARAN:
 
 Ito ang template (brief.md):
 
-# Brief: unang-video
+# Brief: aking-video
 
 <!--
 Paano sagutan:
