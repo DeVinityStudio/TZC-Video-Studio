@@ -19,6 +19,8 @@ Gumamit ng sariling pangalan para hindi magka-conflict sa updates.
 
 ### Sagutan ang brief
 
+🎥 Video: [Tutorial #2: Paano sagutan ang brief (5 min)](https://youtu.be/BQm8zafzyNs)
+
 - Sagutan ang `brief.md`: tungkol sa video, sa system, paano ito patakbuhin, at ang features na ipapakita.
   May halimbawa sa bawat tanong.
 - Mas mabilis: kung may ChatGPT, Claude, o Gemini chat na tumulong gumawa ng system ninyo, ipasagot doon gamit ang [HANDOFF-PROMPT.md](HANDOFF-PROMPT.md).

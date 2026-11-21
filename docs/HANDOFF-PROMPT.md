@@ -3,6 +3,8 @@
 Kung may ChatGPT, Claude, o Gemini chat na tumulong gumawa ng system ninyo, alam na nito ang features, roles, at paano ito patakbuhin.
 Ipasagot dito ang `brief.md` para hindi mo na itype lahat.
 
+🎥 Ipinapakita ito sa [Tutorial #2: Paano sagutan ang brief (5 min)](https://youtu.be/BQm8zafzyNs), sa Option A.
+
 ## Paano gamitin
 
 1. Gumawa muna ng project: `npm run new-project -- <slug>`

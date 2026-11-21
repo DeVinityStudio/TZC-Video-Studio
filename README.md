@@ -6,7 +6,9 @@ Gumawa ng explainer video sa pamamagitan ng prompt.
 Dalawang chibi characters ang nag-uusap sa **Taglish**, may boses, captions, at visuals.
 Bagay sa capstone system demo, tutorial, programming lesson, at business ad.
 
-🎥 [Setup video tutorial (5 min)](https://youtu.be/cCciYtC5tWU)
+🎥 Tutorial #1: [Setup video tutorial (7 min)](https://youtu.be/THPAfkr-uHE)
+
+🎥 Tutorial #2: [Paano sagutan ang brief (5 min)](https://youtu.be/BQm8zafzyNs)
 
 ## Saan ako magsisimula?
 

@@ -2,7 +2,7 @@
 
 > 💡 Tip: Sa VS Code, pindutin ang Ctrl + Shift + V para makita ang file na ito nang maayos (Markdown Preview).
 
-🎥 Mas madali kung papanoorin muna: [setup video tutorial](https://youtu.be/cCciYtC5tWU).
+🎥 Mas madali kung papanoorin muna: [setup video tutorial](https://youtu.be/THPAfkr-uHE).
 Pareho ang laman ng video at ng mga hakbang dito.
 
 > 💻 **Terminal** = Command Prompt, PowerShell, o ang terminal sa VS Code (**Terminal → New Terminal**).
@@ -151,6 +151,8 @@ Buksan ang `out/sample-business-ad-preview.mp4`.
 Dapat may boses at gumagalaw ang characters.
 
 **Tapos na ang setup.** Susunod: [docs/GUIDE.md](docs/GUIDE.md) para gumawa ng unang video.
+
+🎥 Video: [Tutorial #2: Paano sagutan ang brief (5 min)](https://youtu.be/BQm8zafzyNs)
 
 Libre ang default (Edge TTS at SVG characters).
 Para sa Azure (may libreng tier), ElevenLabs, o AI art, tingnan ang [API keys](docs/GUIDE.md#api-keys-optional).
