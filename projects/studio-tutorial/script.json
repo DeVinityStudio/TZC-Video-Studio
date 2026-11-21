@@ -1,191 +1,308 @@
 {
   "title": "Paano gamitin ang TZC Video Studio",
   "format": "horizontal",
+  "preset": "tutorial",
+  "theme": "tzc-light",
+  "captions": {"style": "chunk"},
+  "pacing": "detailed",
+  "series": {"brand": "TZC", "episode": 1, "next": "Paano sagutan ang brief"},
   "cast": {"kodi": "left", "isko": "right"},
-  "pronunciation": {"TZC": "ti-zi-si", "ffmpeg": "ef-ef-em-peg", "npm": "en-pi-em", "Node.js": "Nowd jey-es", ".env": "dot env", "MP4": "em-pi-for", "LTS": "el-ti-es", "TTS": "ti-ti-es", "SETUP.md": "setup dot em-di", "VS Code": "Vi-Es Code", "winget": "win-get"},
+  "pronunciation": {
+    "TZC": "ti-zi-si",
+    "ffmpeg": "ef-ef-em-peg",
+    "npm": "en-pi-em",
+    "Node.js": "nowd jey-es",
+    "nodejs.org": "nowd jey-es dot org",
+    "VS Code": "vi-es kowd",
+    "winget": "win-get",
+    "LTS": "el-ti-es",
+    "AI": "ey-ay",
+    "GitHub": "git-hab",
+    "OneDrive": "wan-drayb",
+    "Codex": "kow-deks",
+    "OpenCode": "owpen-kowd",
+    "Freebuff": "fri-baf",
+    "SETUP.md": "setup dot em-di",
+    "docs/AI-AGENTS.md": "docs, ey-ay agents dot em-di",
+    "docs/MANUAL.md": "docs, manual dot em-di",
+    "docs/GUIDE.md": "docs, gayd dot em-di",
+    "brief.md": "brif dot em-di",
+    "script.json": "script dot jey-son",
+    ".md": "dot em-di",
+    "PowerShell": "pawer-shel",
+    "YouTube": "yu-tyub",
+    "TikTok": "tik-tak",
+    "Anthropic": "an-thro-pik",
+    "Antigravity": "an-ti-gra-bi-ti",
+    "codex": "kow-deks",
+    "explainer": "eks-pley-ner"
+  },
   "scenes": [
     {
-      "visual": {"type": "title", "emoji": "🎬", "title": "TZC Video Studio", "subtitle": "Setup at unang video para sa bagong user"},
+      "title": "Tutorial #1",
+      "visual": {"type": "title", "emoji": "🎬", "title": "TZC Video Studio", "subtitle": "Mula install hanggang unang video"},
       "lines": [
-        {"who": "isko", "text": "Kuya Kodi, pinasa sa'kin ang *TZC Video Studio*. Paano ba 'to gamitin?", "emotion": "confused"},
-        {"who": "kodi", "text": "Tamang-tama! Ituturo ko lahat, mula install hanggang sa una mong video.", "emotion": "happy"}
+        {"who": "isko", "text": "Kuya Kodi, bago lang ako sa *TZC Video Studio*. Saan ako magsisimula?", "emotion": "confused"},
+        {"who": "kodi", "text": "Tara, sabay nating gawin: mula sa pag-install hanggang sa una mong video!", "emotion": "happy"}
       ]
     },
     {
-      "visual": {"type": "image", "src": "assets/sample-vertical-trio.png"},
+      "title": "Ano ito?",
+      "visual": {"type": "image", "src": "assets/style2-horizontal.png", "frame": "window"},
       "lines": [
-        {"who": "kodi", "text": "Mag-prompt ka lang, at si *Claude* ang gagawa ng *system demo*, *business ad*, *tutorial*, o *lesson*, may Taglish na boses pa."}
+        {"who": "kodi", "text": "Gumagawa ito ng *explainer* video gamit ang prompt. Dalawang chibi ang nag-uusap sa Taglish, may boses at captions."},
+        {"who": "isko", "text": "Parang 'tong video natin ngayon!", "emotion": "excited"}
       ]
     },
     {
-      "visual": {"type": "image", "src": "assets/sample-youtube.png"},
+      "title": "Anong klase?",
+      "visual": {"type": "chips", "title": "Mga puwedeng gawin", "chips": ["System demo", "Tutorial", "Programming lesson", "Business ad"]},
       "lines": [
-        {"who": "kodi", "text": "*Vertical* para sa TikTok, o *horizontal* na ganito, para sa YouTube."},
+        {"who": "kodi", "text": "Bagay ito sa *system demo*, *tutorial*, *programming lesson*, at *business ad*."}
+      ]
+    },
+    {
+      "title": "Vertical o horizontal",
+      "visual": {"type": "image", "src": "assets/style2-vertical.png"},
+      "lines": [
+        {"who": "kodi", "text": "*Vertical* para sa TikTok at Reels, o *horizontal* para sa YouTube."},
         {"who": "isko", "text": "Kailangan ko bang marunong mag-code?", "emotion": "thinking"},
-        {"who": "kodi", "text": "Hindi! Prompt lang sa Tagalog. Pero may ilang programs muna tayong i-install.", "emotion": "happy"}
+        {"who": "kodi", "text": "Hindi! Puwede kang gumamit ng *AI agent*, o kahit walang AI. Pero may ilang program muna tayong i-install.", "emotion": "happy"}
       ]
     },
     {
-      "visual": {"type": "steps", "title": "Mga kailangang i-install", "steps": ["Git", "Node.js (LTS)", "Python 3.13 (gamit ang winget)", "ffmpeg", "VS Code + Claude Code"]},
+      "title": "Mga i-install",
+      "visual": {"type": "checklist", "title": "I-install muna", "items": ["Git", "Node.js LTS", "VS Code", "GitHub account"]},
       "lines": [
-        {"who": "kodi", "text": "Lima ang i-install: *Git*, *Node.js*, *Python*, *ffmpeg*, at *VS Code* na may *Claude Code* extension."}
+        {"who": "kodi", "text": "Apat muna: *Git*, *Node.js*, *VS Code*, at *GitHub account*. Sa *Git*, *default settings* lang."},
+        {"who": "isko", "text": "Eh 'yung *Python* at *ffmpeg*?", "emotion": "thinking"},
+        {"who": "kodi", "text": "Ang *bootstrap* na ang mag-i-install niyan mamaya, gamit ang *winget*."}
       ]
     },
     {
+      "title": "Node.js LTS",
       "visual": {"type": "screenshot", "src": "assets/01-nodejs-lts.png", "frame": "none", "zoom": 1.6},
       "lines": [
-        {"who": "kodi", "text": "Sa *nodejs.org*, i-click ang *Get Node.js*.", "say": "Sa nowd jey-es dot org, i-click ang Get Nowd jey-es.", "highlight": {"x": 0.078, "y": 0.49, "w": 0.261, "h": 0.049}, "click": true},
-        {"who": "kodi", "text": "Siguraduhing *LTS* ang version. 'Yan ang stable, kaya mas kaunti ang problema.", "highlight": {"x": 0.022, "y": 0.871, "w": 0.099, "h": 0.031, "label": "Latest LTS"}}
+        {"who": "kodi", "text": "Sa *nodejs.org*, i-click ang *Get Node.js*.", "highlight": {"x": 0.078, "y": 0.49, "w": 0.261, "h": 0.049}, "click": true},
+        {"who": "kodi", "text": "Siguraduhing *LTS* ang version.", "highlight": {"x": 0.022, "y": 0.871, "w": 0.099, "h": 0.031, "label": "Latest LTS"}},
+        {"who": "kodi", "text": "Pagkatapos mag-install, isara at buksan ulit ang *VS Code*, para makita nito ang mga bagong install."}
       ]
     },
     {
-      "visual": {"type": "code", "filename": "Terminal", "code": "# Python 3.13: i-type sa terminal\nwinget install -e --id Python.Python.3.13"},
+      "title": "GitHub invite",
+      "visual": {"type": "steps", "title": "Tanggapin ang invite", "steps": ["Ibigay ang GitHub username", "Email: View invitation", "Accept invitation"]},
       "lines": [
-        {"who": "kodi", "text": "Para sa *Python*, gamitin ang command na 'to sa terminal. Walang *Add to PATH* ang bagong installer sa website.", "emotion": "thinking"}
+        {"who": "isko", "text": "Gets! Paano ko naman makukuha ang studio?", "step": 0},
+        {"who": "kodi", "text": "*Private* ang repo, kaya ibigay muna ang *GitHub username* mo sa may-ari.", "step": 0},
+        {"who": "kodi", "text": "Sa email galing GitHub, i-click ang *View invitation*, tapos *Accept invitation*.", "step": 2},
+        {"who": "isko", "text": "Paano kung walang dumating na email?", "emotion": "thinking", "step": 2},
+        {"who": "kodi", "text": "Nasa *SETUP.md* ang link ng *invitations* page. Mag-e-expire ang invite pagkalipas ng pitong araw.", "step": 2}
       ]
     },
     {
-      "visual": {"type": "screenshot", "src": "assets/10-app-execution-aliases.png", "frame": "window", "zoom": 1.3},
+      "title": "Huwag sa OneDrive",
+      "visual": {"type": "strike", "title": "Saan ilalagay?", "from": "Documents o Desktop na naka-OneDrive", "to": "C:\\Users\\<pangalan mo>\\", "cue": "mabuti"},
       "lines": [
-        {"who": "kodi", "text": "Pagkatapos, sa *Windows Settings*, buksan ang *App execution aliases*.", "highlight": {"x": 0.012, "y": 0.027, "w": 0.7, "h": 0.062}},
-        {"who": "kodi", "text": "Para hindi ang *Microsoft Store* na Python ang tumakbo. I-off ang *python.exe*,", "say": "Para hindi ang Microsoft Store na Python ang tumakbo. I-off ang python,", "highlight": {"x": 0.016, "y": 0.716, "w": 0.968, "h": 0.126, "cursor": [0.951, 0.778]}, "click": true},
-        {"who": "kodi", "text": "at pati ang *python3.exe*.", "say": "at pati ang python3.", "highlight": {"x": 0.016, "y": 0.852, "w": 0.968, "h": 0.126, "cursor": [0.951, 0.914]}, "click": true}
+        {"who": "kodi", "text": "Paalala: huwag i-clone sa folder na nasa *OneDrive*. Pinababagal nito ang install at *renders*.", "emotion": "thinking"},
+        {"who": "kodi", "text": "Mas mabuti sa user folder mo sa *C drive*."}
       ]
     },
     {
-      "visual": {"type": "code", "filename": "Terminal", "code": "# Isara at buksan ulit ang VS Code, tapos:\npython --version\nPython 3.13.17", "highlightLines": [3]},
-      "lines": [
-        {"who": "kodi", "text": "Isara at buksan ulit ang *VS Code*, tapos i-type ang *python --version*. Kapag may version na lumabas, ayos na!", "say": "Isara at buksan ulit ang Vi-Es Code, tapos i-type ang python dash dash version. Kapag may version na lumabas, ayos na!"}
-      ]
-    },
-    {
-      "visual": {"type": "code", "filename": "Terminal", "code": "# ffmpeg: i-type sa terminal\nwinget install Gyan.FFmpeg"},
-      "lines": [
-        {"who": "kodi", "text": "Para sa *ffmpeg*, ganoon din: i-type lang ang command na 'to sa terminal."}
-      ]
-    },
-    {
-      "visual": {"type": "screenshot", "src": "assets/03-vscode-claude-extension.png", "frame": "window", "zoom": 1.6},
-      "lines": [
-        {"who": "kodi", "text": "Sa *VS Code*, buksan ang *Extensions* at i-search ang *Claude Code*.", "highlight": {"x": 0.084, "y": 0.077, "w": 0.5, "h": 0.023}, "click": true},
-        {"who": "kodi", "text": "Piliin ang nasa pinakataas: *Claude Code for VS Code* ng *Anthropic*, na may blue check.", "highlight": {"x": 0.088, "y": 0.117, "w": 0.55, "h": 0.068, "label": "Official: Anthropic"}},
-        {"who": "kodi", "text": "Kaya siguraduhing official ng *Anthropic* ang pipiliin, tapos i-click ang *Install*.", "highlight": {"x": 0.827, "y": 0.164, "w": 0.068, "h": 0.019}, "click": true},
-        {"who": "kodi", "text": "Kailangan din ng sariling *Claude account* na *Pro* o *Max*. Huwag makihiram."},
-        {"who": "isko", "text": "Installed na lahat! Paano ko makukuha ang studio?", "emotion": "excited"}
-      ]
-    },
-    {
-      "visual": {"type": "steps", "title": "Pagtanggap ng GitHub invite", "steps": ["Ibigay ang GitHub username sa may-ari", "Sa email ng GitHub: View invitation", "I-click ang Accept invitation"]},
-      "lines": [
-        {"who": "kodi", "text": "*Private* ang repo, kaya ibigay muna ang *GitHub username* mo sa may-ari para ma-invite ka.", "step": 0},
-        {"who": "kodi", "text": "May darating na email galing GitHub. I-click ang *View invitation*.", "step": 1},
-        {"who": "kodi", "text": "I-click ang *Accept invitation*. Mag-e-expire ito pagkalipas ng pitong araw.", "step": 2}
-      ]
-    },
-    {
-      "visual": {"type": "title", "emoji": "⚠️", "title": "Huwag sa OneDrive", "subtitle": "Mas mabuti: C:\\Users\\<pangalan mo>\\"},
-      "lines": [
-        {"who": "kodi", "text": "Paalala: huwag i-clone sa folder na naka-*OneDrive*. Ilagay sa user folder mo sa *C drive*.", "emotion": "thinking"}
-      ]
-    },
-    {
+      "title": "Git: Clone",
       "visual": {"type": "screenshot", "src": "assets/05-vscode-git-clone.png", "frame": "window", "zoom": 1.5},
       "lines": [
-        {"who": "kodi", "text": "Sa *VS Code*, pindutin ang *Ctrl+Shift+P*, i-type ang *Git: Clone*, at i-paste ang URL ng repo.", "say": "Sa Vi-Es Code, pindutin ang Control Shift P, i-type ang Git Clone, at i-paste ang URL ng repo.", "highlight": {"x": 0.383, "y": 0.081, "w": 0.474, "h": 0.039}, "click": true},
-        {"who": "kodi", "text": "Pumili ng folder, mag-sign in sa GitHub, tapos i-click ang *Open*."}
+        {"who": "kodi", "text": "Sa *VS Code*, pindutin ang *Ctrl+Shift+P*, at i-type ang *Git: Clone*.", "say": "Sa vi-es kowd, pindutin ang Control Shift P, at i-type ang Git Clone.", "highlight": {"x": 0.383, "y": 0.081, "w": 0.474, "h": 0.039}, "click": true},
+        {"who": "kodi", "text": "I-paste ang URL ng repo, pumili ng folder, tapos i-click ang *Open*."}
       ]
     },
     {
-      "visual": {"type": "code", "filename": "Terminal", "code": "node scripts/bootstrap.mjs\n\n  ✅ Node.js 22.19.0\n  ✅ git version 2.51.0\n  ✅ Python 3.13.17\n  ✅ ffmpeg\n  ✅ npm packages\n  ✅ Playwright Chromium (auto-demo)\n\n🎉 Kumpleto na!", "highlightLines": [1, 10]},
+      "title": "Unang setup",
+      "visual": {"type": "terminal", "title": "Terminal sa VS Code", "lines": [
+        {"cmd": "node scripts/bootstrap.mjs", "highlight": "bootstrap"},
+        {"out": "  Kulang ang Python 3.13. I-install ko ba gamit ang winget? (y/N) y"},
+        {"out": "━━━ Buod ━━━"},
+        {"out": "  ✅ Python 3.13   ✅ ffmpeg   ✅ npm packages"},
+        {"out": "🎉 Kumpleto na! Subukan ang sample video:"}
+      ]},
       "lines": [
-        {"who": "kodi", "text": "Sa *Terminal* ng VS Code, i-type ang *node scripts/bootstrap.mjs*.", "say": "Sa Terminal ng Vi-Es Code, i-type ang command na node, scripts, bootstrap."},
-        {"who": "isko", "text": "Paano kung may kulang pa?", "emotion": "confused"},
-        {"who": "kodi", "text": "Sasabihin nito kung ano ang kulang. I-install, i-restart ang *VS Code*, at ulitin."}
+        {"who": "kodi", "text": "Ngayon, buksan ang *Terminal* sa *VS Code*, at patakbuhin ang *bootstrap* command na nasa screen."},
+        {"who": "kodi", "text": "Kapag may kulang na program, itatanong nito kung i-install gamit ang *winget*. I-type ang *y*, tapos *Enter*.", "say": "Kapag may kulang na program, itatanong nito kung i-install gamit ang win-get. I-type ang way, tapos Enter."},
+        {"who": "isko", "text": "Gaano katagal 'yan?", "emotion": "thinking"},
+        {"who": "kodi", "text": "Mga lima hanggang sampung minuto, at kailangan ng internet. Ligtas itong ulitin."},
+        {"who": "kodi", "text": "Kapag sinabi nitong isara at buksan ulit ang *VS Code*, gawin iyon, tapos patakbuhin ulit ang *bootstrap*."}
       ]
     },
     {
-      "visual": {"type": "screenshot", "src": "assets/07-vscode-sources-folder.png", "frame": "window", "zoom": 1.5},
+      "title": "I-check at subukan",
+      "visual": {"type": "terminal", "title": "Terminal sa VS Code", "lines": [
+        {"cmd": "npm run check", "highlight": "check", "cue": "check"},
+        {"out": "  ✅ Node.js   ✅ Python   ✅ ffmpeg   ✅ npm packages"},
+        {"cmd": "npm run make -- sample-business-ad --preview", "highlight": "sample-business-ad", "cue": "sample"},
+        {"out": "  → out/sample-business-ad-preview.mp4"}
+      ]},
       "lines": [
-        {"who": "kodi", "text": "O kaya, ipagawa kay *Claude*. Buksan ang *SETUP.md* at kopyahin ang *setup prompt*.", "highlight": {"x": 0.085, "y": 0.814, "w": 0.35, "h": 0.021, "label": "SETUP.md"}, "click": true}
+        {"who": "kodi", "text": "Pagkatapos, patakbuhin ang *npm run check*, para i-check kung kumpleto ang lahat."},
+        {"who": "kodi", "text": "Para ma-test, gawin ang *sample* video. Dapat may boses at gumagalaw ang characters.", "emotion": "happy"},
+        {"who": "isko", "text": "Puwede bang ang AI na lang ang gumawa ng setup?", "emotion": "thinking"}
       ]
     },
     {
-      "visual": {"type": "screenshot", "src": "assets/06-claude-code-setup-prompt.png", "frame": "window", "zoom": 1.5},
+      "title": "Ipagawa sa AI",
+      "visual": {"type": "agent-panel", "title": "AI agent mo", "prompt": "Bagong clone ko ang studio na ito.\nBasahin ang AGENTS.md (o CLAUDE.md) at SETUP.md, tapos patakbuhin ang `node scripts/bootstrap.mjs`.\nKung may kulang na program, sabihin sa akin kung paano i-install at hintayin ako.\nPagkatapos, gawin ang `npm run make -- sample-business-ad --preview` at sabihin kung may boses at maayos ang video."},
       "lines": [
-        {"who": "kodi", "text": "I-paste ito sa *Claude Code* panel,", "highlight": {"x": 0.148, "y": 0.751, "w": 0.707, "h": 0.229}},
-        {"who": "kodi", "text": "tapos i-send. Kapag humingi ng permiso, basahin muna bago i-click ang *Yes*.", "highlight": {"x": 0.822, "y": 0.935, "w": 0.028, "h": 0.036}, "click": true}
+        {"who": "kodi", "text": "Oo! Buksan ang *AI agent* mo sa studio folder, at i-paste ang *setup prompt* mula sa *SETUP.md*."},
+        {"who": "kodi", "text": "Hihingi ito ng permiso bago magpatakbo ng commands. Basahin muna, tapos i-click ang *Allow*."}
       ]
     },
     {
-      "visual": {"type": "code", "filename": "Terminal", "code": "npm run make -- sample-business-ad --preview\n\n# lalabas sa: out/sample-business-ad-preview.mp4"},
+      "title": "Pumili ng AI",
+      "visual": {"type": "timeline", "title": "Aling AI ang gagamitin?", "nodes": [
+        {"label": "May Claude Pro o Max", "text": "Claude Code", "cue": "Claude"},
+        {"label": "May ChatGPT (kahit Free)", "text": "Codex", "cue": "ChatGPT"},
+        {"label": "Walang subscription", "text": "Codex Free, Antigravity, OpenCode o Freebuff", "cue": "subscription"},
+        {"label": "Walang AI", "text": "docs/MANUAL.md", "cue": "mano-manong"}
+      ]},
       "lines": [
-        {"who": "kodi", "text": "Para ma-test, patakbuhin ang sample na 'to. Kapag may boses at gumagalaw ang chibi, ayos na!", "emotion": "happy"}
+        {"who": "isko", "text": "Teka, aling AI ang gagamitin ko?", "emotion": "thinking"},
+        {"who": "kodi", "text": "Depende sa meron ka. May *Claude Pro* o *Max*? Gamitin ang *Claude Code*."},
+        {"who": "kodi", "text": "May *ChatGPT*, kahit *Free*? Gamitin ang *Codex*."},
+        {"who": "isko", "text": "Paano kung wala akong subscription?", "emotion": "thinking"},
+        {"who": "kodi", "text": "Puwede ang *Codex* sa libreng account, *Antigravity*, o *OpenCode* at *Freebuff*."},
+        {"who": "kodi", "text": "At kung walang AI, may gabay para sa mano-manong paggawa: *docs/MANUAL.md*."}
       ]
     },
     {
-      "visual": {"type": "screenshot", "src": "assets/07-vscode-sources-folder.png", "frame": "window", "zoom": 1.5},
+      "title": "Claude Code",
+      "visual": {"type": "screenshot", "src": "assets/03-vscode-claude-extension.png", "frame": "window", "zoom": 1.6},
       "lines": [
-        {"who": "isko", "text": "Paano naman ako gagawa ng sarili kong video?", "emotion": "excited"},
-        {"who": "kodi", "text": "Para sa *system demo*, kopyahin ang folder ng system ninyo sa *sources*. Si Claude na ang magpapatakbo at magre-record.", "highlight": {"x": 0.085, "y": 0.492, "w": 0.35, "h": 0.021, "label": "sources"}, "click": true}
+        {"who": "kodi", "text": "Sa *Claude Code*, i-search ito sa *Extensions*, at piliin ang official ng *Anthropic* na may *blue check*.", "highlight": {"x": 0.088, "y": 0.117, "w": 0.55, "h": 0.068, "label": "Official: Anthropic"}}
       ]
     },
     {
-      "visual": {"type": "screenshot", "src": "assets/08-claude-code-video-prompt.png", "frame": "window", "zoom": 1.4},
+      "title": "Libre o mahina?",
+      "visual": {"type": "editor", "file": "docs/AI-AGENTS.md", "paths": ["docs/AI-AGENTS.md"], "focus": {"heading": "Ano ang gagamitin ko? (rekomendasyon)"}, "fontSize": 26},
       "lines": [
-        {"who": "kodi", "text": "Tapos mag-prompt sa *Claude Code*: anong video, para kanino, gaano kahaba, *vertical* o *horizontal*.", "highlight": {"x": 0.155, "y": 0.859, "w": 0.674, "h": 0.119}}
+        {"who": "kodi", "text": "Sa *Codex*, *Antigravity*, at *OpenCode*, i-type lang ang command nito sa terminal ng studio folder, gaya ng *codex*."},
+        {"who": "isko", "text": "Paano kung libre at mahina ang model?", "emotion": "thinking"},
+        {"who": "kodi", "text": "Sabihin lang: gamitin ang *lite mode*. Mas simple ang visuals, pero gumagana pa rin ang video.", "focus": {"heading": "🪶 Lite mode"}},
+        {"who": "kodi", "text": "Pabago-bago ang libreng limits, kaya i-check muna ang *docs/AI-AGENTS.md* bago pumili.", "focus": {"lines": [6, 6]}}
       ]
     },
     {
-      "visual": {"type": "steps", "title": "Halimbawang prompts", "steps": ["System demo: \"Gawa tayo ng demo video ng capstone namin (nasa sources/...)\"", "Business ad: \"30-second TikTok ad para sa milk tea shop ko\"", "Lesson: \"Lesson tungkol sa for loop sa Python, para sa beginners\""]},
+      "title": "Unang video",
+      "visual": {"type": "terminal", "title": "Terminal sa VS Code", "lines": [
+        {"cmd": "npm run new-project -- aking-video", "highlight": "aking-video"},
+        {"out": "✅ Ginawa ang projects/aking-video/"},
+        {"out": "   ├─ brief.md            ← sagutan ito"},
+        {"out": "   ├─ accounts.local.md   ← test accounts kada role"},
+        {"out": "   ├─ assets/             ← logo, screenshots, recordings"},
+        {"out": "   └─ references/"}
+      ]},
       "lines": [
-        {"who": "kodi", "text": "Halimbawa: gawa tayo ng demo video ng capstone namin, para sa defense.", "step": 0},
-        {"who": "kodi", "text": "O kaya: 30-second na TikTok ad para sa milk tea shop ko.", "say": "O kaya: thirty-second na TikTok ad para sa milk tea shop ko.", "step": 1},
-        {"who": "isko", "text": "At *lesson*, tulad ng *for loop* sa Python?", "emotion": "thinking", "step": 2},
-        {"who": "kodi", "text": "Oo! Magtatanong si Claude ng kulang, at ipapakita muna ang *script* bago ituloy.", "emotion": "happy", "step": 2}
+        {"who": "isko", "text": "Ready na ang AI! Paano ako gagawa ng sarili kong video?", "emotion": "excited"},
+        {"who": "kodi", "text": "Gumawa ng bagong project. Palitan ang *aking-video* ng sarili mong pangalan: maliliit na letra at gitling lang."},
+        {"who": "kodi", "text": "May *brief.md* dito, ang *questionnaire* ng video mo. Sa susunod na tutorial natin 'yan sasagutan."}
       ]
     },
     {
-      "visual": {"type": "screenshot", "src": "assets/09-out-folder-mp4.png", "frame": "window", "zoom": 1.5},
+      "title": "Mag-prompt",
+      "visual": {"type": "agent-panel", "title": "AI agent mo", "prompt": "Gawa ng video gamit ang projects/aking-video/brief.md"},
       "lines": [
-        {"who": "kodi", "text": "Ang tapos na video ay nasa *out* folder, bilang *MP4*. Puwede nang i-upload o i-present.", "highlight": {"x": 0.085, "y": 0.803, "w": 0.43, "h": 0.034, "label": "MP4"}, "click": true}
+        {"who": "kodi", "text": "Kapag tapos na ang brief, sabihin sa *AI agent* mo: gawa ng video gamit ang brief."},
+        {"who": "kodi", "text": "Ipapakita muna nito ang plano at ang *script*. Dito ka mag-request ng pagbabago."}
       ]
     },
     {
-      "visual": {"type": "image", "src": "assets/characters-lineup.png"},
+      "title": "Draft muna",
+      "visual": {"type": "terminal", "title": "Terminal sa VS Code", "lines": [
+        {"cmd": "npm run make -- aking-video --draft --preview", "highlight": "--draft"},
+        {"out": "  → out/aking-video-preview.mp4"}
+      ]},
       "lines": [
-        {"who": "kodi", "text": "Tatlo ang ready na characters, at puwedeng gumawa ng bago. I-describe lang kay Claude."},
-        {"who": "isko", "text": "Kasama pala ako! Eh 'yung boses?", "emotion": "happy"}
+        {"who": "kodi", "text": "Una ang *draft*: mabilis at libre ang boses, pang-check ng script at visuals."},
+        {"who": "isko", "text": "Panonoorin ko, tapos sasabihin sa AI ang dapat ayusin?", "emotion": "thinking"},
+        {"who": "kodi", "text": "Tama! Ulitin hanggang okay na.", "emotion": "happy"}
       ]
     },
     {
-      "visual": {"type": "steps", "title": "Boses", "steps": ["Edge TTS: libre (default)", "Google TTS: libre (backup)", "ElevenLabs: bayad, sariling API key sa .env"]},
+      "title": "Makatipid sa AI",
+      "visual": {"type": "editor", "file": "docs/GUIDE.md", "paths": ["docs/GUIDE.md"], "focus": {"heading": "💡 Makatipid sa AI usage"}, "fontSize": 26},
       "lines": [
-        {"who": "kodi", "text": "Libre ang default na *Edge TTS*, at maganda na ang Tagalog. Kailangan lang ng internet.", "step": 0},
-        {"who": "kodi", "text": "Para sa *ElevenLabs*, sariling *API key* sa *.env*. Huwag i-share, parang password 'yan.", "step": 2},
-        {"who": "isko", "text": "Eh 'yung *cloned voice* ng iba?", "emotion": "thinking", "step": 2},
-        {"who": "kodi", "text": "Hindi gagana sa account mo, at kailangan ng permiso. Sariling voice o Edge lang.", "step": 2}
+        {"who": "kodi", "text": "Ito ang tip para makatipid: ang *final* ay isang command lang na kaya mong patakbuhin mismo."},
+        {"who": "isko", "text": "Kaya *zero AI usage* 'yon?", "emotion": "excited"},
+        {"who": "kodi", "text": "Oo! Ang AI ay para sa paggawa at pag-aayos ng script.", "emotion": "happy"}
       ]
     },
     {
-      "visual": {"type": "code", "filename": "Terminal", "code": "Python was not found; run without arguments to install\nfrom the Microsoft Store, or disable this shortcut from\nSettings > Apps > Advanced app settings >\nApp execution aliases."},
+      "title": "Ikaw ang mag-final",
+      "visual": {"type": "terminal", "title": "Terminal sa VS Code", "lines": [
+        {"cmd": "npm run make -- aking-video --final", "highlight": "--final"},
+        {"out": "  → out/aking-video.mp4"}
+      ]},
       "lines": [
-        {"who": "isko", "text": "Huli na, Kuya: ano ang mga karaniwang problema?", "emotion": "thinking"},
-        {"who": "kodi", "text": "Kapag lumabas ang *Python was not found*, i-off ang dalawang *App execution aliases* na ipinakita ko kanina."}
+        {"who": "kodi", "text": "Patakbuhin ang *final* command, tapos buksan ang video sa *out* folder."}
       ]
     },
     {
-      "visual": {"type": "code", "filename": "Terminal", "code": "'ffmpeg' is not recognized as an internal or external command\n\n# Ayos: isara LAHAT ng VS Code windows, tapos buksan ulit"},
+      "title": "Walang AI?",
+      "visual": {"type": "terminal", "title": "Terminal sa VS Code", "lines": [
+        {"cmd": "npm run new-project -- aking-ad --from sample-bakery-ad", "highlight": "sample-bakery-ad", "cue": "sample-bakery-ad"},
+        {"cmd": "npm run validate -- aking-ad", "highlight": "validate", "cue": "validate"}
+      ]},
       "lines": [
-        {"who": "kodi", "text": "Kapag *is not recognized*, i-restart ang *VS Code*. Iba pang error? I-paste lang kay Claude.", "emotion": "happy"}
+        {"who": "isko", "text": "Paano kung wala talaga akong AI?", "emotion": "confused"},
+        {"who": "kodi", "text": "Kopyahin ang sample na pinakamalapit, gaya ng *sample-bakery-ad*, at i-edit ang *script.json*."},
+        {"who": "kodi", "text": "I-check gamit ang *validate*, tapos gawin ang video. Nasa *docs/MANUAL.md* ang limang hakbang."}
       ]
     },
     {
-      "visual": {"type": "steps", "title": "Recap", "steps": ["I-install ang requirements", "Tanggapin ang invite at i-clone", "node scripts/bootstrap.mjs", "Mag-prompt kay Claude", "Kunin ang video sa out/"]},
+      "title": "Tip: PowerShell",
+      "visual": {"type": "terminal", "title": "PowerShell", "lines": [
+        {"cmd": "npm run make -- aking-video --final"},
+        {"out": "Usage: ..."},
+        {"cmd": "node scripts/make.mjs aking-video --final", "highlight": "node scripts/make.mjs", "cue": "direktang"}
+      ]},
       "lines": [
-        {"who": "isko", "text": "Recap ko: i-install, i-clone, at patakbuhin ang *bootstrap*.", "step": 0},
-        {"who": "isko", "text": "Tapos mag-prompt kay Claude, at nasa *out* ang video!", "emotion": "excited", "step": 3},
-        {"who": "kodi", "text": "Perfect! Huwag lang mag-push sa *main*. Para sa ambag, gumawa ng *branch* at *Pull Request*.", "step": 4},
-        {"who": "kodi", "text": "Nasa *SETUP.md* ang lahat ng steps. Kitakits sa una mong video!", "emotion": "happy", "step": 4}
+        {"who": "isko", "text": "Kuya, bakit *Usage* ang lumabas kahit tama ang command?", "emotion": "confused"},
+        {"who": "kodi", "text": "Minsan, kinakain ng *PowerShell* ang dalawang gitling. Gamitin ang direktang command na nasa screen."}
+      ]
+    },
+    {
+      "title": "Tip: Ctrl + Shift + V",
+      "visual": {"type": "editor", "file": "SETUP.md", "paths": ["SETUP.md"], "focus": {"lines": [3, 3]}, "fontSize": 26},
+      "lines": [
+        {"who": "kodi", "text": "Para makita nang maayos ang *.md* files sa *VS Code*, pindutin ang *Ctrl + Shift + V*.", "say": "Para makita nang maayos ang dot em-di files sa vi-es kowd, pindutin ang Control Shift V."}
+      ]
+    },
+    {
+      "title": "Kapag may error",
+      "visual": {"type": "screenshot", "src": "assets/10-app-execution-aliases.png", "frame": "window", "zoom": 1.3},
+      "lines": [
+        {"who": "kodi", "text": "Kapag *Python was not found*, i-off ang *python.exe* at *python3.exe* sa *App execution aliases*.", "say": "Kapag lumabas ang Python was nat fawnd, i-off ang python at python3 sa ap ek-se-kyu-shon ey-li-ya-ses.", "highlight": {"x": 0.016, "y": 0.716, "w": 0.968, "h": 0.262}},
+        {"who": "kodi", "text": "Kapag *is not recognized*, isara ang lahat ng *VS Code* windows at buksan ulit. Iba pang error? I-paste sa *AI agent* mo."}
+      ]
+    },
+    {
+      "title": "Recap",
+      "visual": {"type": "checklist", "title": "Recap", "items": [
+        {"text": "I-install: Git, Node.js, VS Code", "cue": "i-install"},
+        {"text": "Invite at clone", "cue": "invite"},
+        {"text": "Bootstrap at check", "cue": "bootstrap"},
+        {"text": "Pumili ng AI", "cue": "pumili"},
+        {"text": "Draft, tapos final", "cue": "draft"}
+      ]},
+      "lines": [
+        {"who": "isko", "text": "Recap ko: i-install, tanggapin ang invite, at mag-clone."},
+        {"who": "isko", "text": "Tapos *bootstrap* at *check*, pumili ng AI, at *draft* bago *final*!", "emotion": "excited"},
+        {"who": "kodi", "text": "Perfect! Nasa *SETUP.md* at *docs/GUIDE.md* ang lahat ng hakbang.", "emotion": "happy"}
+      ]
+    },
+    {
+      "title": "Susunod",
+      "visual": {"type": "title", "emoji": "📝", "title": "Susunod: Tutorial #2"},
+      "lines": [
+        {"who": "isko", "text": "Ano ang susunod, Kuya?", "emotion": "thinking"},
+        {"who": "kodi", "text": "Sa susunod na tutorial, sasagutan natin ang *brief*. Kitakits!", "emotion": "happy"}
       ]
     }
   ]

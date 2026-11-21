@@ -121,6 +121,11 @@ Mga 5–10 minuto ito at kailangan ng internet. Ligtas itong ulitin.
 
 Kapag sinabi nitong *"Isara at buksan ulit ang VS Code"*, gawin iyon, tapos patakbuhin ulit ang `node scripts/bootstrap.mjs`.
 
+Pagkatapos ng bootstrap, patakbuhin ito para i-check kung kumpleto ang lahat:
+```
+npm run check
+```
+
 <details>
 <summary>O ipagawa sa AI agent mo</summary>
 
