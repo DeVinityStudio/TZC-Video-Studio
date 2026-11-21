@@ -40,7 +40,7 @@ export const RemotionRoot: React.FC = () => (
     durationInFrames={1}
     fps={30}
     width={1920}
-    height={560}
+    height={860}
     defaultProps={{id: 'kodi'} as SheetProps}
     calculateMetadata={calculateSheetMetadata}
   />

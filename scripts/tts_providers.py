@@ -8,7 +8,10 @@ Bawat provider ay gumagawa ng MP3 at nagbabalik ng "raw timing" (o None):
 Ang map_timings() ang nagma-map nito pabalik sa ORIHINAL na caption words (hindi sa respelling).
 
 Providers:
-  edge        Libre, hindi official na API (personal at pag-aaral lang). May word timings.
+  edge-multilingual  DEFAULT na draft. Libre (Edge). Iisang multilingual voice kada character (hal. Andrew, Ava) na
+              hiwalay na nagbabasa ng Tagalog at English na bahagi, kaya English ang tunog ng English words. May word timings.
+  edge-switch Libre (Edge). fil-PH voice sa Tagalog + en-PH voice sa English na bahagi.
+  edge        Libre, hindi official na API (personal at pag-aaral lang). fil-PH voice + respelling. May word timings.
   azure       Official Azure AI Speech (REST), may free tier (F0). Word timings kapag naka-install ang Speech SDK.
   elevenlabs  Bayad, pinaka-natural, puwede ang sariling boses. May word timings. Hindi nire-respell ang text.
   mms         Offline Tagalog (facebook/mms-tts-tgl), optional install, NON-COMMERCIAL license, isang boses.
@@ -31,7 +34,11 @@ from xml.sax.saxutils import escape
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from respell import Respeller  # noqa: E402
 
-PROVIDERS = ("edge", "azure", "elevenlabs", "mms", "gtts", "silent")
+PROVIDERS = ("edge-multilingual", "edge-switch", "edge", "azure", "elevenlabs", "mms", "gtts", "silent")
+SEGMENTED = ("edge-multilingual", "edge-switch")  # binabasa nang hiwa-hiwalay ang Tagalog at English na bahagi
+# Default na multilingual voice (Edge, may Filipino ayon sa Azure docs) at en-PH voice, ayon sa fil-PH voice ng character
+MULTI_FOR = {"fil-PH-AngeloNeural": "en-US-AndrewMultilingualNeural", "fil-PH-BlessicaNeural": "en-US-AvaMultilingualNeural"}
+EN_FOR = {"fil-PH-AngeloNeural": "en-PH-JamesNeural", "fil-PH-BlessicaNeural": "en-PH-RosaNeural"}
 DEFAULT_RESPELL_PROVIDERS = ("edge", "azure", "mms", "gtts")
 DOCS_VOICES = "docs/GUIDE.md#4-boses"
 
@@ -52,8 +59,7 @@ def elevenlabs_ready(tts_cfg, chars, cast):
 
 
 def resolve_provider(requested, tts_cfg, chars, cast, quiet=False):
-    """auto = ElevenLabs kung handa, kung hindi Edge (luma at default).
-    best = ElevenLabs kung handa → Azure kung may key → Edge (default ng --final)."""
+    """auto at best = ElevenLabs kung handa (may key at voice IDs), kung hindi edge-multilingual."""
     if requested in PROVIDERS:
         return requested
     if requested not in ("auto", "best"):
@@ -63,9 +69,7 @@ def resolve_provider(requested, tts_cfg, chars, cast, quiet=False):
         return "elevenlabs"
     if has_key and not quiet:
         print("! May ELEVENLABS_API_KEY pero kulang ang ElevenLabs voice IDs ng characters.")
-    if requested == "best" and azure_ready():
-        return "azure"
-    return "edge"
+    return "edge-multilingual"
 
 
 def requested_provider(cli_provider, mode, script, tts_cfg):
@@ -78,7 +82,7 @@ def requested_provider(cli_provider, mode, script, tts_cfg):
     if isinstance(st, dict) and mode and st.get(mode):
         return st[mode]
     if mode == "draft":
-        return tts_cfg.get("draftProvider", "edge")
+        return tts_cfg.get("draftProvider", "edge-multilingual")
     if mode == "final":
         return tts_cfg.get("finalProvider", "best")
     return tts_cfg.get("provider", "auto")
@@ -89,6 +93,11 @@ def voice_for(provider, character):
     if provider == "azure":
         # Pareho ang pangalan ng fil-PH neural voices sa Edge at Azure, kaya Edge voice ang default.
         return v.get("azure") or v.get("edge") or "fil-PH-BlessicaNeural"
+    if provider == "edge-multilingual":
+        return v.get("multilingual") or MULTI_FOR.get(v.get("edge"), "en-US-AndrewMultilingualNeural")
+    if provider == "edge-switch":
+        fil = v.get("edge") or "fil-PH-BlessicaNeural"
+        return f"{fil}|{v.get('en') or EN_FOR.get(fil, 'en-PH-RosaNeural')}"
     if provider == "mms":
         return v.get("mms", "")
     if provider == "silent":
@@ -104,13 +113,17 @@ def respeller_for(provider, cfg, script):
         rcfg["enabled"] = srs
     elif isinstance(srs, dict):
         rcfg.update(srs)
+    if provider in SEGMENTED:
+        # English voice ang bahala sa English words, kaya walang respelling; numero sa English na konteksto → English words
+        pron = {**cfg.get("pronunciation", {}), **script.get("pronunciation", {})}
+        return Respeller(pron=pron, enabled=False, numbers=rcfg.get("numbers"))
     if provider == "elevenlabs":
         pron = {**cfg.get("pronunciationElevenlabs", {}), **script.get("pronunciationElevenlabs", {})}
-        return Respeller(pron=pron, enabled=False)
+        return Respeller(pron=pron, enabled=False, numbers={"englishNearTerms": False, "price": "keep"})
     pron = {**cfg.get("pronunciation", {}), **script.get("pronunciation", {})}
     enabled = rcfg.get("enabled", True) and provider in rcfg.get("providers", DEFAULT_RESPELL_PROVIDERS)
     return Respeller(pron=pron, enabled=enabled, known=rcfg.get("knownWords"), skip=rcfg.get("skipWords"),
-                     words=rcfg.get("words"))
+                     words=rcfg.get("words"), numbers=rcfg.get("numbers"))
 
 
 def preflight(provider, tts_cfg, chars, cast):
@@ -331,6 +344,128 @@ def synthesize(provider, text, voice, out: Path, tts_cfg, vopts=None):
     if provider == "silent":
         return silent_save(text, out)
     raise TTSError(f"Unknown provider {provider}")
+
+
+# ---------------- segmented (edge-multilingual, edge-switch) ----------------
+def _pause_after(text):
+    s = text.rstrip()
+    return 0.34 if s.endswith((".", "!", "?")) else 0.2 if s.endswith((",", ";", ":")) else 0.04
+
+
+def _ff(*args):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
+
+
+def _dur(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(path)],
+                         capture_output=True, text=True)
+    return float(out.stdout.strip() or 0)
+
+
+def segment_plan_voices(provider, voice, vopts):
+    """(voice para sa Tagalog, voice para sa English, pitch, rate)"""
+    vopts = vopts or {}
+    if provider == "edge-multilingual":
+        return voice, voice, vopts.get("multilingualPitch"), vopts.get("multilingualRate")
+    fil, en = voice.split("|", 1)
+    return fil, en, vopts.get("edgePitch"), vopts.get("edgeRate")
+
+
+# Maikling Tagalog na bahagi sa pagitan ng English ("teamwork, | at | undo"): baka basahin ng multilingual voice bilang
+# English ("at" → /æt/). Kaya binabasa ito kasama ang Tagalog na pambungad, tapos pinuputol ang pambungad (word timings).
+TL_CARRIER = "Kaya nga"
+
+
+def needs_carrier(provider, segs, i):
+    if provider != "edge-multilingual" or len(segs) < 2:
+        return False
+    is_en, text = segs[i]
+    letters = sum(ch.isalpha() for ch in text)
+    return (not is_en) and len(text.split()) <= 2 and letters <= 5
+
+
+def synth_text(provider, segs, i):
+    text = segs[i][1]
+    return f"{TL_CARRIER} {text}" if needs_carrier(provider, segs, i) else text
+
+
+def segment_keys(provider, segs, voice, tts_cfg, vopts):
+    import hashlib
+    tl, en, pitch, rate = segment_plan_voices(provider, voice, vopts)
+    cfg = json.dumps(tts_cfg.get("edge", {}), sort_keys=True)
+    return [hashlib.sha1(f"{en if is_en else tl}|{pitch}|{rate}|{synth_text(provider, segs, i)}|{cfg}".encode()).hexdigest()[:12]
+            for i, (is_en, _) in enumerate(segs)]
+
+
+def synthesize_segments(provider, segs, voice, out: Path, tts_cfg, vopts, cache_dir: Path):
+    """Bawat bahagi: Edge TTS (naka-cache sa cache_dir), tinanggalan ng katahimikan gamit ang word timings, pantay na
+    lakas, tapos pinagdugtong na may maikling pahinga sa bantas. Ang word timings ay inilipat sa puwesto ng bawat
+    bahagi sa pinagdugtong na audio, kaya eksakto pa rin ang captions."""
+    import tempfile
+    tl, en_voice, pitch, rate = segment_plan_voices(provider, voice, vopts)
+    cfg = tts_cfg.get("edge", {})
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    keys = segment_keys(provider, segs, voice, tts_cfg, vopts)
+    # gawin nang sabay-sabay ang mga bahaging wala pa sa cache (mas mabilis; libre ang Edge)
+    missing = [(is_en, synth_text(provider, segs, i), key) for i, ((is_en, _), key) in enumerate(zip(segs, keys))
+               if not (cache_dir / f"{key}.mp3").exists() or not (cache_dir / f"{key}.json").exists()
+               or (cache_dir / f"{key}.mp3").stat().st_size == 0]
+    if missing:
+        kw = {"rate": rate or cfg.get("rate", "+0%"), "volume": cfg.get("volume", "+0%"), "pitch": pitch or "+0Hz"}
+        proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+        if proxy:
+            kw["proxy"] = proxy
+
+        async def one(sem, is_en, text, key):
+            async with sem:
+                for attempt in range(3):
+                    try:
+                        its = await _edge_stream(text, en_voice if is_en else tl, str(cache_dir / f"{key}.mp3"), kw)
+                        (cache_dir / f"{key}.json").write_text(json.dumps(its), encoding="utf-8")
+                        return
+                    except Exception as e:
+                        if attempt == 2:
+                            raise TTSError(f"Edge TTS error sa bahaging \"{text}\" ({e}). Kailangan ng internet; subukan ulit.")
+                        await asyncio.sleep(1.5 * (attempt + 1))
+
+        async def run_all():
+            sem = asyncio.Semaphore(6)
+            await asyncio.gather(*(one(sem, *m) for m in missing))
+
+        try:
+            asyncio.run(run_all())
+        except TTSError:
+            raise
+        except Exception as e:
+            raise TTSError(f"Edge TTS error ({e}). Kailangan ng internet; subukan ulit.")
+    items, t0 = [], 0.0
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        parts = []
+        for i, ((is_en, text), key) in enumerate(zip(segs, keys)):
+            mp3, js = cache_dir / f"{key}.mp3", cache_dir / f"{key}.json"
+            its = json.loads(js.read_text(encoding="utf-8"))
+            if needs_carrier(provider, segs, i):  # alisin ang Tagalog na pambungad ("Kaya nga")
+                skip = len(TL_CARRIER.split())
+                its = its[skip:] if len(its) > skip else its
+            full = _dur(mp3)
+            start = max(0.0, its[0][0] - 0.04) if its else 0.0
+            end = min(full, its[-1][1] + 0.08) if its else full
+            wav = tmp / f"{i}.wav"
+            _ff("-i", str(mp3), "-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-af", "loudnorm=I=-18:TP=-1.5:LRA=11",
+                "-ar", "24000", "-ac", "1", str(wav))
+            seg_len = _dur(wav)
+            for s, e, w in its:
+                items.append([round(s - start + t0, 3), round(min(e - start, seg_len) + t0, 3), w])
+            gap = _pause_after(text) if i < len(segs) - 1 else 0.1
+            sil = tmp / f"{i}-gap.wav"
+            _ff("-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{gap:.3f}", str(sil))
+            parts += [wav, sil]
+            t0 += seg_len + gap
+        lst = tmp / "list.txt"
+        lst.write_text("".join(f"file '{q.as_posix()}'\n" for q in parts), encoding="utf-8")
+        _ff("-f", "concat", "-safe", "0", "-i", str(lst), "-ar", "24000", "-ac", "1", "-b:a", "96k", str(out))
+    return {"kind": "words", "items": items}
 
 
 # ---------------- word timings ----------------

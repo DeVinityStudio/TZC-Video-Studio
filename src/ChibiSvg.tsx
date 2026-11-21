@@ -1,4 +1,6 @@
 import React from 'react';
+import {POSE_SPECS, SHOULDER, solveArm, type Hand} from './poses';
+import type {Pose} from './types';
 
 // Parametric chibi drawn in SVG. Every option here can be set in characters/<id>/character.json → "look".
 export type Look = {
@@ -176,13 +178,89 @@ const Hat: React.FC<{hat: string; color: string}> = ({hat, color}) => {
   }
 };
 
+// ---- Arms and hands (poses). Upper arm = sleeve; forearm = skin for short sleeves.
+const SHORT_SLEEVES = new Set(['tshirt', 'polo', 'dress']);
+type ArmState = {s: {x: number; y: number}; elbow: {x: number; y: number}; hand: {x: number; y: number}; foreAngle: number; shape: Hand};
+
+const armState = (which: 'front' | 'back', pose: Pose, t: number, frame: number): ArmState => {
+  const from = POSE_SPECS.idle[which];
+  const to = POSE_SPECS[pose][which];
+  let tx = from.x + (to.x - from.x) * t;
+  let ty = from.y + (to.y - from.y) * t;
+  if (pose === 'wave' && which === 'front') {
+    tx += Math.sin(frame / 3.2) * 8 * t;
+    ty += Math.cos(frame / 3.2) * 3 * t;
+  }
+  const s = SHOULDER[which];
+  const a = solveArm(s, tx, ty, from.bend);
+  const b = solveArm(s, tx, ty, to.bend);
+  const elbow = {x: a.elbow.x + (b.elbow.x - a.elbow.x) * t, y: a.elbow.y + (b.elbow.y - a.elbow.y) * t};
+  const hand = b.hand;
+  return {s, elbow, hand, foreAngle: Math.atan2(hand.y - elbow.y, hand.x - elbow.x), shape: t > 0.5 ? to.hand : from.hand};
+};
+
+const Sleeve: React.FC<{arm: ArmState; sleeve: string; skin: string; short: boolean}> = ({arm, sleeve, skin, short}) => {
+  const {s, elbow, hand} = arm;
+  const full = `M${s.x} ${s.y} L${elbow.x} ${elbow.y} L${hand.x} ${hand.y}`;
+  const upper = `M${s.x} ${s.y} L${elbow.x} ${elbow.y}`;
+  const fore = `M${elbow.x} ${elbow.y} L${hand.x} ${hand.y}`;
+  const line = {fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round'} as const;
+  return short ? (
+    <g>
+      <path d={fore} {...line} stroke={shade(skin, -0.2)} strokeWidth={15} />
+      <path d={fore} {...line} stroke={skin} strokeWidth={11} />
+      <path d={upper} {...line} stroke={shade(sleeve, -0.22)} strokeWidth={21} />
+      <path d={upper} {...line} stroke={sleeve} strokeWidth={16} />
+    </g>
+  ) : (
+    <g>
+      <path d={full} {...line} stroke={shade(sleeve, -0.22)} strokeWidth={20} />
+      <path d={full} {...line} stroke={sleeve} strokeWidth={15} />
+    </g>
+  );
+};
+
+const HandShape: React.FC<{arm: ArmState; skin: string}> = ({arm, skin}) => {
+  const {hand, foreAngle, shape} = arm;
+  const edge = shade(skin, -0.24);
+  const dx = Math.cos(foreAngle), dy = Math.sin(foreAngle);
+  const finger = (x2: number, y2: number) => (
+    <>
+      <line x1={hand.x} y1={hand.y} x2={x2} y2={y2} stroke={edge} strokeWidth={10} strokeLinecap="round" />
+      <line x1={hand.x} y1={hand.y} x2={x2} y2={y2} stroke={skin} strokeWidth={6.5} strokeLinecap="round" />
+    </>
+  );
+  return (
+    <g>
+      {shape === 'point' && finger(hand.x + dx * 19, hand.y + dy * 19)}
+      {shape === 'thumb' && finger(hand.x + 1, hand.y - 17)}
+      {shape === 'open' ? (
+        <ellipse cx={hand.x} cy={hand.y} rx={12.5} ry={10.5} transform={`rotate(${(foreAngle * 180) / Math.PI} ${hand.x} ${hand.y})`} fill={skin} stroke={edge} strokeWidth={2.5} />
+      ) : (
+        <circle cx={hand.x} cy={hand.y} r={10.5} fill={skin} stroke={edge} strokeWidth={2.5} />
+      )}
+    </g>
+  );
+};
+
+const Tablet: React.FC<{opacity: number}> = ({opacity}) => (
+  <g opacity={opacity}>
+    <rect x="58" y="176" width="84" height="54" rx="8" fill="#1F2937" />
+    <rect x="64" y="182" width="72" height="42" rx="4" fill="#BFDBFE" />
+    <path d="M71 192 H120 M71 202 H110 M71 212 H124" stroke="#3B82F6" strokeWidth="4" strokeLinecap="round" />
+  </g>
+);
+
 export const ChibiSvg: React.FC<{
   look: Look;
   mouth: number; // 0..1
   blink: boolean;
   emotion?: string;
   flip: boolean;
-}> = ({look, mouth, blink, emotion, flip}) => {
+  pose?: Pose;
+  poseT?: number; // 0 = idle, 1 = fully in the pose (spring from the line start)
+  frame?: number;
+}> = ({look, mouth, blink, emotion, flip, pose = 'idle', poseT = 1, frame = 0}) => {
   const skin = look.skin ?? '#FFE3CC';
   const hair = look.hair ?? '#2B2140';
   const style = look.hairStyle ?? 'short';
@@ -195,11 +273,18 @@ export const ChibiSvg: React.FC<{
   const hat = look.hat ?? 'none';
   const acc = look.accessory ?? 'none';
   const accColor = look.accessoryColor ?? '#F43F5E';
+  const outfit = look.outfit ?? 'tshirt';
+  const sleeve = outfit === 'uniform' ? '#F8FAFC' : outfit === 'dress' ? skin : outfitColor;
+  const short = SHORT_SLEEVES.has(outfit);
+  const front = armState('front', pose, poseT, frame);
+  const back = armState('back', pose, poseT, frame);
 
   return (
     <svg viewBox="-10 -10 220 232" width="100%" height="100%" style={{transform: flip ? 'scaleX(-1)' : undefined, overflow: 'visible'}}>
       <HairBack style={style} color={hair} />
       <Outfit outfit={look.outfit ?? 'tshirt'} color={outfitColor} />
+      <Sleeve arm={back} sleeve={sleeve} skin={skin} short={short} />
+      <Sleeve arm={front} sleeve={sleeve} skin={skin} short={short} />
       <rect x="88" y="146" width="24" height="14" fill={shade(skin, -0.08)} />
       <ellipse cx="100" cy="92" rx="72" ry="68" fill={skin} />
       {acc === 'headphones' && (
@@ -263,6 +348,9 @@ export const ChibiSvg: React.FC<{
       )}
       {acc === 'headphones' && <path d="M28 84 Q28 4 100 4 Q172 4 172 84" stroke="#1F2937" strokeWidth="8" fill="none" />}
       <Hat hat={hat} color={look.hatColor ?? (hat === 'hardhat' ? '#FACC15' : hat === 'graduation' ? '#1F2937' : outfitColor)} />
+      {POSE_SPECS[pose].prop === 'tablet' && <Tablet opacity={Math.min(1, poseT * 1.5)} />}
+      <HandShape arm={back} skin={skin} />
+      <HandShape arm={front} skin={skin} />
       {thinking && (
         <text x="170" y="30" fontSize="40" fontWeight="900" fill="#fff" stroke="#2B2B3C" strokeWidth="2" style={{transform: flip ? 'scaleX(-1)' : undefined, transformOrigin: '182px 20px'}}>
           ?

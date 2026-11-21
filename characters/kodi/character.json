@@ -6,7 +6,8 @@
   "voices": {
     "edge": "fil-PH-AngeloNeural",
     "gtts": "tl@0.88",
-    "elevenlabs": ""
+    "elevenlabs": "",
+    "multilingual": "en-US-AndrewMultilingualNeural"
   },
   "images": null,
   "voiceSource": "library",

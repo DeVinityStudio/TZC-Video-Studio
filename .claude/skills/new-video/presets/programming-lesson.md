@@ -12,3 +12,13 @@ Para sa: pagtuturo ng programming concept (loops, functions, SQL, APIs, at iba p
 6. `steps` recap + mini challenge para sa viewer
 
 **Rules:** English ang code at keywords; Tagalog ang paliwanag. Ang code ay dapat tumatakbo talaga (subukan kung kaya).
+
+**Pacing (`"pacing": "detailed"`, default dito):** bawat konsepto ay may sariling bahagi, sa ganitong ayos:
+1. **Ano ito:** simpleng paliwanag, may analogy kung kaya.
+2. **Bakit mahalaga:** anong problema ang nilulutas, o kailan ito gagamitin.
+3. **Halimbawa:** `code`, `terminal`, screenshot, o kongkretong sitwasyon; isa-isang linya ang paliwanag.
+4. **Recap:** isang linya o `checklist`/`steps`.
+Huwag isiksik ang maraming konsepto sa isang video. Mga 30–45 segundo kada konsepto ang `detailed`.
+
+**Haba vs topic:** bago sumulat, bilangin ang konsepto. Kapag kulang ang hinihinging haba (hal. 3 konsepto sa 30 segundo), **sabihin sa user** at magmungkahi: mas mahabang video, o hatiin sa series (`"series"`, EP 1, EP 2...). Huwag basta paikliin ang paliwanag para magkasya.
+

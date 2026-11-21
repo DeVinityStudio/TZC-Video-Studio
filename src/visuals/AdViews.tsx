@@ -1,5 +1,6 @@
 import React from 'react';
 import {Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {useTheme} from '../theme';
 
 const useIn = (delay = 0, damping = 13) => {
   const frame = useCurrentFrame();
@@ -20,6 +21,7 @@ export const ProductView: React.FC<{
   accent: string;
 }> = ({image, name, price, oldPrice, tagline, badges, w, h, accent}) => {
   const frame = useCurrentFrame();
+  const theme = useTheme();
   const a = useIn(0);
   const b = useIn(10);
   const c = useIn(18, 9);
@@ -43,8 +45,8 @@ export const ProductView: React.FC<{
         )}
       </div>
       <div style={{display: 'flex', flexDirection: 'column', alignItems: vertical ? 'center' : 'flex-start', textAlign: vertical ? 'center' : 'left', gap: 16, maxWidth: vertical ? w * 0.95 : w * 0.45, opacity: b, transform: `translateY(${(1 - b) * 40}px)`}}>
-        <div style={{fontSize: vertical ? 76 : 72, fontWeight: 900, color: '#fff', lineHeight: 1.05, textShadow: '0 6px 0 rgba(0,0,0,.25)'}}>{name}</div>
-        {tagline && <div style={{fontSize: vertical ? 40 : 36, color: '#ffffffdd', fontWeight: 600}}>{tagline}</div>}
+        <div style={{fontSize: vertical ? 76 : 72, fontWeight: 900, color: theme.text, lineHeight: 1.05, textShadow: theme.mode === 'dark' ? '0 6px 0 rgba(0,0,0,.25)' : 'none'}}>{name}</div>
+        {tagline && <div style={{fontSize: vertical ? 40 : 36, color: theme.muted, fontWeight: 600}}>{tagline}</div>}
         {badges && (
           <div style={{display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: vertical ? 'center' : 'flex-start'}}>
             {badges.map((t, i) => (
@@ -85,13 +87,14 @@ export const CtaView: React.FC<{
   accent: string;
 }> = ({headline, sub, contacts, button, w, h, accent}) => {
   const frame = useCurrentFrame();
+  const theme = useTheme();
   const a = useIn(0);
   const vertical = w < 1100;
   const pulse = 1 + Math.sin(frame / 7) * 0.04;
   return (
     <div style={{width: w, height: h, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 26, textAlign: 'center', fontFamily: 'Inter, Arial, sans-serif'}}>
-      <div style={{fontSize: vertical ? 86 : 80, fontWeight: 900, color: '#fff', lineHeight: 1.05, transform: `scale(${a})`, textShadow: '0 6px 0 rgba(0,0,0,.25)', maxWidth: w * 0.95}}>{headline}</div>
-      {sub && <div style={{fontSize: vertical ? 42 : 38, color: '#ffffffee', fontWeight: 700, opacity: a, textShadow: '0 3px 10px rgba(0,0,0,.6)'}}>{sub}</div>}
+      <div style={{fontSize: vertical ? 86 : 80, fontWeight: 900, color: theme.text, lineHeight: 1.05, transform: `scale(${a})`, textShadow: theme.mode === 'dark' ? '0 6px 0 rgba(0,0,0,.25)' : 'none', maxWidth: w * 0.95}}>{headline}</div>
+      {sub && <div style={{fontSize: vertical ? 42 : 38, color: theme.text, fontWeight: 700, opacity: a, textShadow: theme.mode === 'dark' ? '0 3px 10px rgba(0,0,0,.6)' : 'none'}}>{sub}</div>}
       {contacts && (
         <div style={{display: 'flex', flexDirection: 'column', gap: 14, marginTop: 10}}>
           {contacts.map((c, i) => (
@@ -114,6 +117,7 @@ export const CtaView: React.FC<{
 // Logo intro: logo pops in, name + tagline slide up
 export const LogoIntroView: React.FC<{logo?: string; name: string; tagline?: string; w: number; h: number; accent: string}> = ({logo, name, tagline, w, h, accent}) => {
   const frame = useCurrentFrame();
+  const theme = useTheme();
   const a = useIn(0, 10);
   const b = useIn(12);
   const size = Math.min(w, h) * 0.42;
@@ -126,7 +130,7 @@ export const LogoIntroView: React.FC<{logo?: string; name: string; tagline?: str
           {logo ? <Img src={staticFile(logo)} style={{width: '78%', height: '78%', objectFit: 'contain'}} /> : <div style={{fontSize: size * 0.4, fontWeight: 900, color: '#111'}}>{name.slice(0, 1)}</div>}
         </div>
       </div>
-      <div style={{fontSize: w < 1100 ? 90 : 84, fontWeight: 900, color: '#fff', opacity: b, transform: `translateY(${(1 - b) * 40}px)`, textShadow: '0 6px 0 rgba(0,0,0,.25)'}}>{name}</div>
+      <div style={{fontSize: w < 1100 ? 90 : 84, fontWeight: 900, color: theme.text, opacity: b, transform: `translateY(${(1 - b) * 40}px)`, textShadow: theme.mode === 'dark' ? '0 6px 0 rgba(0,0,0,.25)' : 'none'}}>{name}</div>
       {tagline && <div style={{fontSize: w < 1100 ? 42 : 38, fontWeight: 700, color: '#111', background: accent, padding: '10px 28px', borderRadius: 16, opacity: b}}>{tagline}</div>}
     </div>
   );

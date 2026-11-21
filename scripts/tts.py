@@ -5,8 +5,8 @@ Voice-over + timeline builder.
   python3 scripts/tts.py <project-slug> [--draft | --final] [--provider edge|azure|elevenlabs|mms|gtts|silent|auto|best]
                                         [--force] [--dry-run]
 
-  --draft     mabilis at libreng boses para sa pag-check (tts.draftProvider, default: edge)
-  --final     pinakamagandang boses (tts.finalProvider, default: best = ElevenLabs → Azure → Edge)
+  --draft     mabilis at libreng boses para sa pag-check (tts.draftProvider, default: edge-multilingual)
+  --final     pinakamagandang boses (tts.finalProvider, default: best = ElevenLabs kapag handa, kung hindi edge-multilingual)
   --dry-run   ipakita lang ang provider at ang babasahin ng boses (may respelling); walang API call o bayad
 
 Reads   projects/<slug>/script.json  +  studio.config.json
@@ -22,8 +22,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from studio_lib import ROOT, PUBLIC, load_env, load_config, load_characters, sync_character  # noqa: E402
-from tts_providers import (TTSError, map_timings, preflight, requested_provider, resolve_provider,  # noqa: E402
-                           respeller_for, synthesize, voice_for)
+from tts_providers import (SEGMENTED, TTSError, map_timings, preflight, requested_provider, resolve_provider,  # noqa: E402
+                           respeller_for, segment_keys, synthesize, synthesize_segments, voice_for)
 
 FILE_FIELDS = ("src", "image", "logo")
 
@@ -127,6 +127,14 @@ def main():
     fps = vcfg.get("fps", 30)
     gap_line = vcfg.get("gapAfterLineSec", 0.25)
     gap_scene = vcfg.get("gapAfterSceneSec", 0.45)
+    # "pacing" sa script: detailed (lessons, tutorials) = mas mahabang pahinga; quick (ads, teasers) = mas maikli
+    pacing = script.get("pacing")
+    pace_gaps = {"detailed": {"gapAfterLineSec": 0.4, "gapAfterSceneSec": 0.8},
+                 "quick": {"gapAfterLineSec": 0.2, "gapAfterSceneSec": 0.35}}
+    pace_gaps.update(vcfg.get("pacing") or {})
+    if pacing in pace_gaps:
+        gap_line = pace_gaps[pacing].get("gapAfterLineSec", gap_line)
+        gap_scene = pace_gaps[pacing].get("gapAfterSceneSec", gap_scene)
     fmt = script.get("format", vcfg.get("defaultFormat", "vertical"))
     width, height = (1080, 1920) if fmt == "vertical" else (1920, 1080)
 
@@ -134,6 +142,7 @@ def main():
     scenes_out = []
     n = 0
     timing_sources = {}
+    used_segments = set()  # naka-cache na bahagi (edge-multilingual, edge-switch) na ginagamit pa
     legacy_names = set()  # mga pangalan ng lumang audio (bago ang respelling) ng provider na ito
     for si, scene in enumerate(script["scenes"]):
         visual = dict(scene.get("visual", {"type": "none"}))
@@ -157,10 +166,17 @@ def main():
             voice = voice_for(provider, chars[who])
             # optional per-character tweaks (hal. mas batang boses): voices.edgePitch "+20Hz", voices.edgeRate "+10%"
             vopts = chars[who].get("voices", {})
-            e_pitch, e_rate = ((vopts.get("edgePitch"), vopts.get("edgeRate")) if provider == "edge" else
-                               (vopts.get("azurePitch"), vopts.get("azureRate")) if provider == "azure" else (None, None))
+            e_pitch, e_rate = ((vopts.get("edgePitch"), vopts.get("edgeRate")) if provider in ("edge", "edge-switch") else
+                               (vopts.get("azurePitch"), vopts.get("azureRate")) if provider == "azure" else
+                               (vopts.get("multilingualPitch"), vopts.get("multilingualRate")) if provider == "edge-multilingual"
+                               else (None, None))
             vkey = voice + (f"@{e_pitch}" if e_pitch else "") + (f"@{e_rate}" if e_rate else "")  # same key as before when unset
-            fname = f"{n:03d}-{who}-{audio_hash(provider, vkey, text, tts_cfg)}.mp3"
+            segs = None
+            if provider in SEGMENTED:  # Tagalog at English na bahagi; kasama sa hash ang hati
+                text, _, segs = respeller.segment_plan(line["say"] if say_used else line["text"])
+                used_segments.update(segment_keys(provider, segs, voice, tts_cfg, vopts))
+            hash_text = json.dumps(segs, ensure_ascii=False) if segs else text
+            fname = f"{n:03d}-{who}-{audio_hash(provider, vkey, hash_text, tts_cfg)}.mp3"
             path = audio_dir / fname
             timing_path = path.with_suffix(".timing.json")
             legacy = audio_root / fname  # lumang lokasyon (bago ang hiwalay na cache kada provider)
@@ -172,7 +188,10 @@ def main():
             if a.force or no_timing or not path.exists() or path.stat().st_size == 0:
                 print(f"  🎙  {n:03d} {who}: {text[:70]}")
                 try:
-                    raw = synthesize(provider, text, voice, path, tts_cfg, vopts)
+                    if segs:
+                        raw = synthesize_segments(provider, segs, voice, path, tts_cfg, vopts, audio_dir / "segments")
+                    else:
+                        raw = synthesize(provider, text, voice, path, tts_cfg, vopts)
                 except TTSError as e:
                     path.unlink(missing_ok=True)
                     sys.exit(f"❌ {e}")
@@ -189,7 +208,7 @@ def main():
             timing_sources[src_name] = timing_sources.get(src_name, 0) + 1
             entry = {"who": who, "text": line["text"], "audio": f"projects/{a.project}/audio/{provider}/{fname}",
                      "startFrame": frame, "durationInFrames": dur, "words": word_times, "wordTiming": src_name}
-            for k in ("emotion", "highlight", "step", "click", "focus", "message", "copy", "selectedPath"):
+            for k in ("emotion", "highlight", "step", "click", "focus", "message", "copy", "selectedPath", "pose", "title"):
                 if k in line:
                     entry[k] = line[k]
             lines_out.append(entry)
@@ -203,6 +222,8 @@ def main():
             scene_out["background"] = scene_bg
         if "backgroundDim" in scene:
             scene_out["backgroundDim"] = scene["backgroundDim"]
+        if scene.get("title"):
+            scene_out["title"] = scene["title"]  # beat title sa itaas (Style 2.0)
         scenes_out.append(scene_out)
 
     # drop stale audio of THIS provider only (ang cache ng ibang provider ay iniiwan para sa draft ↔ final)
@@ -210,12 +231,18 @@ def main():
     for f in list(audio_dir.glob("*.mp3")) + list(audio_dir.glob("*.timing.json")):
         if f.name.replace(".timing.json", ".mp3") not in used:
             f.unlink()
+    seg_dir = audio_dir / "segments"
+    if seg_dir.exists():
+        for f in list(seg_dir.glob("*.mp3")) + list(seg_dir.glob("*.json")):
+            if f.stem not in used_segments:
+                f.unlink()
     # lumang audio sa audio/ (bago ang hiwalay na cache) na sa provider na ito at hindi na tugma: burahin
     for f in audio_root.glob("*.mp3"):
         if f.name in legacy_names:
             f.unlink()
 
-    theme = {**vcfg.get("theme", {}), **script.get("theme", {})}
+    theme = resolve_theme(script, vcfg)
+    style = resolve_style(script, vcfg, cast)
     sides = script.get("cast", {})  # optional {"kodi": "left", "isko": "right"}
     characters = {}
     for c in cast:
@@ -237,6 +264,7 @@ def main():
         "backgroundDim": script.get("backgroundDim", 0.35),
         "sfx": script.get("sfx", vcfg.get("sfx", True)),
         "sfxVolume": script.get("sfxVolume", vcfg.get("sfxVolume", 1.0)),
+        **style,
         "characters": characters,
         "scenes": scenes_out,
         "durationInFrames": frame + fps,
@@ -246,6 +274,63 @@ def main():
     report_unknown(respeller)
     srcs = ", ".join(f"{k}: {v}" for k, v in timing_sources.items())
     print(f"✅ timeline.json ready — {frame / fps:.1f}s, {n} lines, {fmt} {width}x{height} · word timings ({srcs})")
+
+
+# ---------------- Style 2.0: theme, captions, mode, series ----------------
+THEMES = {
+    "tzc-light": {"mode": "light", "background": "#F5F3FF", "panel": "#FFFFFF", "surface": "#FFFFFF", "text": "#1E1B4B",
+                  "muted": "#6B6790", "accent": "#FFD43B", "primary": "#6D28D9", "good": "#16A34A", "bad": "#DC2626"},
+    "tzc-dark": {"mode": "dark", "background": "#1E1B4B", "panel": "#FFFFFF", "surface": "#FFFFFF1F", "text": "#FFFFFF",
+                 "muted": "#C4C0E8", "accent": "#FFD43B", "primary": "#A78BFA", "good": "#4ADE80", "bad": "#F87171"},
+}
+PRESET_THEME = {"tutorial": "tzc-light", "programming-lesson": "tzc-light", "system-demo": "tzc-light", "business-ad": "brand"}
+PRESET_MODE = {"tutorial": "dialogue", "system-demo": "dialogue", "programming-lesson": "dialogue", "business-ad": "dialogue"}
+
+
+def _is_light(hex_color):
+    h = (hex_color or "#000000").lstrip("#")[:6].ljust(6, "0")
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4  # noqa: E731
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) > 0.45
+
+
+def resolve_theme(script, vcfg):
+    """theme sa script.json: "tzc-light" | "tzc-dark" | "brand" | {"name"?, "background"?, "accent"?, ...}.
+    Walang theme → ayon sa "preset", kung wala → studio.config.json video.theme (default tzc-light).
+    Ang object na walang "name" pero may "background" ay "brand" (kulay ng negosyo), gaya ng dati."""
+    raw = script.get("theme")
+    if raw is None:
+        raw = PRESET_THEME.get(script.get("preset"), vcfg.get("theme", "tzc-light"))
+    spec = {"name": raw} if isinstance(raw, str) else dict(raw or {})
+    if "name" not in spec:
+        spec["name"] = "brand" if spec.get("background") else "tzc-light"
+    name = spec["name"]
+    if name in THEMES:
+        return {"name": name, **THEMES[name], **{k: v for k, v in spec.items() if k != "name"}}
+    # brand: kulay ng logo o negosyo. Kulang na kulay → TZC defaults.
+    bg = spec.get("background") or THEMES["tzc-light"]["background"]
+    base = THEMES["tzc-light" if _is_light(bg) else "tzc-dark"]
+    accent = spec.get("accent") or base["accent"]
+    out = {"name": "brand", **base, "background": bg, "accent": accent, "primary": spec.get("primary") or accent}
+    out.update({k: v for k, v in spec.items() if k not in ("name",)})
+    out["mode"] = "light" if _is_light(out["background"]) else "dark"
+    return out
+
+
+def resolve_style(script, vcfg, cast):
+    caps = {k: v for k, v in {**{"style": "chunk", "maxWords": 4}, **(vcfg.get("captions") or {}), **(script.get("captions") or {})}.items() if not k.startswith("_")}
+    mode = script.get("mode") or PRESET_MODE.get(script.get("preset"), vcfg.get("mode", "dialogue"))
+    style = {"captions": caps, "mode": mode}
+    if mode == "narrator":
+        first = next((l["who"] for s in script["scenes"] for l in s.get("lines", [])), None)
+        style["narrator"] = script.get("narrator") or first
+    if script.get("series"):
+        style["series"] = script["series"]
+    if script.get("preset"):
+        style["preset"] = script["preset"]
+    if script.get("pacing"):
+        style["pacing"] = script["pacing"]
+    return style
 
 
 def legacy_spoken(line, cfg, script):
@@ -272,10 +357,13 @@ def dry_run(script, provider, respeller, chars):
     for scene in script["scenes"]:
         for line in scene.get("lines", []):
             n += 1
-            spoken = respeller.build(line["say"])[0] if line.get("say") else respeller.build(line["text"])[0]
+            src = line["say"] if line.get("say") else line["text"]
+            spoken = respeller.build(src)[0]
             total += len(spoken)
             plain = line["text"].replace("*", "")
             mark = f"\n        🔊 {spoken}" if spoken != plain else ""
+            if provider in SEGMENTED:
+                mark = "\n        🔊 " + " | ".join(f"[{'EN' if en else 'TL'}] {s}" for en, s in respeller.segment_plan(src)[2])
             print(f"  {n:03d} {line['who']:6} [{voice_for(provider, chars[line['who']]) or '-'}] {plain}{mark}")
     print(f"\n(--dry-run) {n} lines, {total:,} characters. Walang ginawang audio o API call.")
     if provider == "azure":

@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, CalculateMetadataFunction, staticFile} from 'remotion';
 import {Chibi} from './Chibi';
+import {isLight} from './theme';
 import type {Timeline} from './types';
 
 // YouTube thumbnail (1280x720) using the project's own characters and theme.
@@ -27,7 +28,9 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({timeline, title = 'TUTORIAL
   const ids = Object.keys(timeline.characters);
   const L = timeline.characters[left ?? ids[0]];
   const R = timeline.characters[right ?? ids[1] ?? ids[0]];
-  const {background, accent} = timeline.theme;
+  // Thumbnails need strong contrast: a light video theme still gets the TZC dark-purple thumbnail.
+  const accent = timeline.theme.accent;
+  const background = isLight(timeline.theme.background) ? '#1E1B4B' : timeline.theme.background;
   const lines = title.split('\n');
   const big = lines.length > 1 ? 136 : 124;
 

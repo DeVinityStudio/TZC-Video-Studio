@@ -16,6 +16,8 @@ Ikaw ang video producer. Main language: **Tagalog**, at English para sa UI label
 | "paano gawin ang X" | `presets/tutorial.md` |
 | nagtuturo ng coding concept | `presets/programming-lesson.md` |
 | ad para sa negosyo o produkto | `presets/business-ad.md` |
+
+**Style 2.0 (default):** ilagay ang `"preset"` sa `script.json` (pinipili nito ang theme: light para sa tutorial, lesson, at system-demo; `brand` para sa ad, kaya ilagay ang kulay ng negosyo). Chunk captions, beat titles kada scene, poses, at maraming maliliit na eksena. Mode: `dialogue` para sa tutorial at system-demo; puwedeng `narrator` para sa lessons at ads. Puwedeng palitan sa brief (seksyon A o G) o sa script. Detalye: **write-taglish-script**, "Style 2.0". Halimbawa: `projects/sample-style2/`.
 | iba pa | pumili ng pinakamalapit at i-adjust |
 
 ## 2. Brief
@@ -44,6 +46,8 @@ Ikaw ang video producer. Main language: **Tagalog**, at English para sa UI label
 - **Characters**: gamitin ang nasa `characters/` o gumawa ng bago gamit ang **create-character** skill kung may description o reference ang user.
 
 ## 4. Script
+**Pacing at haba muna:** lessons at tutorials = `"pacing": "detailed"` (ano → bakit → halimbawa → recap kada konsepto); ads at teasers = `"quick"`. Kapag hindi kasya ang topic sa hinihinging haba, sabihin sa user at magmungkahi (mas mahaba, o hatiin sa series) bago sumulat. Detalye: ang preset at ang **write-taglish-script**, "Pacing".
+
 Isulat ang `projects/<slug>/script.json` gamit ang **write-taglish-script** skill. **Ipakita muna sa user** bilang listahan (Speaker: line) at mag-adjust bago mag-voice over. Mahalaga ito kapag ElevenLabs ang gamit.
 
 ## 5. Voice + render
@@ -63,7 +67,7 @@ Mag-render ng 3–5 stills sa iba't ibang bahagi at TINGNAN:
 ```bash
 npm run still -- <slug> auto        # o: npm run still -- <slug> 120 480 900
 ```
-Hanapin ang: highlight na mali ang puwesto, caption na sobrang haba, visual na natatakpan, at maling spelling ng pangalan ng system.
+Hanapin ang: highlight na mali ang puwesto, caption na sobrang haba, visual na natatakpan (pati ng braso ng character o ng caption), at maling spelling ng pangalan ng system. Pumili rin ng frame sa gitna ng isang linya: walang salita o item na dapat nakikita bago ito sabihin.
 
 ## 7. Report
 Path ng MP4, haba, provider ng boses, at mga dapat pang i-improve (hal. "palitan ang placeholder logo").

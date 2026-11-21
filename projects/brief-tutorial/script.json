@@ -1,16 +1,14 @@
 {
   "title": "Paano gamitin ang Brief at Handoff",
   "format": "horizontal",
-  "tts": "edge",
   "cast": {
     "kodi": "left",
     "isko": "right"
   },
-  "theme": {
-    "background": "#1E1B4B",
-    "panel": "#ffffff",
-    "accent": "#FFD43B",
-    "text": "#ffffff"
+  "preset": "tutorial",
+  "theme": "tzc-light",
+  "captions": {
+    "style": "chunk"
   },
   "pronunciation": {
     "TZC": "ti-zi-si",
@@ -27,6 +25,7 @@
   },
   "scenes": [
     {
+      "title": "Kasunod ng setup",
       "visual": {
         "type": "title",
         "emoji": "🎬",
@@ -47,6 +46,7 @@
       ]
     },
     {
+      "title": "Ano ang brief?",
       "visual": {
         "type": "flow",
         "title": "Brief = plano ng video",
@@ -78,6 +78,7 @@
       ]
     },
     {
+      "title": "Bagong project",
       "visual": {
         "type": "code",
         "filename": "Terminal — sa studio folder",
@@ -113,6 +114,7 @@
       ]
     },
     {
+      "title": "Bagong folder",
       "visual": {
         "type": "file-tree",
         "title": "Bagong video project",
@@ -135,6 +137,7 @@
       ]
     },
     {
+      "title": "A: Ang video",
       "visual": {
         "type": "editor",
         "file": "projects/unang-video/brief.md",
@@ -160,6 +163,7 @@
       ]
     },
     {
+      "title": "B: Ang system",
       "visual": {
         "type": "editor",
         "file": "projects/unang-video/brief.md",
@@ -212,6 +216,7 @@
       ]
     },
     {
+      "title": "C: Path at URL",
       "visual": {
         "type": "editor",
         "file": "projects/brief-tutorial/assets/inventory-brief.md",
@@ -232,6 +237,7 @@
       ]
     },
     {
+      "title": "D: Features",
       "visual": {
         "type": "editor",
         "file": "projects/unang-video/brief.md",
@@ -262,6 +268,7 @@
       ]
     },
     {
+      "title": "E at G",
       "visual": {
         "type": "editor",
         "file": "projects/unang-video/brief.md",
@@ -304,6 +311,7 @@
       ]
     },
     {
+      "title": "Option A",
       "visual": {
         "type": "title",
         "title": "Option A: AI chat + Handoff",
@@ -321,6 +329,7 @@
       ]
     },
     {
+      "title": "Kopyahin ang prompt",
       "visual": {
         "type": "editor",
         "file": "docs/HANDOFF-PROMPT.md",
@@ -350,6 +359,7 @@
       ]
     },
     {
+      "title": "I-paste sa chat",
       "visual": {
         "type": "chat",
         "title": "Handoff — buong prompt + brief",
@@ -379,6 +389,7 @@
       ]
     },
     {
+      "title": "Halimbawang sagot",
       "visual": {
         "type": "chat",
         "title": "Halimbawang sagot — Inventory System",
@@ -409,6 +420,7 @@
       ]
     },
     {
+      "title": "I-check muna!",
       "visual": {
         "type": "editor",
         "file": "projects/brief-tutorial/assets/inventory-brief.md",
@@ -429,6 +441,7 @@
       ]
     },
     {
+      "title": "Option B",
       "visual": {
         "type": "agent-panel",
         "title": "AI agent mo",
@@ -452,6 +465,7 @@
       ]
     },
     {
+      "title": "Option C",
       "visual": {
         "type": "editor",
         "file": "docs/MANUAL.md",
@@ -481,6 +495,7 @@
       ]
     },
     {
+      "title": "Walang AI",
       "visual": {
         "type": "code",
         "filename": "Option C — docs/MANUAL.md",
@@ -498,6 +513,7 @@
       ]
     },
     {
+      "title": "I-validate",
       "visual": {
         "type": "code",
         "filename": "Manual workflow — pagkatapos i-edit at i-save",
@@ -519,6 +535,7 @@
       ]
     },
     {
+      "title": "Test accounts",
       "visual": {
         "type": "editor",
         "file": "projects/_template/accounts.local.md",
@@ -547,6 +564,7 @@
       ]
     },
     {
+      "title": "Kapag hindi binasa",
       "visual": {
         "type": "editor",
         "file": "docs/AI-AGENTS.md",
@@ -566,6 +584,7 @@
       ]
     },
     {
+      "title": "Isahang prompt",
       "visual": {
         "type": "agent-panel",
         "title": "Isahang prompt — hindi pa naipapadala",
@@ -585,6 +604,7 @@
       ]
     },
     {
+      "title": "Recap",
       "visual": {
         "type": "steps",
         "title": "Recap: mula plano hanggang video",

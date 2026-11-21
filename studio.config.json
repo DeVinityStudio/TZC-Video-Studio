@@ -1,10 +1,10 @@
 {
   "tts": {
     "provider": "auto",
-    "_provider_options": "Ginagamit kapag walang --draft o --final. auto = ElevenLabs kung may ELEVENLABS_API_KEY at voice IDs, kung wala Edge. Iba pang choices: edge, azure, elevenlabs, mms, gtts, silent, best. Detalye: docs/GUIDE.md#4-boses",
-    "draftProvider": "edge",
+    "_provider_options": "Ginagamit kapag walang --draft o --final. auto/best = ElevenLabs kung may ELEVENLABS_API_KEY at voice IDs, kung wala edge-multilingual. Iba pang choices: edge-multilingual (default, multilingual voice na English ang tunog ng English words), edge-switch (fil-PH + en-PH na palit-boses), edge (fil-PH + respelling), azure, elevenlabs, mms, gtts, silent. Detalye: docs/GUIDE.md#4-boses",
+    "draftProvider": "edge-multilingual",
     "finalProvider": "best",
-    "_modes": "npm run make -- <slug> --draft → draftProvider (mabilis at libre). --final → finalProvider. best = ElevenLabs (kung may key at voice IDs) → Azure (kung may AZURE_SPEECH_KEY at AZURE_SPEECH_REGION) → Edge. Override kada project: \"tts\": {\"draft\": \"edge\", \"final\": \"azure\"} sa script.json.",
+    "_modes": "npm run make -- <slug> --draft → draftProvider (edge-multilingual: libre). --final → finalProvider (best = ElevenLabs kung may key at voice IDs, kung wala edge-multilingual). Override kada project: \"tts\": {\"draft\": \"edge\", \"final\": \"azure\"} sa script.json.",
     "respell": {
       "enabled": true,
       "providers": [
@@ -16,6 +16,11 @@
       "knownWords": [],
       "skipWords": [],
       "words": {},
+      "numbers": {
+        "englishNearTerms": true,
+        "price": "keep",
+        "_note": "englishNearTerms: numerong nasa loob o katabi ng English term ay English (\"*Python 3*\" → \"Python three\"). price: paano babasahin ang ₱79: \"keep\" (bahala ang boses), \"english\" (\"seventy-nine pesos\"), o \"tagalog\" (\"pitumpu't siyam na piso\")."
+      },
       "_note": "Binabasa nang tama ng Tagalog voice ang English terms (hal. Homepage → hom-peyj). Ang naka-*asterisk* at ang mga kilalang English words ang nire-respell. Hindi nagbabago ang captions. Hindi ginagamit sa ElevenLabs. I-off kada project: \"respell\": false sa script.json. words: sariling bigkas ng English word, case-insensitive, gumagana rin sa may unlapi (hal. {\"login\": \"lag-in\"}; built-in na ito). Subukan muna: npm run pronounce -- \"Login-1=lag-in\"."
     },
     "edge": {
@@ -49,12 +54,26 @@
     "defaultFormat": "vertical",
     "gapAfterLineSec": 0.25,
     "gapAfterSceneSec": 0.45,
-    "theme": {
-      "background": "#1E1B4B",
-      "panel": "#ffffff",
-      "accent": "#FFD43B",
-      "text": "#ffffff"
+    "pacing": {
+      "detailed": {
+        "gapAfterLineSec": 0.4,
+        "gapAfterSceneSec": 0.8
+      },
+      "quick": {
+        "gapAfterLineSec": 0.2,
+        "gapAfterSceneSec": 0.35
+      },
+      "_note": "Ginagamit kapag may \"pacing\" ang script.json. Walang pacing → gapAfterLineSec at gapAfterSceneSec sa itaas."
     },
+    "theme": "tzc-light",
+    "_theme_options": "tzc-light (default, maliwanag), tzc-dark (ang lumang purple), o {\"name\": \"brand\", \"background\": \"#3B1F14\", \"accent\": \"#F5B041\"} para sa kulay ng negosyo. Puwedeng palitan kada project sa script.json (\"theme\"). Detalye: docs/GUIDE.md (Style ng video).",
+    "captions": {
+      "style": "chunk",
+      "maxWords": 4,
+      "_options": "chunk (2–4 salita, lumalabas habang binibigkas), bubble (buong pangungusap, ang luma), subtitle (malinis na text sa ibaba)"
+    },
+    "mode": "dialogue",
+    "_mode_options": "dialogue (dalawang character na nag-uusap) o narrator (isang mas malaking character)",
     "watermark": null,
     "music": null,
     "musicVolume": 0.07,

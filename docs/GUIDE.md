@@ -66,22 +66,88 @@ Libre ang SVG drawings. May AI images din (may bayad), pero para sa totoong nego
 
 Libre o mahina ang AI model mo (hal. hindi nito nakikita ang screenshots)? Sabihin: *"Gamitin ang lite mode."* Detalye sa [AI-AGENTS.md](AI-AGENTS.md#-lite-mode).
 
+## Style ng video (Style 2.0)
+
+Ang default: maliwanag na background, maiikling captions na lumalabas habang binibigkas, maikling title sa itaas na nagbabago, at mga character na kumikilos. Sabihin lang sa AI agent kung iba ang gusto mo, o ilagay sa `script.json`.
+
+| Gusto mo | Sa `script.json` |
+|---|---|
+| Kulay | `"theme": "tzc-light"` (default), `"tzc-dark"` (ang lumang purple), o kulay ng negosyo: `{"name": "brand", "background": "#3B1F14", "accent": "#F5B041"}` |
+| Captions | `"captions": {"style": "chunk"}` (default: 2–4 salita), `"bubble"` (buong pangungusap, ang luma), o `"subtitle"` (malinis na text sa ibaba, bagay sa defense) |
+| Bilis ng paliwanag | `"pacing": "detailed"` (lessons at tutorials: bawat konsepto may ano, bakit, halimbawa, at recap) o `"quick"` (ads at teasers). Kapag maikli ang haba para sa topic, magmumungkahi ang AI agent ng mas mahabang video o series. |
+| Isa o dalawang character | `"mode": "dialogue"` (default) o `"narrator"` (isang mas malaking character; bagay sa lessons at ads) |
+| Title sa itaas | `"title": "Ano ang brief?"` sa bawat scene (2–4 salita) |
+| Kilos ng character | `"pose"` sa linya: `point`, `thumbs-up`, `think`, `explain`, `wave`, `hold`. Kapag wala, ang engine ang pipili. |
+| Series | `"series": {"handle": "@tzc.studio", "episode": 2, "total": 5, "next": "Branches at merge"}` → brand chip, "EP 2", at "Next" card sa dulo |
+
+Kusang pinipili ang kulay ayon sa uri ng video (`"preset"`): light para sa tutorial, lesson, at system demo; kulay ng negosyo para sa ad.
+
+<details>
+<summary>Mga bagong visual (pros-cons, ranking, checklist, at iba pa)</summary>
+
+Lumalabas ang bawat item kapag binanggit na sa usapan.
+
+| Visual | Para saan |
+|---|---|
+| `pros-cons` | Berdeng PROS at pulang CONS |
+| `ranking` | Top list: #1, #2, #3 na may icon |
+| `chips` | Maliliit na tags (tools, features) |
+| `comparison` | Table ng mga option |
+| `checklist` | Mga item na nache-check isa-isa |
+| `timeline` | Mga yugto o daloy |
+| `bar-chart` | Simpleng bars na may numero |
+| `strike` | ~~mali~~ → tama |
+| `cta-button` | Malaking button sa dulo ("Follow", "I-comment!") |
+| `terminal` | Command na tina-type, may highlight sa isang bahagi |
+
+Halimbawa ng lahat: `projects/sample-style2` (`npm run make -- sample-style2 --draft --preview`). Schema: `.claude/skills/write-taglish-script/SKILL.md`.
+
+</details>
+
 ## 3. Characters
 
 - **Gamitin ang meron:** `kodi` (teacher), `pixie` (learner), `isko` (estudyante), `pandi` (pandesal mascot).
 - **Bago mula sa description:** *"Gawa ng bagong character: si Maya, babaeng nurse, mahabang buhok, naka-blue na uniform."*
 - **Mula sa picture:** ilagay sa `characters/refs/`, tapos: *"Gawin mong chibi character ito."* Sariling picture o drawing lang. Bawal ang kopya ng sikat na anime o cartoon.
 - **AI art (may bayad):** kailangan ng [API key](#api-keys-optional). Sabihin: *"Gamitin natin ang AI art para sa characters."*
+- **Poses:** may 7 kilos ang bawat character (idle, point, thumbs-up, think, explain, wave, hold). Tingnan: `npm run character -- preview kodi` → `characters/kodi/preview.png`. Gumagana agad sa SVG characters. Para sa image characters (AI art o sariling drawing), kailangan ng hiwalay na image kada pose.
+
+<details>
+<summary>Libreng tools para sa character art at poses</summary>
+
+Na-check sa official pages noong 2026-11-20. Pabago-bago ang libreng limits, kaya i-check ulit sa site.
+
+| Tool | Libre? | Pare-parehong character | Background | Gamit sa bayad na proyekto |
+|---|---|---|---|---|
+| [Gemini app](https://support.google.com/gemini/answer/14286560) (Google) | Oo, "standard limits" (may daily limit sa images, hindi nakasulat ang bilang). 18 pataas lang. | Oo: mag-upload ng image at ipa-edit ("subject consistency") | Hindi na-verify. Ang studio ang nagtatanggal ng plain background sa import. | Walang malinaw na pahayag ("use discretion before you rely on, publish..."). May invisible na SynthID watermark. |
+| [Bing Image Creator](https://www.bing.com/images/create) (Microsoft) | Oo, gamit ang personal Microsoft account (hindi work o school account). 15 fast creations kada araw. | May upload at edit ng sariling image | May Background Remover | Hindi tahasang sinabi. "Microsoft does not claim ownership" ng gawa mo. |
+| [Krita](https://krita.org/en/) | Oo, open source (GPL v3) | Ikaw ang magdo-drawing o mag-e-edit (hal. ibang braso) | PNG na may transparency | Oo: "free to use Krita for any purpose, including the creation of commercial work" |
+
+Hindi na-verify (hindi ma-access ang official pages): ChatGPT, Adobe Firefly, Canva, at Leonardo.
+
+**Paano gumawa ng pose:**
+1. Gamitin ang `idle.png` ng character bilang base.
+2. Sa Gemini o Bing: i-upload ito at sabihin, hal. *"Same character, same art style and colours, plain white background. Now pointing up and to the side with the index finger."*
+3. I-download ang PNG. Optional: ipa-edit ulit na bukas ang bibig, para sa talking version.
+4. I-import (tinatanggal ang background at inaayon sa base):
+   ```
+   npm run gen-character -- maya --pose point --import point.png point-talk.png
+   ```
+5. Tingnan: `npm run character -- preview maya`
+
+May API key (OpenAI o Gemini) at handang magbayad? Ang studio na ang gagawa ng poses mula sa base: `npm run gen-character -- maya --poses all --poses-only --dry-run` (tingnan muna kung ilang image ang may bayad).
+
+</details>
 
 ## 4. Boses
 
 ### Draft at final
 Dalawang mode para hindi masayang ang pera habang nag-e-edit:
 ```
-npm run make -- <slug> --draft --preview   # mabilis at libre (Edge): pang-check ng script at visuals
+npm run make -- <slug> --draft --preview   # mabilis at libre (Edge multilingual): pang-check ng script at visuals
 npm run make -- <slug> --final             # pinakamagandang boses na available sa iyo
 ```
-- `--final` = ElevenLabs (kung may key at voice IDs) → Azure (kung may key) → Edge (kung wala).
+- `--final` = ElevenLabs (kung may key at voice IDs); kung wala, Edge multilingual din. Para sa Azure: `"tts": {"final": "azure"}`.
 - Hiwalay ang cache ng bawat provider. Ligtas magpabalik-balik: hindi nabubura ang final audio kapag nag-draft ka ulit, at ang binagong linya lang ang ginagawa ulit.
 - Laging tama ang timing ng video, dahil kinukuha ito sa totoong haba ng boses ng provider na ginamit.
 - Gusto mong makita muna ang babasahin at ang dami ng characters nang walang bayad? `npm run voice -- <slug> --final --dry-run`
@@ -92,7 +158,7 @@ npm run make -- <slug> --final             # pinakamagandang boses na available 
 - Para sa lahat: `tts.draftProvider` at `tts.finalProvider` sa `studio.config.json`.
 - Kada project, sa `script.json`: `"tts": {"draft": "edge", "final": "azure"}`. O `"tts": "edge"` para iisang provider lang.
 - Puwede ring isulat sa `brief.md` (Boses). Ang AI agent ang maglilipat nito sa `script.json`.
-- Mga value: `edge`, `azure`, `elevenlabs`, `mms`, `gtts`, `silent`, `best` (ElevenLabs → Azure → Edge), `auto` (ElevenLabs → Edge).
+- Mga value: `edge-multilingual`, `edge-switch`, `edge`, `azure`, `elevenlabs`, `mms`, `gtts`, `silent`, `best` at `auto` (ElevenLabs kapag handa, kung hindi `edge-multilingual`).
 
 </details>
 
@@ -100,7 +166,9 @@ npm run make -- <slug> --final             # pinakamagandang boses na available 
 
 | Provider | Presyo | Kalidad | Tagalog | License | Kailan gagamitin |
 |---|---|---|---|---|---|
-| Edge TTS (`edge`) | Libre | Maganda (Microsoft neural voices) | ✅ Angelo, Blessica | ⚠️ Personal at pag-aaral lang | Default at draft |
+| Edge multilingual (`edge-multilingual`) | Libre | Natural na Taglish: English ang tunog ng English words | ✅ Multilingual voices (Andrew, Ava, Brian) | ⚠️ Personal at pag-aaral lang | **Default** (draft, at final kapag walang ElevenLabs) |
+| Edge palit-boses (`edge-switch`) | Libre | fil-PH sa Tagalog, en-PH (James, Rosa) sa English | ✅ Angelo, Blessica | ⚠️ Personal at pag-aaral lang | Option |
+| Edge Tagalog (`edge`) | Libre | fil-PH voice + respelling ng English | ✅ Angelo, Blessica | ⚠️ Personal at pag-aaral lang | Option |
 | Azure AI Speech (`azure`) | Libre hanggang 0.5M characters kada buwan (F0), tapos bayad | Maganda (parehong voices ng Edge, official) | ✅ Angelo, Blessica | ✅ Official na serbisyo, may terms ng Microsoft | Libreng final, o kung kailangan ng official na serbisyo |
 | ElevenLabs (`elevenlabs`) | Bayad (may libreng 10k credits kada buwan) | Pinaka-natural, puwede ang sariling boses | ✅ Filipino | ✅ Commercial sa Starter pataas | Final ng mahalagang video |
 | MMS offline (`mms`) | Libre, offline | Simple, isang boses lang | ✅ Tagalog | ❌ Non-commercial (CC-BY-NC 4.0) | Walang internet |
@@ -137,6 +205,8 @@ Binabasa ng Tagalog voice ang English na parang Tagalog ("Homepage" → "ho-me-p
   ```
   Gagawa ito ng maikling audio ("Buksan ang OneDrive.") sa `out/pronounce/` at ipapakita ang respelling. Idagdag ang `--provider azure` (o iba pa) para sa ibang boses.
   Subukan ang sariling bigkas bago idagdag sa `pronunciation`: `npm run pronounce -- "Login-1=log-in" "Login-2=lag-in"`.
+- **Numero sa English:** ang numerong nasa loob o katabi ng English term ay binabasa sa English ("*Python 3*" → "Python three", "*Windows* 11" → "eleven"). Ang presyo (₱79) ay bahala ang boses; para baguhin: `tts.respell.numbers.price` = `"english"` ("seventy-nine pesos") o `"tagalog"` ("pitumpu't siyam na piso").
+- **Ikumpara ang mga paraan ng English na tono** (respelling, multilingual voice, palit-boses, ElevenLabs): `npm run english-test` → `out/pronounce/english-test/`.
 - **ElevenLabs:** hindi nire-respell, dahil kaya na nito ang Taglish. Kung may mali, gamitin ang `"pronunciationElevenlabs"`.
 - **I-off kada project:** `"respell": false` sa `script.json`. Para sa isang linya lang, gamitin ang `"say"` (tingnan ang [MANUAL.md](MANUAL.md#boses)).
 

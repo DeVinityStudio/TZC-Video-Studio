@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, CalculateMetadataFunction, staticFile} from 'remotion';
 import {Chibi} from './Chibi';
-import type {CharacterInfo} from './types';
+import type {CharacterInfo, Pose} from './types';
 
 export type SheetProps = {id: string; character?: CharacterInfo};
 
@@ -11,30 +11,42 @@ export const calculateSheetMetadata: CalculateMetadataFunction<SheetProps> = asy
   return {props: {...props, character: await res.json()}};
 };
 
-// Preview sheet: idle / talking / happy / thinking / surprised poses side by side.
+const Cell: React.FC<{label: string; children: React.ReactNode}> = ({label, children}) => (
+  <div style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', background: '#ffffff12', borderRadius: 24, padding: 16}}>
+    <div style={{width: 260, height: 260}}>{children}</div>
+    <div style={{color: '#fff', fontSize: 26, fontWeight: 700, marginTop: 8}}>{label}</div>
+  </div>
+);
+
+// Preview sheet: expressions (top row) and body poses (bottom row).
 export const CharacterSheet: React.FC<SheetProps> = ({character}) => {
   if (!character) return null;
   const c = {...character, side: 'left' as const};
-  const poses: {label: string; mouth: number; emotion?: string}[] = [
+  const faces: {label: string; mouth: number; emotion?: string}[] = [
     {label: 'idle', mouth: 0},
     {label: 'talking', mouth: 0.8},
     {label: 'happy', mouth: 0, emotion: 'happy'},
     {label: 'thinking', mouth: 0, emotion: 'thinking'},
     {label: 'surprised', mouth: 0.5, emotion: 'surprised'},
   ];
+  const poses: Pose[] = ['point', 'thumbs-up', 'think', 'explain', 'wave', 'hold'];
   return (
-    <AbsoluteFill style={{background: '#1E1B4B', fontFamily: 'Inter, Arial, sans-serif', padding: 40}}>
-      <div style={{color: '#fff', fontSize: 48, fontWeight: 900}}>
-        {character.name} <span style={{fontSize: 26, opacity: 0.7, fontWeight: 600}}>{(character as any).role ?? ''}</span>
+    <AbsoluteFill style={{background: '#1E1B4B', fontFamily: 'Inter, Arial, sans-serif', padding: 36}}>
+      <div style={{color: '#fff', fontSize: 46, fontWeight: 900}}>
+        {character.name} <span style={{fontSize: 24, opacity: 0.7, fontWeight: 600}}>{(character as any).role ?? ''}</span>
       </div>
-      <div style={{display: 'flex', gap: 20, marginTop: 30, flex: 1}}>
+      <div style={{display: 'flex', gap: 18, marginTop: 22}}>
+        {faces.map((p) => (
+          <Cell key={p.label} label={p.label}>
+            <Chibi character={c} mouth={p.mouth} speaking emotion={p.emotion} />
+          </Cell>
+        ))}
+      </div>
+      <div style={{display: 'flex', gap: 18, marginTop: 18}}>
         {poses.map((p) => (
-          <div key={p.label} style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', background: '#ffffff12', borderRadius: 24, padding: 20}}>
-            <div style={{width: 300, height: 300}}>
-              <Chibi character={c} mouth={p.mouth} speaking emotion={p.emotion} />
-            </div>
-            <div style={{color: '#fff', fontSize: 28, fontWeight: 700, marginTop: 10}}>{p.label}</div>
-          </div>
+          <Cell key={p} label={`pose: ${p}`}>
+            <Chibi character={c} mouth={0} speaking pose={p} poseT={1} />
+          </Cell>
         ))}
       </div>
     </AbsoluteFill>

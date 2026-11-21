@@ -28,7 +28,28 @@ export type Visual =
   | {type: 'product'; image?: string; name: string; price?: string; oldPrice?: string; tagline?: string; badges?: string[]}
   | {type: 'cta'; headline: string; sub?: string; contacts?: {icon?: string; text: string}[]; button?: string}
   | {type: 'logo-intro'; logo?: string; name: string; tagline?: string}
+  // ---- Style 2.0 components. Items reveal when they are mentioned (word timings); "cue" = word to wait for.
+  | {type: 'pros-cons'; title?: string; pros: Item[]; cons: Item[]; prosLabel?: string; consLabel?: string}
+  | {type: 'ranking'; title?: string; items: RankItem[]}
+  | {type: 'chips'; title?: string; chips: Item[]}
+  | {type: 'comparison'; title?: string; columns: string[]; rows: CompareRow[]; highlight?: number}
+  | {type: 'checklist'; title?: string; items: Item[]}
+  | {type: 'timeline'; title?: string; nodes: TimelineNode[]}
+  | {type: 'bar-chart'; title?: string; bars: Bar[]; unit?: string; max?: number}
+  | {type: 'strike'; from: string; to: string; before?: string; after?: string; cue?: string; title?: string}
+  | {type: 'cta-button'; label: string; sub?: string; icon?: string; cue?: string}
+  | {type: 'terminal'; title?: string; prompt?: string; lines: TerminalLine[]}
   | {type: 'none'};
+
+// An item is plain text, or {text, cue}: cue = the spoken word that makes it appear (default: its first word).
+export type Item = string | {text: string; cue?: string; icon?: string};
+export type RankItem = {name: string; icon?: string; image?: string; note?: string; cue?: string};
+export type CompareRow = {label: string; values: string[]; cue?: string};
+export type TimelineNode = {label: string; text?: string; cue?: string};
+export type Bar = {label: string; value: number; display?: string; cue?: string; color?: string};
+export type TerminalLine = {cmd?: string; out?: string; highlight?: string; cue?: string};
+
+export type Pose = 'idle' | 'point' | 'thumbs-up' | 'think' | 'explain' | 'wave' | 'hold';
 
 // Timing ng isang caption word (whitespace token ng line.text). Tingnan ang docs/TIMELINE.md.
 // start/end: segundo mula sa simula ng audio ng linya. charStart/charEnd: posisyon sa line.text (kasama ang *).
@@ -49,12 +70,15 @@ export type TimelineLine = {
   message?: number;
   copy?: boolean;
   selectedPath?: string;
+  pose?: Pose; // character pose for this line (auto when missing)
+  title?: string; // beat title shown at the top from this line on
   words?: WordTiming[]; // word timings (wala sa lumang timeline.json → estimate ang captions)
   wordTiming?: string; // pinagmulan: "edge" | "azure" | "elevenlabs" | "estimate" | "provider-scaled"
 };
 
 export type TimelineScene = {
   visual: Visual;
+  title?: string; // beat title shown at the top during this scene
   background?: string; // optional image behind this scene (path in public/), or 'none'
   backgroundDim?: number; // darken more (or less) for this scene, e.g. 0.55 for text-heavy CTA
   startFrame: number;
@@ -68,8 +92,25 @@ export type CharacterInfo = {
   look?: import('./ChibiSvg').Look;
   side: 'left' | 'right';
   // Optional custom art. Any of these may be PNG/WebP (static) or WebM/MOV (animated, with alpha).
-  images?: {idle?: string; talk?: string; blink?: string} | null;
+  images?: (ArtSet & {poses?: Partial<Record<Pose, ArtSet>>}) | null;
 };
+export type ArtSet = {idle?: string; talk?: string; blink?: string};
+
+export type Theme = {
+  name: string; // 'tzc-light' | 'tzc-dark' | 'brand'
+  mode: 'light' | 'dark';
+  background: string;
+  panel: string;
+  surface: string; // cards and pills on the background
+  text: string;
+  muted: string;
+  accent: string; // TZC yellow (or brand accent)
+  primary: string; // TZC purple (or brand colour)
+  good: string;
+  bad: string;
+};
+export type CaptionStyle = 'chunk' | 'bubble' | 'subtitle';
+export type Series = {handle?: string; brand?: string; episode?: number | string; total?: number; next?: string};
 
 export type Timeline = {
   title: string;
@@ -78,7 +119,13 @@ export type Timeline = {
   height: number;
   format: 'vertical' | 'horizontal';
   lipsync: 'audio' | 'synthetic';
-  theme: {background: string; panel: string; accent: string; text: string};
+  theme: Theme; // old timelines may only have background/panel/accent/text: use resolveTheme()
+  captions?: {style?: CaptionStyle; maxWords?: number};
+  mode?: 'dialogue' | 'narrator';
+  narrator?: string;
+  series?: Series;
+  preset?: string;
+  ttsProvider?: string;
   music?: string | null;
   musicVolume?: number;
   watermark?: string | null;

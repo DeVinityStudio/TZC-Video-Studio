@@ -8,12 +8,48 @@
     "edgePitch": "+35Hz",
     "edgeRate": "+12%",
     "gtts": "tl@1.25",
-    "elevenlabs": ""
+    "elevenlabs": "",
+    "multilingual": "en-US-AndrewMultilingualNeural",
+    "multilingualPitch": "+45Hz",
+    "multilingualRate": "+12%"
   },
   "voiceSource": "library",
   "images": {
     "idle": "idle.svg",
     "talk": "talk.svg",
-    "blink": "blink.svg"
+    "blink": "blink.svg",
+    "poses": {
+      "idle": {
+        "idle": "poses/idle-idle.svg",
+        "talk": "poses/idle-talk.svg",
+        "blink": "poses/idle-blink.svg"
+      },
+      "point": {
+        "idle": "poses/point-idle.svg",
+        "talk": "poses/point-talk.svg",
+        "blink": "poses/point-blink.svg"
+      },
+      "thumbs-up": {
+        "idle": "poses/thumbs-up-idle.svg",
+        "talk": "poses/thumbs-up-talk.svg",
+        "blink": "poses/thumbs-up-blink.svg"
+      },
+      "think": {
+        "idle": "poses/think-idle.svg",
+        "talk": "poses/think-talk.svg",
+        "blink": "poses/think-blink.svg"
+      },
+      "explain": {
+        "idle": "poses/explain-idle.svg",
+        "talk": "poses/explain-talk.svg",
+        "blink": "poses/explain-blink.svg"
+      },
+      "hold": {
+        "idle": "poses/hold-idle.svg",
+        "talk": "poses/hold-talk.svg",
+        "blink": "poses/hold-blink.svg"
+      }
+    },
+    "_poses_note": "Ang base images (idle/talk/blink) ang 'wave' pose. Gawa ang poses/ sa parehong drawing, iba lang ang braso."
   }
 }

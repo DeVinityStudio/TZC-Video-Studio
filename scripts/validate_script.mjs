@@ -29,17 +29,32 @@ const VISUALS = {
   product: [['name'], ['image', 'price', 'oldPrice', 'tagline', 'badges']],
   cta: [['headline'], ['sub', 'contacts', 'button']],
   'logo-intro': [['name'], ['logo', 'tagline']],
+  // Style 2.0 components (items appear when mentioned; optional "cue" = word to wait for)
+  'pros-cons': [['pros', 'cons'], ['title', 'prosLabel', 'consLabel']],
+  ranking: [['items'], ['title']],
+  chips: [['chips'], ['title']],
+  comparison: [['columns', 'rows'], ['title', 'highlight']],
+  checklist: [['items'], ['title']],
+  timeline: [['nodes'], ['title']],
+  'bar-chart': [['bars'], ['title', 'unit', 'max']],
+  strike: [['from', 'to'], ['before', 'after', 'cue', 'title']],
+  'cta-button': [['label'], ['sub', 'icon', 'cue']],
+  terminal: [['lines'], ['title', 'prompt']],
   none: [[], []],
 };
+const THEMES = ['tzc-light', 'tzc-dark', 'brand'];
+const POSES = ['idle', 'point', 'thumbs-up', 'think', 'explain', 'wave', 'hold'];
+const CAPTION_STYLES = ['chunk', 'bubble', 'subtitle'];
+const PRESETS = ['tutorial', 'programming-lesson', 'system-demo', 'business-ad'];
 const FILE_FIELDS = ['src', 'image', 'logo'];
 const IMAGE_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
 const VIDEO_EXT = /\.(webm|mp4|mov|m4v)$/i;
 const AUDIO_EXT = /\.(mp3|wav|m4a|ogg|aac)$/i;
 const EMOTIONS = ['happy', 'excited', 'surprised', 'thinking', 'confused', 'neutral', 'sad'];
-const PROVIDERS = ['auto', 'best', 'edge', 'azure', 'elevenlabs', 'mms', 'gtts', 'silent'];
-const SCRIPT_KEYS = ['title', 'format', 'tts', 'theme', 'music', 'musicVolume', 'background', 'backgroundDim', 'cast', 'sfx', 'sfxVolume', 'scenes', 'pronunciation', 'pronunciationElevenlabs', 'respell', 'watermark'];
-const SCENE_KEYS = ['visual', 'lines', 'seconds', 'background', 'backgroundDim'];
-const LINE_KEYS = ['who', 'text', 'say', 'emotion', 'highlight', 'click', 'step', 'focus', 'message', 'copy', 'selectedPath'];
+const PROVIDERS = ['auto', 'best', 'edge-multilingual', 'edge-switch', 'edge', 'azure', 'elevenlabs', 'mms', 'gtts', 'silent'];
+const SCRIPT_KEYS = ['title', 'format', 'tts', 'theme', 'music', 'musicVolume', 'background', 'backgroundDim', 'cast', 'sfx', 'sfxVolume', 'scenes', 'pronunciation', 'pronunciationElevenlabs', 'respell', 'watermark', 'captions', 'mode', 'narrator', 'series', 'preset', 'pacing'];
+const SCENE_KEYS = ['visual', 'lines', 'seconds', 'background', 'backgroundDim', 'title'];
+const LINE_KEYS = ['who', 'text', 'say', 'emotion', 'highlight', 'click', 'step', 'focus', 'message', 'copy', 'selectedPath', 'pose', 'title'];
 
 const characters = new Set(
   existsSync(join(ROOT, 'characters'))
@@ -141,8 +156,30 @@ function validate(slug) {
   if (s.sfx !== undefined && typeof s.sfx !== 'boolean') err('sfx', 'dapat true o false');
   if (s.sfxVolume !== undefined && (!isNum(s.sfxVolume) || s.sfxVolume < 0)) err('sfxVolume', 'dapat numero (hal. 0.5)');
   if (s.theme !== undefined) {
-    if (typeof s.theme !== 'object' || Array.isArray(s.theme)) err('theme', 'dapat object, hal. {"accent": "#FFD43B"}');
-    else for (const [k, v] of Object.entries(s.theme)) if (typeof v !== 'string' || !/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v)) warn(`theme.${k}`, `"${v}": hindi mukhang hex color (hal. "#FFD43B")`);
+    if (typeof s.theme === 'string') {
+      if (!THEMES.includes(s.theme)) err('theme', `"${s.theme}": dapat isa sa ${THEMES.join(', ')}, o object na may kulay`);
+    } else if (typeof s.theme !== 'object' || Array.isArray(s.theme)) err('theme', 'dapat "tzc-light", "tzc-dark", "brand", o {"name": "brand", "background": "#...", "accent": "#..."}');
+    else
+      for (const [k, v] of Object.entries(s.theme)) {
+        if (k === 'name') { if (!THEMES.includes(v)) err('theme.name', `"${v}": dapat isa sa ${THEMES.join(', ')}`); continue; }
+        if (k === 'mode') continue;
+        if (typeof v !== 'string' || !/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v)) warn(`theme.${k}`, `"${v}": hindi mukhang hex color (hal. "#FFD43B")`);
+      }
+  }
+  if (s.captions !== undefined) {
+    if (typeof s.captions !== 'object' || Array.isArray(s.captions)) err('captions', 'dapat object, hal. {"style": "chunk"}');
+    else {
+      if (s.captions.style !== undefined && !CAPTION_STYLES.includes(s.captions.style)) err('captions.style', `"${s.captions.style}": dapat isa sa ${CAPTION_STYLES.join(', ')}`);
+      if (s.captions.maxWords !== undefined && (!Number.isInteger(s.captions.maxWords) || s.captions.maxWords < 2 || s.captions.maxWords > 8)) err('captions.maxWords', 'dapat buong numero mula 2 hanggang 8 (default 4)');
+    }
+  }
+  if (s.pacing !== undefined && !['detailed', 'quick'].includes(s.pacing)) err('pacing', `"${s.pacing}": dapat "detailed" (lessons, tutorials) o "quick" (ads, teasers)`);
+  if (s.mode !== undefined && !['dialogue', 'narrator'].includes(s.mode)) err('mode', `"${s.mode}": dapat "dialogue" o "narrator"`);
+  if (s.narrator !== undefined && !characters.has(s.narrator)) err('narrator', `walang character na "${s.narrator}"`);
+  if (s.preset !== undefined && !PRESETS.includes(s.preset)) warn('preset', `"${s.preset}": hindi kilala (puwede: ${PRESETS.join(', ')})`);
+  if (s.series !== undefined) {
+    if (typeof s.series !== 'object' || Array.isArray(s.series)) err('series', 'dapat object, hal. {"handle": "@tzc", "episode": 2, "next": "..."}');
+    else unknownKeys('series', s.series, ['handle', 'brand', 'episode', 'total', 'next']);
   }
   if (s.cast !== undefined) {
     if (typeof s.cast !== 'object' || Array.isArray(s.cast)) err('cast', 'dapat object, hal. {"kodi": "left", "isko": "right"}');
@@ -163,6 +200,8 @@ function validate(slug) {
     const W = `scene ${si + 1}`;
     if (typeof scene !== 'object' || scene === null || Array.isArray(scene)) return err(W, 'dapat object');
     unknownKeys(W, scene, SCENE_KEYS);
+    if (scene.title !== undefined && !isStr(scene.title)) err(`${W}.title`, 'dapat maikling text (2–4 salita)');
+    else if (isStr(scene.title) && scene.title.split(/\s+/).length > 6) warn(`${W}.title`, 'mahaba para sa beat title (2–4 salita ang maganda)');
     if (scene.background && scene.background !== 'none') checkFile(`${W}.background`, scene.background, 'image');
     checkDim(`${W}.backgroundDim`, scene.backgroundDim);
     const v = scene.visual ?? {type: 'none'};
@@ -187,7 +226,7 @@ function validate(slug) {
         if (!isNum(v.zoom) || v.zoom < 1) err(`${W}.visual.zoom`, 'dapat numero na 1 pataas (hal. 1.5)');
         else if (v.zoom > 2.5) warn(`${W}.visual.zoom`, `${v.zoom} ay sobrang laki; karaniwan ay 1.4–1.8`);
       }
-      if (v.highlight !== undefined) checkHighlight(`${W}.visual.highlight`, v.highlight);
+      if (v.highlight !== undefined && type !== 'comparison') checkHighlight(`${W}.visual.highlight`, v.highlight);
       if (v.startFrom !== undefined && (!isNum(v.startFrom) || v.startFrom < 0)) err(`${W}.visual.startFrom`, 'dapat frame number (segundo × 30)');
       if ((type === 'steps' || type === 'flow') && Array.isArray(v[type === 'steps' ? 'steps' : 'nodes'])) {
         const items = v[type === 'steps' ? 'steps' : 'nodes'];
@@ -201,6 +240,26 @@ function validate(slug) {
       }
       if (type === 'code' && typeof v.code === 'string' && v.code.split('\n').length > 16) warn(`${W}.visual.code`, `${v.code.split('\n').length} lines: mahirap basahin sa video; mas mabuti ang ≤ 12`);
       if (type === 'product' && v.badges !== undefined && !Array.isArray(v.badges)) err(`${W}.visual.badges`, 'dapat listahan ng text');
+      const itemOk = (x) => isStr(x) || (x && typeof x === 'object' && isStr(x.text));
+      const listCheck = (field, ok, hint) => {
+        if (v[field] === undefined) return;
+        if (!Array.isArray(v[field])) return err(`${W}.visual.${field}`, `dapat listahan, hal. ${hint}`);
+        v[field].forEach((x, i) => { if (!ok(x)) err(`${W}.visual.${field}[${i}]`, `mali ang anyo, hal. ${hint}`); });
+      };
+      if (type === 'pros-cons') { listCheck('pros', itemOk, '["Libre", {"text": "Mabilis", "cue": "bilis"}]'); listCheck('cons', itemOk, '["May limit"]'); }
+      if (type === 'chips') listCheck('chips', itemOk, '["React", "Laravel"]');
+      if (type === 'checklist') listCheck('items', itemOk, '["I-save ang file", "I-validate"]');
+      if (type === 'ranking') listCheck('items', (x) => x && isStr(x.name), '[{"name": "VS Code", "icon": "🧠"}]');
+      if (type === 'timeline') listCheck('nodes', (x) => x && isStr(x.label), '[{"label": "2024", "text": "..."}]');
+      if (type === 'bar-chart') listCheck('bars', (x) => x && isStr(x.label) && isNum(x.value), '[{"label": "Edge", "value": 80}]');
+      if (type === 'terminal') listCheck('lines', (x) => x && (isStr(x.cmd) || typeof x.out === 'string'), '[{"cmd": "git restore file.txt", "highlight": "restore"}, {"out": "..."}]');
+      if (type === 'terminal' && Array.isArray(v.lines)) v.lines.forEach((x, i) => { if (x && x.highlight && isStr(x.cmd) && !x.cmd.includes(x.highlight)) warn(`${W}.visual.lines[${i}].highlight`, `"${x.highlight}" ay wala sa command`); });
+      if (type === 'comparison') {
+        if (!Array.isArray(v.columns)) err(`${W}.visual.columns`, 'dapat listahan, hal. ["Edge", "Azure"]');
+        listCheck('rows', (x) => x && isStr(x.label) && Array.isArray(x.values), '[{"label": "Presyo", "values": ["Libre", "May free tier"]}]');
+        if (Array.isArray(v.columns) && Array.isArray(v.rows)) v.rows.forEach((r, i) => { if (r && Array.isArray(r.values) && r.values.length !== v.columns.length) err(`${W}.visual.rows[${i}]`, `${r.values.length} values pero ${v.columns.length} columns`); });
+        if (v.highlight !== undefined && (!Number.isInteger(v.highlight) || v.highlight < 0 || v.highlight >= (v.columns?.length ?? 0))) err(`${W}.visual.highlight`, 'dapat index ng column (0 = una)');
+      }
       if (type === 'cta' && v.contacts !== undefined) {
         if (!Array.isArray(v.contacts)) err(`${W}.visual.contacts`, 'dapat listahan, hal. [{"icon": "📍", "text": "Marikina"}]');
         else v.contacts.forEach((c, ci) => { if (!c || !isStr(c.text)) err(`${W}.visual.contacts[${ci}]`, 'kulang ang "text"'); });
@@ -234,6 +293,8 @@ function validate(slug) {
         if ((l.text.match(/\*/g) || []).length % 2) warn(L, 'kulang ang isang * (dapat magkapares, hal. *Login*)');
       }
       if (l.say !== undefined && !isStr(l.say)) err(`${L}.say`, 'dapat text');
+      if (l.pose !== undefined && !POSES.includes(l.pose)) err(`${L}.pose`, `"${l.pose}": dapat isa sa ${POSES.join(', ')}`);
+      if (l.title !== undefined && !isStr(l.title)) err(`${L}.title`, 'dapat maikling text');
       if (l.emotion !== undefined && !EMOTIONS.includes(l.emotion)) warn(`${L}.emotion`, `"${l.emotion}": hindi kilala (puwede: ${EMOTIONS.slice(0, 5).join(', ')})`);
       if (l.click !== undefined && typeof l.click !== 'boolean') err(`${L}.click`, 'dapat true o false');
       if (l.highlight !== undefined) {

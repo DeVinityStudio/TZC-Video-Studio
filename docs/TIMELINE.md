@@ -48,8 +48,28 @@ Types: `src/types.ts` (`Timeline`, `TimelineLine`, `WordTiming`).
 
 Laging may `words` ang bawat linya, kahit estimate. Lumang `timeline.json` (bago ang feature na ito): walang `words`, kaya bumabalik ang captions sa lumang paraan (proportional sa haba ng linya).
 
+## Style 2.0 fields
+
+Sa itaas ng `timeline.json` (galing sa `script.json` at `studio.config.json`, buo na ang mga value):
+
+| Field | Ibig sabihin |
+|---|---|
+| `theme` | Buong kulay: `name` (`tzc-light`, `tzc-dark`, `brand`), `mode` (`light` o `dark`), `background`, `surface`, `text`, `muted`, `accent` (dilaw), `primary` (purple), `good`, `bad`. Gamitin sa React: `useTheme()` mula sa `src/theme.ts`. |
+| `captions` | `{"style": "chunk" \| "bubble" \| "subtitle", "maxWords": 4}` |
+| `mode`, `narrator` | `dialogue` o `narrator`; sa narrator mode, ang id ng character na ipapakita |
+| `series` | `{brand, handle, episode, total, next}` o wala |
+| `preset` | Uri ng video kung nakalagay sa script |
+
+Sa scene: `title` (beat title). Sa linya: `title` (bagong beat title simula sa linyang ito) at `pose` (`idle`, `point`, `thumbs-up`, `think`, `explain`, `wave`, `hold`). Kapag walang `pose`, `autoPose()` sa `src/poses.ts` ang pumipili.
+
+### Chunk captions
+`makeChunks(text, words, maxWords)` sa `src/chunks.ts`: hinahati ang `words` sa 2–4 na salita. Humihinto sa `.!?`, sa kuwit o tutuldok kapag may 2+ salita na, o sa katahimikang lampas 0.35s. Hindi hinahati ang `*multi-word term*`, sumasama ang mga marker gaya ng "sa", "ang", "ng" sa kasunod na salita, at walang naiiwang nag-iisang salita kung kaya. Sa render, lumalabas ang bawat salita sa sarili nitong `start` (walang salitang nakikita bago sabihin).
+
+### Paglabas ng items
+`revealFrames(scene, cues, fps)` sa `src/reveal.ts`: para sa bawat item ng `pros-cons`, `ranking`, `checklist`, at iba pa, hinahanap ang `cue` (o ang unang salita ng item) sa `words` ng mga linya ng scene. Ang frame ng salitang iyon ang paglabas ng item. Kapag hindi nabanggit: ang linyang may `step` na iyon, o ang i-th na linya.
+
 ## Paano ito ginagamit ng captions
-`src/Captions.tsx`: sa bawat frame, kinukuha ang `charEnd` ng huling salitang nagsimula na (`start ≤ oras ng linya + 0.04s`), at iniilawan ang lahat ng caption token bago ang posisyong iyon. Para sa bagong caption style (hal. isang salita kada screen, bounce kada salita), gamitin ang `words[i].start`/`end` para sa animation, at ang `charStart`/`charEnd` para malaman kung English term ang salita (nasa loob ng `*...*` sa `text`).
+Bubble style (`src/Captions.tsx`, `BubbleCaption`): sa bawat frame, kinukuha ang `charEnd` ng huling salitang nagsimula na (`start ≤ oras ng linya + 0.04s`), at iniilawan ang lahat ng caption token bago ang posisyong iyon. Para sa bagong caption style (hal. isang salita kada screen, bounce kada salita), gamitin ang `words[i].start`/`end` para sa animation, at ang `charStart`/`charEnd` para malaman kung English term ang salita (nasa loob ng `*...*` sa `text`).
 
 ## Cache
 Sa tabi ng bawat audio ay may `.timing.json`: `{"spoken": "<text na binasa ng boses>", "timing": <raw timing ng provider>}`. Dito galing ang `words` tuwing `npm run voice` (kahit naka-cache ang audio). Raw formats:

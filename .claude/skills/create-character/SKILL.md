@@ -66,6 +66,23 @@ npm run gen-character -- <id> --name "Maya" --import idle.png talk.png blink.png
 ```
 Pareho dapat ang pose. Ang pagkakaiba lang ay ang bibig o mata. Puwede ang solid background (tatanggalin ito) o transparent PNG. Puwede ring animated na `.webm` na may alpha: ilagay mano-mano sa `images`.
 
+## Poses (Style 2.0)
+Pitong pose: `idle`, `point`, `thumbs-up`, `think`, `explain`, `wave`, `hold`. Sa script: `"pose"` kada linya; kapag wala, automatic (tingnan ang **write-taglish-script**). Tingnan ang lahat: `npm run character -- preview <id>` (ikalawang hilera ng `preview.png`).
+- **SVG characters (Option A):** gumagana na agad. Ang engine ang nagdo-drawing ng braso at kamay.
+- **Image-based (Option B, C, D):** magdagdag ng `poses` sa `images` ng `character.json`. Kapag walang pose, ang base art ang gagamitin:
+  ```json
+  "images": {"idle": "idle.png", "talk": "talk.png", "blink": "blink.png",
+             "poses": {"point": {"idle": "poses/point-idle.png", "talk": "poses/point-talk.png"}}}
+  ```
+  Pareho dapat ang laki ng canvas at puwesto ng katawan sa lahat ng image (para hindi tumalon).
+- **Mascot SVG (Option D):** kopyahin ang `idle.svg`, `talk.svg`, at `blink.svg`, at palitan lang ang mga braso. Halimbawa: `characters/pandi/poses/` (6 poses × 3; ang base art ang `wave`).
+- **AI art (may API key, may bayad):** ginagawa mula sa iisang base image para pare-pareho ang itsura. Ipakita muna ang `--dry-run` at sabihin kung ilang image ang may bayad:
+  ```bash
+  npm run gen-character -- <id> --poses point,thumbs-up,think --dry-run
+  npm run gen-character -- <id> --poses all --poses-only      # dagdag sa existing na AI character
+  ```
+- **Walang API key:** gumawa ng pose images sa libreng tool, tapos i-import (tatanggalin ang background at ia-align sa base): `npm run gen-character -- <id> --pose point --import point.png point-talk.png`. Ang mga na-verify na libreng tool at paano gamitin: `docs/GUIDE.md`, seksyong "Characters", "Libreng tools para sa character art".
+
 ## Rules
 - **Original characters lang.** Kapag existing na copyrighted character ang reference (anime, cartoon, mascot ng brand), sabihin na hindi ito puwedeng kopyahin, at mag-alok ng original na may kaparehong *vibe*.
 - Kapag picture ng totoong tao (hal. ang user mismo), gawin lang kung sila mismo ang nagbigay o pumayag.

@@ -20,6 +20,8 @@ Paano sagutan:
   > Hal. horizontal (YouTube, presentation) | vertical (TikTok, Reels)
 - **Haba:**
   > Hal. mga 3 minuto
+- **Pacing:**
+  > Hal. detailed (default sa lesson at tutorial: bawat konsepto may paliwanag, halimbawa, at recap) | quick (ad, teaser)
 - **Characters:**
   > Hal. kodi (teacher) + isko (estudyante). Tingnan ang characters/ para sa iba.
 - **Boses:**

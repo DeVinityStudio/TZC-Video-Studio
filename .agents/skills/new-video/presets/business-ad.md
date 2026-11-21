@@ -20,6 +20,7 @@ Para sa: ad ng negosyo, produkto, o serbisyo, kahit walang website. Prompt lang 
 **Mascot (optional):** produkto na may mukha (hal. `pandi`) bilang isa sa dalawang nagsasalita. Tingnan ang create-character, Option D.
 **Halimbawa:** `projects/sample-bakery-ad/` (lahat ng visuals ay libreng SVG).
 
+**Pacing:** `"pacing": "quick"` (mabilis, maiikling eksena; bagay sa ads at teasers).
 **Tono:** masaya, maikli ang linya (≤ 15 salita), gumamit ng `"excited"`/`"happy"` emotions.
 **Theme:** itugma ang `theme.background`/`theme.accent` sa kulay ng brand o logo.
 **Paalala:** para sa totoong negosyo, mas mabuti ang totoong photos o halatang illustration. Huwag gumamit ng AI photo na mukhang totoo pero iba sa tunay na produkto. Para sa sample o pekeng negosyo, lagyan ng "DEMO" at walang totoong contact info. Huwag gumawa ng claim na hindi totoo (hal. "pinakamura sa buong Pilipinas") maliban kung kinumpirma ng user.

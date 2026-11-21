@@ -1,7 +1,8 @@
 import React from 'react';
 import {Img, Video, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useAudioData, visualizeAudio} from '@remotion/media-utils';
-import type {CharacterInfo} from './types';
+import type {CharacterInfo, Pose} from './types';
+import {useTheme} from './theme';
 import {ChibiSvg} from './ChibiSvg';
 
 const isVideo = (p?: string) => !!p && /\.(webm|mov|mp4)$/i.test(p);
@@ -12,9 +13,13 @@ export const Chibi: React.FC<{
   mouth: number;
   speaking: boolean;
   emotion?: string;
-}> = ({character, mouth, speaking, emotion}) => {
+  pose?: Pose;
+  poseT?: number;
+  dim?: boolean; // dimmed when the other character is talking (default: when not speaking)
+}> = ({character, mouth, speaking, emotion, pose = 'idle', poseT = 1, dim}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const theme = useTheme();
   const seed = character.side === 'left' ? 0 : 37;
   const period = Math.round(fps * 3.4);
   const blink = (frame + seed) % period >= period - 4;
@@ -25,11 +30,13 @@ export const Chibi: React.FC<{
   const imgs = character.images;
   let body: React.ReactNode;
   if (imgs && (imgs.idle || imgs.talk)) {
-    const src = blink && imgs.blink ? imgs.blink : mouth > 0.25 && imgs.talk ? imgs.talk : imgs.idle ?? imgs.talk!;
+    // image-based poses: images.poses.<pose>.{idle,talk,blink}; fall back to the base art
+    const set = (imgs.poses && imgs.poses[pose]) || imgs;
+    const src = blink && set.blink ? set.blink : mouth > 0.25 && set.talk ? set.talk : set.idle ?? set.talk ?? imgs.idle ?? imgs.talk!;
     const style: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'contain', transform: flip ? 'scaleX(-1)' : undefined};
     body = isVideo(src) ? <Video src={staticFile(src)} loop muted style={style} /> : <Img src={staticFile(src)} style={style} />;
   } else {
-    body = <ChibiSvg look={{outfitColor: character.color, ...(character.look ?? {})}} mouth={mouth} blink={blink} emotion={emotion} flip={flip} />;
+    body = <ChibiSvg look={{outfitColor: character.color, ...(character.look ?? {})}} mouth={mouth} blink={blink} emotion={emotion} flip={flip} pose={pose} poseT={poseT} frame={frame} />;
   }
 
   return (
@@ -39,7 +46,11 @@ export const Chibi: React.FC<{
         height: '100%',
         transform: `translateY(${breathe + bounce}px) scale(${speaking ? 1 : 0.9})`,
         transformOrigin: 'bottom center',
-        filter: speaking ? 'drop-shadow(0 12px 24px rgba(0,0,0,.35))' : 'brightness(0.75) saturate(0.8)',
+        filter: !(dim ?? !speaking)
+          ? `drop-shadow(0 12px 24px rgba(0,0,0,${theme.mode === 'light' ? 0.18 : 0.35}))`
+          : theme.mode === 'light'
+            ? 'saturate(0.75) brightness(0.96)'
+            : 'brightness(0.75) saturate(0.8)',
         transition: 'none',
       }}
     >
@@ -54,7 +65,9 @@ export const AudioDrivenChibi: React.FC<{
   audio: string;
   lineFrame: number;
   emotion?: string;
-}> = ({character, audio, lineFrame, emotion}) => {
+  pose?: Pose;
+  poseT?: number;
+}> = ({character, audio, lineFrame, emotion, pose, poseT}) => {
   const {fps} = useVideoConfig();
   const data = useAudioData(staticFile(audio));
   let mouth = 0;
@@ -64,7 +77,7 @@ export const AudioDrivenChibi: React.FC<{
     const avg = voice.reduce((a, b) => a + b, 0) / voice.length;
     mouth = interpolate(avg, [0.01, 0.12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   }
-  return <Chibi character={character} mouth={mouth} speaking emotion={emotion} />;
+  return <Chibi character={character} mouth={mouth} speaking emotion={emotion} pose={pose} poseT={poseT} />;
 };
 
 // Fake but convincing flap (used for silent test audio).

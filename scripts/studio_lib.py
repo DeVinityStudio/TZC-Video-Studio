@@ -63,16 +63,26 @@ def sync_character(cid, info):
     dst = PUBLIC / "characters" / cid
     dst.mkdir(parents=True, exist_ok=True)
     imgs = info.get("images") or None
-    if imgs:
-        new = {}
-        for k, rel in imgs.items():
-            if not rel:
+
+    def copy_set(d):  # {"idle": "idle.png", "talk": ..., "blink": ...} → paths in public/
+        res = {}
+        for k, rel in d.items():
+            if not rel or not isinstance(rel, str) or k.startswith("_"):
                 continue
             src = CHAR_DIR / cid / rel
             if not src.exists():
                 raise SystemExit(f"Walang file: characters/{cid}/{rel}")
             shutil.copy2(src, dst / src.name)
-            new[k] = f"characters/{cid}/{src.name}"
+            res[k] = f"characters/{cid}/{src.name}"
+        return res
+
+    if imgs:
+        new = copy_set(imgs)
+        # optional poses: "images": {"idle": ..., "poses": {"point": {"idle": "point.png", "talk": "point-talk.png"}}}
+        if isinstance(imgs.get("poses"), dict):
+            poses = {name: copy_set(s) for name, s in imgs["poses"].items() if isinstance(s, dict)}
+            if poses:
+                new["poses"] = poses
         out["images"] = new or None
     save_json(dst / "character.json", out)
     return out

@@ -61,7 +61,8 @@ LAX = {"AE", "EH", "IH", "AH", "UH", "AO", "ER"}
 SOFT_AFTER_G = {"IH", "IY", "EH", "EY"}
 LETTERS = {"A": "ey", "B": "bi", "C": "si", "D": "di", "E": "i", "F": "ef", "G": "dyi", "H": "eyts", "I": "ay",
            "J": "dyey", "K": "key", "L": "el", "M": "em", "N": "en", "O": "o", "P": "pi", "Q": "kyu", "R": "ar",
-           "S": "es", "T": "ti", "U": "yu", "V": "bi", "W": "dobolyu", "X": "eks", "Y": "way", "Z": "zi",
+           "S": "es", "T": "ti", "U": "yu", "V": "vi",  # V: "vi" (VS Code → vi-es kod)
+           "W": "dobolyu", "X": "eks", "Y": "way", "Z": "zi",
            "0": "zero", "1": "wan", "2": "tu", "3": "tri", "4": "for", "5": "fayb", "6": "siks", "7": "seben",
            "8": "eyt", "9": "nayn"}
 
@@ -229,28 +230,119 @@ def english_respell(word):
     return None
 
 
+# ---------------- numbers ----------------
+ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+        "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+
+def _en_below_1000(n):
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + ("-" + ONES[n % 10] if n % 10 else "")
+    rest = n % 100
+    return ONES[n // 100] + " hundred" + (" " + _en_below_1000(rest) if rest else "")
+
+
+def english_number(s, year=True):
+    """'3' → 'three', '8.3' → 'eight point three', '2024' → 'twenty twenty-four', '1,299' → 'one thousand ...'."""
+    s = s.replace(",", "")
+    if "." in s:
+        a, b = s.split(".", 1)
+        return english_number(a or "0", year) + " point " + " ".join(ONES[int(d)] for d in b if d.isdigit())
+    n = int(s)
+    if year and len(s) == 4 and (1100 <= n <= 1999 or 2010 <= n <= 2099):  # years: "twenty twenty-four"
+        hi, lo = divmod(n, 100)
+        return _en_below_1000(hi) + " " + (_en_below_1000(lo) if lo >= 10 else ("oh " + ONES[lo] if lo else "hundred"))
+    if n < 1000:
+        return _en_below_1000(n)
+    if n < 1_000_000:
+        th, rest = divmod(n, 1000)
+        return _en_below_1000(th) + " thousand" + (" " + _en_below_1000(rest) if rest else "")
+    return s
+
+
+TL_ONES = ["", "isa", "dalawa", "tatlo", "apat", "lima", "anim", "pito", "walo", "siyam"]
+TL_TEENS = ["sampu", "labing-isa", "labindalawa", "labintatlo", "labing-apat", "labinlima", "labing-anim", "labimpito",
+            "labingwalo", "labinsiyam"]
+TL_TENS = ["", "", "dalawampu", "tatlumpu", "apatnapu", "limampu", "animnapu", "pitumpu", "walumpu", "siyamnapu"]
+TL_HUNDREDS = ["", "isandaan", "dalawandaan", "tatlong daan", "apat na raan", "limandaan", "anim na raan", "pitong daan",
+               "walong daan", "siyam na raan"]
+TL_THOUSANDS = ["", "isang libo", "dalawang libo", "tatlong libo", "apat na libo", "limang libo", "anim na libo",
+                "pitong libo", "walong libo", "siyam na libo"]
+
+
+def tagalog_number(s):
+    """'79' → "pitumpu't siyam" (hanggang 9,999; mas malaki → iniiwan)."""
+    s = s.replace(",", "").split(".")[0]
+    n = int(s or 0)
+    if n == 0:
+        return "wala"
+    if n > 9999:
+        return s
+    parts = []
+    th, n = divmod(n, 1000)
+    hu, n = divmod(n, 100)
+    if th:
+        parts.append(TL_THOUSANDS[th])
+    if hu:
+        parts.append(TL_HUNDREDS[hu])
+    if n >= 20:
+        t, o = divmod(n, 10)
+        parts.append(TL_TENS[t] + ("'t " + TL_ONES[o] if o else ""))
+    elif n >= 10:
+        parts.append(TL_TEENS[n - 10])
+    elif n:
+        parts.append(TL_ONES[n])
+    return " ".join(parts)
+
+
+def price_words(amount, mode):
+    """₱79: mode "english" → "seventy-nine pesos", "tagalog" → "pitumpu't siyam na piso"."""
+    whole = amount.replace(",", "").split(".")[0]
+    if mode == "english":
+        return english_number(whole, year=False) + (" peso" if whole == "1" else " pesos")
+    if mode == "tagalog":
+        return ("isang piso" if whole == "1" else tagalog_number(whole) + " na piso")
+    return None
+
+
+NUM = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"  # 1,299.50 · 8.3 · 2024 (ang kuwit ay thousands separator lang)
+NUMBER = re.compile(rf"^{NUM}$")
+ENGLISH_PUNCT_END = ".,!?;:)\"'’"
+
+
 class Respeller:
     """Gumagawa ng spoken text mula sa caption, at tinatandaan kung aling caption word ang pinagmulan ng bawat
-    bahagi (para ma-map pabalik ang word timings)."""
+    bahagi (para ma-map pabalik ang word timings).
 
-    def __init__(self, pron=None, enabled=True, known=None, skip=None, words=None):
+    numbers: {"englishNearTerms": true, "price": "keep" | "english" | "tagalog"}
+      - numero sa loob o katabi ng English term ("*Python 3*", "*Windows* 11") → English ("three", "eleven")
+      - presyo (₱79): "keep" = bahala ang boses (default), "english" = "seventy-nine pesos", "tagalog" = "pitumpu't siyam na piso"
+    """
+
+    def __init__(self, pron=None, enabled=True, known=None, skip=None, words=None, numbers=None):
         _overrides.clear()
         _overrides.update(OVERRIDES)
         _overrides.update({k.lower(): v for k, v in (words or {}).items() if not k.startswith("_")})
         self.pron = {k: v for k, v in (pron or {}).items() if not k.startswith("_")}
         self.enabled = enabled
         self.known = (KNOWN_WORDS | {w.lower() for w in (known or [])}) - {w.lower() for w in (skip or [])}
+        self.numbers = {"englishNearTerms": True, "price": "keep", **(numbers or {})}
         self.unknown = set()  # mga naka-*asterisk* na walang bigkas sa dictionary
+
+    def is_known(self, core):
+        parts = core.lower().split("-")
+        return core.lower() in self.known or (
+            len(parts) > 1 and parts[-1] in self.known and all(p in TAGALOG_PREFIXES for p in parts[:-1]))
 
     def word(self, core, in_term):
         if core in self.pron:
             return self.pron[core]
         if not self.enabled:
             return core
-        parts = core.lower().split("-")
-        known = core.lower() in self.known or (
-            len(parts) > 1 and parts[-1] in self.known and all(p in TAGALOG_PREFIXES for p in parts[:-1]))
-        if in_term or known:
+        if in_term or self.is_known(core):
             r = english_respell(core)
             if r:
                 return r
@@ -258,30 +350,115 @@ class Respeller:
                 self.unknown.add(core)
         return core
 
-    def build(self, caption):
-        """caption (may *asterisks*) → (spoken_text, words)
-        words = [{text, charStart, charEnd, spokenStart, spokenEnd}] kada caption word (whitespace token)."""
-        words, spoken_parts, pos, in_term = [], [], 0, False
+    def tokens(self, caption):
+        """Bawat whitespace token: lead/core/trail, kung nasa *term*, kung English, at kung numero o presyo."""
+        out, in_term = [], False
         for m in re.finditer(r"\S+", caption):
             tok = m.group(0)
             starts_term = tok.startswith("*")
             term_here = in_term or starts_term
-            ends_term = tok.rstrip(".,!?;:)\"'’").endswith("*")
+            ends_term = tok.rstrip(ENGLISH_PUNCT_END).endswith("*")
             core_full = tok.replace("*", "")
             mm = re.match(r"^([^\w]*)(.*?)([^\w]*)$", core_full, re.S)
             lead, core, trail = mm.group(1), mm.group(2), mm.group(3)
-            spoken = lead + (self.word(core, term_here) if core else "") + trail
-            if spoken_parts:
-                pos += 1  # espasyo
-            words.append({"text": core_full, "charStart": m.start(), "charEnd": m.end(),
-                          "spokenStart": pos, "spokenEnd": pos + len(spoken)})
-            spoken_parts.append(spoken)
-            pos += len(spoken)
+            # "₱1,299.50": ang "₱" ay lead; isama ang ",299.50" sa core
+            mnum = re.match(rf"^({NUM})(.*)$", core + trail) if core[:1].isdigit() else None
+            if mnum:
+                core, trail = mnum.group(1), mnum.group(2)
+            out.append({"m": m, "core_full": core_full, "lead": lead, "core": core, "trail": trail, "term": term_here,
+                        "number": bool(NUMBER.match(core)), "price": "₱" in lead,
+                        "english": term_here or (bool(core) and self.is_known(core))})
             if starts_term and not ends_term:
                 in_term = True
             elif ends_term:
                 in_term = False
+        # numero sa English na konteksto: nasa *term*, o katabi ng English word ("*Windows* 11", "PHP 8.3")
+        for i, t in enumerate(out):
+            if t["number"] and not t["price"] and self.numbers.get("englishNearTerms", True):
+                prev = out[i - 1] if i else None
+                nxt = out[i + 1] if i + 1 < len(out) else None
+                near = (prev and prev["english"] and not prev["number"] and not prev["trail"].strip()) or \
+                       (nxt and nxt["term"] and not t["trail"].strip())
+                if t["term"] or near:
+                    t["english"] = True
+                    t["en_number"] = True
+        return out
+
+    def spoken_core(self, t):
+        core = t["core"]
+        if not core:
+            return ""
+        if t["price"] and t["number"]:
+            words = price_words(core, self.numbers.get("price", "keep"))
+            if words:
+                t["lead"] = t["lead"].replace("₱", "")
+                return self.respell_phrase(words) if self.numbers.get("price") == "english" else words
+            return core
+        if t.get("en_number"):
+            return self.respell_phrase(english_number(core))
+        return self.word(core, t["term"])
+
+    def respell_phrase(self, words):
+        """'twenty twenty-four' → bawat salita sa respelling (kapag naka-on), kung hindi English words."""
+        if not self.enabled:
+            return words
+        return " ".join(english_respell(w) or w for w in words.split())
+
+    def build(self, caption):
+        """caption (may *asterisks*) → (spoken_text, words)
+        words = [{text, charStart, charEnd, spokenStart, spokenEnd}] kada caption word (whitespace token)."""
+        words, spoken_parts, pos = [], [], 0
+        self.last_tokens = []  # (spoken text ng token, English ba) para sa segment_plan()
+        for t in self.tokens(caption):
+            core = self.spoken_core(t)
+            spoken = t["lead"] + core + t["trail"]
+            mapped = t["core"] in self.pron  # pangalan na may Tagalog na bigkas (hal. E-LIKAS) → Tagalog na bahagi
+            # Taglish na pandiwa ("mag-login", "i-click", "i-install") → Tagalog na bahagi, gaya ng natural na pagsasalita
+            prefixed = "-" in t["core"] and t["core"].split("-")[0].lower() in TAGALOG_PREFIXES
+            self.last_tokens.append((spoken, bool(t["english"] and not mapped and not prefixed and re.search(r"[A-Za-z0-9]", t["core"]))))
+            if spoken_parts:
+                pos += 1  # espasyo
+            words.append({"text": t["core_full"], "charStart": t["m"].start(), "charEnd": t["m"].end(),
+                          "spokenStart": pos, "spokenEnd": pos + len(spoken)})
+            spoken_parts.append(spoken)
+            pos += len(spoken)
         return " ".join(spoken_parts), words
+
+    def segment_plan(self, caption):
+        """Para sa edge-multilingual at edge-switch: (spoken, words, segments).
+        spoken = ang buong binasang text (pareho sa build()); segments = [(is_english, text), ...] na kapag
+        pinagdugtong ng espasyo ay eksaktong spoken, kaya tugma ang word timings sa caption words."""
+        spoken, words = self.build(caption)
+        segs = []
+        for text, en in self.last_tokens:
+            if segs and not re.search(r"\w", text):  # simbolo lang ("→", "—"): kasama ng naunang bahagi, hindi sariling bahagi
+                segs[-1] = (segs[-1][0], segs[-1][1] + " " + text)
+            elif segs and segs[-1][0] == en:
+                segs[-1] = (en, segs[-1][1] + " " + text)
+            else:
+                segs.append((en, text))
+        assert " ".join(s for _, s in segs) == spoken
+        return spoken, words, segs
+
+    def segments(self, caption):
+        """Hatiin ang caption sa Tagalog at English na bahagi (para sa voice-switch): [(is_english, text), ...].
+        Ang English na bahagi ay orihinal na English (walang respelling), may numero bilang English words."""
+        segs = []
+        for t in self.tokens(caption):
+            core = t["core"]
+            if t.get("en_number"):
+                core = english_number(core)
+            elif t["price"] and t["number"]:
+                core = price_words(core, self.numbers.get("price", "keep")) or core
+                if core != t["core"]:
+                    t["lead"] = t["lead"].replace("₱", "")
+            text = t["lead"] + core + t["trail"]
+            en = bool(t["english"] and re.search(r"[A-Za-z0-9]", t["core"]))
+            if segs and segs[-1][0] == en:
+                segs[-1] = (en, segs[-1][1] + " " + text)
+            else:
+                segs.append((en, text))
+        return segs
 
 
 if __name__ == "__main__":

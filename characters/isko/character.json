@@ -8,7 +8,8 @@
     "edgePitch": "+20Hz",
     "edgeRate": "+10%",
     "gtts": "tl@1.0",
-    "elevenlabs": ""
+    "elevenlabs": "",
+    "multilingual": "en-US-BrianMultilingualNeural"
   },
   "voiceSource": "library",
   "look": {

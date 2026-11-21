@@ -50,12 +50,18 @@ Kusang binabasa nang tama ng Tagalog voice ang English terms na naka-`*asterisk*
 
 ```jsonc
 {
-  "title": "Header text sa itaas ng video",
+  "title": "Header text sa itaas ng video (kapag walang beat titles)",
   "format": "vertical",            // o "horizontal"
+  "preset": "tutorial",            // tutorial | programming-lesson | system-demo | business-ad (pumipili ng default na theme)
+  "theme": "tzc-light",            // tzc-light (default) | tzc-dark | brand: {"name": "brand", "background": "#3B1F14", "accent": "#F5B041"}
+  "captions": {"style": "chunk"},  // chunk (default: 2–4 salita habang binibigkas) | bubble (luma) | subtitle (malinis sa ibaba)
+  "mode": "dialogue",              // dialogue (dalawang character) | narrator (isang mas malaking character)
+  "narrator": "kodi",              // narrator mode lang (default: ang unang nagsasalita)
+  "pacing": "detailed",            // detailed (lessons, tutorials) | quick (ads, teasers)
+  "series": {"brand": "TZC", "handle": "@tzc.studio", "episode": 2, "total": 5, "next": "Branches at merge"}, // optional
   "tts": {"draft": "edge", "final": "azure"}, // optional: provider kada mode (o "edge" para iisa). Tingnan ang voice-over skill
   "pronunciation": {"E-LIKAS": "i-li-kas"},   // bigkas ng mga pangalan at acronym na wala sa dictionary
   "respell": true,                 // optional: false = huwag i-respell ang English terms (default true)
-  "theme": {"accent": "#FFD43B"},  // optional
   "music": "assets/music/bg.mp3",  // optional
   "background": "assets/bakery-front.svg", // optional: image sa likod ng buong video (SVG/PNG/JPG, pinupuno ang frame)
   "backgroundDim": 0.35,           // optional: dilim ng background para mabasa ang captions (default 0.35)
@@ -63,6 +69,7 @@ Kusang binabasa nang tama ng Tagalog voice ang English terms na naka-`*asterisk*
   "sfx": true,                    // optional: click/scroll/whoosh sound effects (default on; false = off)
   "scenes": [
     {
+      "title": "Ano ang brief?",     // beat title sa itaas habang nasa scene na ito (2–4 salita)
       "background": "assets/kitchen.svg", // optional: ibang background para sa scene na ito ("none" = wala)
       "backgroundDim": 0.6,        // optional: mas madilim para sa scene na maraming text (hal. cta)
       "visual": { ...isa sa mga visual sa ibaba... },
@@ -75,7 +82,9 @@ Kusang binabasa nang tama ng Tagalog voice ang English terms na naka-`*asterisk*
           "emotion": "happy",       // happy | excited | surprised | thinking | confused
           "highlight": {"x":0.3,"y":0.4,"w":0.4,"h":0.1,"label":"Sign In"},  // screenshot only
           "click": true,            // screenshot: cursor clicks the highlight (ripple + click sound)
-          "step": 2                 // steps/flow: aling item ang ire-reveal ng linyang ito
+          "step": 2,                // steps/flow: aling item ang ire-reveal ng linyang ito
+          "pose": "point",          // idle | point | thumbs-up | think | explain | wave | hold (kapag wala: automatic)
+          "title": "Option A"       // palitan ang beat title simula sa linyang ito
         }
       ]
     }
@@ -101,6 +110,18 @@ Kusang binabasa nang tama ng Tagalog voice ang English terms na naka-`*asterisk*
 | `cta` | `headline`, `sub?`, `contacts[]?` (`{icon,text}`), `button?` | ads: call to action |
 | `logo-intro` | `logo?`, `name`, `tagline?` | brand intro |
 | `none` | | chibis at captions lang |
+| `pros-cons` | `pros[]`, `cons[]`, `title?`, `prosLabel?`, `consLabel?` | berdeng PROS, pulang CONS |
+| `ranking` | `items[]` (`{name, icon?, image?, note?}`), `title?` | top list na may #1, #2... |
+| `chips` | `chips[]`, `title?` | maliliit na tags (tools, features) |
+| `comparison` | `columns[]`, `rows[]` (`{label, values[]}`), `highlight?` (column index), `title?` | table ng mga option |
+| `checklist` | `items[]`, `title?` | nache-check isa-isa |
+| `timeline` | `nodes[]` (`{label, text?}`), `title?` | mga yugto o daloy |
+| `bar-chart` | `bars[]` (`{label, value, display?, color?}`), `unit?`, `max?`, `title?` | simpleng bars na may numero |
+| `strike` | `from`, `to`, `before?`, `after?`, `cue?`, `title?` | ~~from~~ → to (hal. "perfect" → "consistent") |
+| `cta-button` | `label`, `icon?`, `sub?`, `cue?` | malaking button sa dulo ("Follow", "I-comment!") |
+| `terminal` | `lines[]` (`{cmd, highlight?, cue?}` o `{out}`), `prompt?`, `title?` | typing ng command, cursor, highlight ng isang bahagi |
+
+**Paglabas ng items (Style 2.0):** ang bawat item ng `pros-cons`, `ranking`, `chips`, `comparison`, `checklist`, `timeline`, at `bar-chart` ay lumalabas kapag **binanggit** na ito sa dialogue (word timings). Ang hinahanap ay ang unang salita ng item; kapag iba ang sasabihin, ilagay ang `"cue"`: `{"text": "Madaling ibalik", "cue": "ibalik"}`. Sa `terminal`, nagta-type ang command na may `cue` kapag binanggit ito; ang walang `cue` ay sunod-sunod. Siguraduhing binabanggit sa linya ang bawat item, sa parehong pagkakasunod-sunod.
 
 Ang file paths (`src`, `image`, `logo`, `music`) ay hinahanap muna sa `projects/<slug>/` (hal. `assets/logo.png`), tapos sa `public/`. Ang `video` at `screenshot` ay puwedeng may `zoom` at `highlight`: pan at zoom ang camera papunta sa highlight ng bawat linya. Ang highlight coordinates ay fractions ng image (0–1): `x,y` = top-left corner at `w,h` = laki. Tingnan muna ang screenshot bago maglagay ng coordinates.
 
@@ -158,6 +179,23 @@ Kapag walang logo, product photos, o background (at pinili ng user ang libreng d
 **Proseso:** isulat ang SVG → i-render bilang preview (still o contact sheet) at **TINGNAN** → ayusin kung may sablay (hal. linyang lumalabas sa hugis) → saka gamitin. Para sa **pekeng negosyo o sample**, lagyan ng "DEMO" ang logo, title, at CTA, at walang totoong numero o address.
 
 **Mascot** (hal. pandesal na may mukha) na nagsasalita gaya nina Kodi at Pixie: tingnan ang "Mascot" sa **create-character** skill (`characters/pandi/`).
+
+## Pacing
+Ilagay sa `script.json` (at sa brief, seksyon A):
+- `"pacing": "detailed"`: **default para sa lessons at tutorials.** Bawat konsepto: ano ito → bakit mahalaga → halimbawa → recap. Mas maraming paliwanag at halimbawa; huwag isiksik ang maraming konsepto. Bahagyang mas mahaba rin ang pahinga sa pagitan ng mga linya at eksena (para may oras umintindi ang manonood).
+- `"pacing": "quick"`: para sa ads at teasers. Maiikling linya, mabilis na palitan ng eksena.
+- Kapag masyadong maikli ang hinihinging haba para sa topic, **sabihin sa user** at magmungkahi ng mas mahabang video o series. Ang `projects/sample-style2` ay showcase (`quick`), hindi halimbawa ng totoong lesson.
+
+## Style 2.0 (default): malinis at madaling panoorin
+- **Maraming maliliit na eksena.** Isang ideya kada scene, 1–2 linya. Mas mabuti ang 10 maiikling scene kaysa 4 na mahaba.
+- **Beat titles:** lagyan ng `"title"` (2–4 salita) ang bawat scene, hal. "Ano ang brief?", "Option A", "Malinis na!". Puwedeng palitan sa gitna gamit ang `"title"` sa line.
+- **Chunk captions:** maiikling linya ang bagay (≤ 20 salita). Kusang hinahati sa 2–4 salita, at lumalabas lang habang binibigkas. Hindi hinahati ang `*multi-word term*`.
+- **Poses:** automatic (`point` kapag may highlight, `thumbs-up` sa "Tama!/Oo!", `think` sa tanong, `wave` sa unang "Hi/Uy", `explain` sa lists at mahahabang linya). Ilagay ang `"pose"` kapag gusto mo ng iba, hal. `"hold"` habang may ipinapakitang data.
+- **Theme:** kusang pinipili ayon sa `preset` (tutorial, programming-lesson, system-demo → `tzc-light`; business-ad → `brand`, kaya ilagay ang kulay ng negosyo). May background image ang scene? Kusang puti ang text.
+- **Narrator mode:** isang character (mas malaki, ibabang kaliwa). Bagay sa lessons at ads. Isang `who` lang sa buong script.
+- **Series:** `"series"` para sa brand chip, `EP` badge, at "Next: ..." card sa dulo (may progress dots kung may `total`).
+- Para sa lumang itsura: `"theme": "tzc-dark"` at `"captions": {"style": "bubble"}`.
+- Halimbawa ng lahat: `projects/sample-style2/script.json`.
 
 ## I-validate bago mag-voice
 ```bash

@@ -1,0 +1,309 @@
+{
+  "title": "Git sa 45 segundo",
+  "format": "vertical",
+  "preset": "programming-lesson",
+  "mode": "narrator",
+  "pacing": "quick",
+  "narrator": "kodi",
+  "theme": "tzc-light",
+  "captions": {
+    "style": "chunk"
+  },
+  "series": {
+    "brand": "TZC",
+    "handle": "@tzc.studio",
+    "episode": 2,
+    "total": 5,
+    "next": "Branches at merge"
+  },
+  "scenes": [
+    {
+      "title": "Git basics",
+      "visual": {
+        "type": "title",
+        "emoji": "🧠",
+        "title": "Git sa 45 segundo",
+        "subtitle": "Para sa beginners"
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Uy! Ito ang *Git* sa apatnapu't limang segundo.",
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "title": "Para saan?",
+      "visual": {
+        "type": "chips",
+        "title": "Mga gamit ng Git",
+        "chips": [
+          {
+            "text": "Backup",
+            "icon": "💾"
+          },
+          {
+            "text": "History",
+            "icon": "🕒"
+          },
+          {
+            "text": "Teamwork",
+            "icon": "🤝"
+          },
+          {
+            "text": "Undo",
+            "icon": "↩️"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Para ito sa *backup*, *history*, *teamwork*, at *undo*."
+        }
+      ]
+    },
+    {
+      "title": "3 command",
+      "visual": {
+        "type": "terminal",
+        "lines": [
+          {
+            "cmd": "git add .",
+            "highlight": "add",
+            "cue": "add"
+          },
+          {
+            "cmd": "git commit -m \"Save\"",
+            "highlight": "commit",
+            "cue": "commit"
+          },
+          {
+            "cmd": "git restore file.txt",
+            "highlight": "restore",
+            "cue": "restore"
+          },
+          {
+            "out": "Updated 1 path from the index"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "*Add* para ihanda, *commit* para i-save, *restore* para ibalik.",
+          "pose": "point"
+        }
+      ]
+    },
+    {
+      "title": "Mindset",
+      "visual": {
+        "type": "strike",
+        "before": "Hindi kailangang",
+        "from": "perfect",
+        "to": "consistent",
+        "after": "ang mahalaga",
+        "cue": "perfect"
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Hindi kailangang *perfect*. Ang mahalaga, *consistent*.",
+          "pose": "think"
+        }
+      ]
+    },
+    {
+      "title": "Commit nang madalas?",
+      "visual": {
+        "type": "pros-cons",
+        "pros": [
+          {
+            "text": "Madaling ibalik",
+            "cue": "ibalik"
+          },
+          {
+            "text": "Malinaw ang history",
+            "cue": "history"
+          }
+        ],
+        "cons": [
+          {
+            "text": "Mas maraming commits",
+            "cue": "maraming"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Madalas mag-*commit*? Madaling ibalik, malinaw ang *history*, pero mas maraming *commits*."
+        }
+      ]
+    },
+    {
+      "title": "Restore vs reset",
+      "visual": {
+        "type": "comparison",
+        "columns": [
+          "restore",
+          "reset"
+        ],
+        "highlight": 0,
+        "rows": [
+          {
+            "label": "Ginagalaw",
+            "values": [
+              "Files",
+              "Commits"
+            ],
+            "cue": "files"
+          },
+          {
+            "label": "Delikado?",
+            "values": [
+              "Hindi",
+              "Puwede"
+            ],
+            "cue": "delikado"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "*Restore* para sa *files*. Ang *reset*, mas delikado."
+        }
+      ]
+    },
+    {
+      "title": "Halimbawa lang",
+      "visual": {
+        "type": "bar-chart",
+        "title": "Gamit sa isang araw (DEMO)",
+        "unit": "x",
+        "bars": [
+          {
+            "label": "status",
+            "value": 12
+          },
+          {
+            "label": "add",
+            "value": 8
+          },
+          {
+            "label": "commit",
+            "value": 5
+          }
+        ]
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Madalas ang *status*, sunod ang *add* at *commit*.",
+          "pose": "hold"
+        }
+      ]
+    },
+    {
+      "title": "Bago mag-push",
+      "visual": {
+        "type": "checklist",
+        "items": [
+          {
+            "text": "Pull muna",
+            "cue": "pull"
+          },
+          {
+            "text": "I-test ang code",
+            "cue": "test"
+          },
+          {
+            "text": "Malinaw na message",
+            "cue": "message"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Bago mag-*push*: *pull*, i-*test*, at malinaw na *message*."
+        }
+      ]
+    },
+    {
+      "title": "Ang daloy",
+      "visual": {
+        "type": "timeline",
+        "nodes": [
+          {
+            "label": "Edit"
+          },
+          {
+            "label": "Add"
+          },
+          {
+            "label": "Commit"
+          },
+          {
+            "label": "Push"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Ang daloy: *edit*, *add*, *commit*, tapos *push*."
+        }
+      ]
+    },
+    {
+      "title": "Top 3 tools",
+      "visual": {
+        "type": "ranking",
+        "items": [
+          {
+            "name": "Terminal",
+            "icon": "⌨️",
+            "note": "Pinakamabilis"
+          },
+          {
+            "name": "VS Code",
+            "icon": "🧩",
+            "note": "May Source Control panel"
+          },
+          {
+            "name": "GitHub Desktop",
+            "icon": "🖥️",
+            "note": "Pinakamadali"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Gamitin sa *Terminal*, *VS Code*, o *GitHub Desktop*."
+        }
+      ]
+    },
+    {
+      "title": "Next episode",
+      "visual": {
+        "type": "cta-button",
+        "label": "Follow",
+        "icon": "🔔",
+        "sub": "para sa EP 3",
+        "cue": "follow"
+      },
+      "lines": [
+        {
+          "who": "kodi",
+          "text": "Tama! I-*follow* para sa susunod na episode!",
+          "emotion": "excited"
+        }
+      ]
+    }
+  ]
+}

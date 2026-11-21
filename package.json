@@ -9,6 +9,7 @@
     "studio": "remotion studio",
     "voice": "node scripts/py.mjs scripts/tts.py",
     "pronounce": "node scripts/py.mjs scripts/pronounce.py",
+    "english-test": "node scripts/py.mjs scripts/english_test.py",
     "render": "node scripts/render.mjs",
     "make": "node scripts/make.mjs",
     "clone-voice": "node scripts/py.mjs scripts/clone_voice.py",

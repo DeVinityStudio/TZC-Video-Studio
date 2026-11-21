@@ -2,9 +2,13 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {AudioDrivenChibi, Chibi, syntheticMouth} from './Chibi';
 import {planScene, type Sfx} from './camera';
-import {Captions} from './Captions';
+import {CaptionLayer} from './Captions';
+import {Header, NextCard} from './Header';
 import {getLayout, rectStyle} from './layout';
-import type {TimelineScene, VideoProps, Visual} from './types';
+import {autoPose} from './poses';
+import {ThemeContext, resolveTheme, useTheme} from './theme';
+import type {Theme, TimelineScene, VideoProps, Visual} from './types';
+import {STYLE2_TYPES, Style2View} from './visuals/Style2Views';
 import {CodeView} from './visuals/CodeView';
 import {ScreenshotView} from './visuals/ScreenshotView';
 import {FlowView, StepsView} from './visuals/StepsView';
@@ -12,10 +16,19 @@ import {TitleView} from './visuals/TitleView';
 import {CtaView, LogoIntroView, ProductView} from './visuals/AdViews';
 import {TutorialView} from './visuals/TutorialViews';
 
-const Background: React.FC<{color: string; accent: string}> = ({color, accent}) => {
+const Background: React.FC<{theme: Theme}> = ({theme}) => {
   const frame = useCurrentFrame();
+  if (theme.mode === 'light') {
+    // Style 2.0 signature: light background, soft blurred purple/yellow glows, faint moving dot pattern
+    return (
+      <AbsoluteFill style={{background: theme.background}}>
+        <AbsoluteFill style={{background: `radial-gradient(circle at 12% 8%, ${theme.primary}22, transparent 38%), radial-gradient(circle at 92% 28%, ${theme.accent}40, transparent 34%), radial-gradient(circle at 18% 92%, ${theme.accent}33, transparent 36%), radial-gradient(circle at 88% 96%, ${theme.primary}1A, transparent 40%)`}} />
+        <AbsoluteFill style={{backgroundImage: `radial-gradient(${theme.primary}1C 2.2px, transparent 2.2px)`, backgroundSize: '46px 46px', backgroundPosition: `${frame * 0.35}px ${frame * 0.35}px`}} />
+      </AbsoluteFill>
+    );
+  }
   return (
-    <AbsoluteFill style={{background: `radial-gradient(circle at 20% 10%, ${accent}33, transparent 45%), radial-gradient(circle at 85% 90%, #ffffff18, transparent 40%), ${color}`}}>
+    <AbsoluteFill style={{background: `radial-gradient(circle at 20% 10%, ${theme.accent}33, transparent 45%), radial-gradient(circle at 85% 90%, #ffffff18, transparent 40%), ${theme.background}`}}>
       <AbsoluteFill style={{backgroundImage: 'radial-gradient(#ffffff22 2px, transparent 2px)', backgroundSize: '44px 44px', backgroundPosition: `${frame * 0.4}px ${frame * 0.4}px`}} />
     </AbsoluteFill>
   );
@@ -48,7 +61,9 @@ const backgroundSegments = (t: NonNullable<VideoProps['timeline']>) => {
   return segs;
 };
 
-const SceneVisual: React.FC<{scene: TimelineScene; w: number; h: number; accent: string}> = ({scene, w, h, accent}) => {
+const SceneVisual: React.FC<{scene: TimelineScene; w: number; h: number}> = ({scene, w, h}) => {
+  const theme = useTheme();
+  const accent = theme.accent;
   const frame = useCurrentFrame(); // local to the scene's Sequence
   const {fps} = useVideoConfig();
   const v = scene.visual as Visual & Record<string, any>;
@@ -66,7 +81,8 @@ const SceneVisual: React.FC<{scene: TimelineScene; w: number; h: number; accent:
   });
 
   let content: React.ReactNode = null;
-  switch (v.type) {
+  if ((STYLE2_TYPES as readonly string[]).includes(v.type)) content = <Style2View scene={scene} w={w} h={h} />;
+  else switch (v.type) {
     case 'editor':
     case 'chat':
     case 'agent-panel':
@@ -123,82 +139,115 @@ const sfxCues = (scenes: TimelineScene[], w: number, h: number): Sfx[] => {
 
 export const ChibiVideo: React.FC<VideoProps> = ({timeline}) => {
   const frame = useCurrentFrame();
-  const {width, height, durationInFrames} = useVideoConfig();
+  const {width, height, durationInFrames, fps} = useVideoConfig();
   if (!timeline) return null;
   const t = timeline;
-  const L = getLayout(t.format, width, height);
+  const theme = resolveTheme(t.theme);
+  const mode = t.mode ?? 'dialogue';
+  const L = getLayout(t.format, width, height, mode);
   const vertical = t.format === 'vertical';
   const allLines = t.scenes.flatMap((s) => s.lines);
+  const sceneOf = new Map(t.scenes.flatMap((s) => s.lines.map((l) => [l, s] as const)));
   const active = allLines.find((l) => frame >= l.startFrame && frame < l.startFrame + l.durationInFrames);
   // keep last speaker's caption visible during short gaps
   const lastLine = [...allLines].reverse().find((l) => frame >= l.startFrame);
   const captionLine = active ?? (lastLine && frame - (lastLine.startFrame + lastLine.durationInFrames) < 12 ? lastLine : undefined);
+  const captionStyle = t.captions?.style ?? 'chunk';
+  // a scene with a (dimmed) background image needs light text, whatever the theme
+  const darkTheme: Theme = {...theme, mode: 'dark', text: '#FFFFFF', muted: '#E5E7EB', surface: 'rgba(255,255,255,.12)'};
+  const narratorId = mode === 'narrator' ? t.narrator ?? allLines[0]?.who : undefined;
+  const shown = Object.entries(t.characters).filter(([id]) => !narratorId || id === narratorId);
+
+  // pose of the speaker: from the script ("pose") or picked automatically; eases in at the line start
+  const poseFor = (id: string) => {
+    if (!active || active.who !== id) return {pose: 'idle' as const, poseT: 1};
+    const scene = sceneOf.get(active)!;
+    const pose = autoPose(active, scene, active === allLines[0]);
+    const into = spring({frame: frame - active.startFrame, fps, config: {damping: 14, mass: 0.6}});
+    const end = active.startFrame + active.durationInFrames;
+    const out = interpolate(frame, [end - 6, end], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    return {pose, poseT: Math.min(into, out)};
+  };
+
+  const captionAlign = (who: string): 'left' | 'right' | 'center' => {
+    if (mode === 'narrator') return 'left';
+    return t.characters[who]?.side === 'right' ? 'right' : 'left';
+  };
 
   return (
-    <AbsoluteFill style={{fontFamily: 'Inter, Arial, sans-serif'}}>
-      <Background color={t.theme.background} accent={t.theme.accent} />
-      {backgroundSegments(t).map((seg, i) => (
-        <Sequence key={`bg${i}`} from={seg.from} durationInFrames={seg.to - seg.from + BG_FADE} layout="none">
-          <BackgroundImage src={seg.src} dim={seg.dim} duration={seg.to - seg.from + BG_FADE} fadeIn={seg.from > 0} />
-        </Sequence>
-      ))}
-
-      {/* header */}
-      <div style={{...rectStyle(L.header), display: 'flex', alignItems: 'center', justifyContent: vertical ? 'center' : 'space-between'}}>
-        <div style={{color: '#fff', fontWeight: 900, fontSize: vertical ? 46 : 32, background: '#00000033', padding: vertical ? '14px 30px' : '8px 22px', borderRadius: 20, textAlign: 'center'}}>{t.title}</div>
-        {!vertical && t.watermark && <div style={{color: '#ffffffaa', fontWeight: 700, fontSize: 24}}>{t.watermark}</div>}
-      </div>
-
-      {/* scenes / visuals */}
-      {t.scenes.map((s, i) => (
-        <Sequence key={i} from={s.startFrame} durationInFrames={s.durationInFrames} layout="none">
-          <div style={rectStyle(L.panel)}>
-            <SceneVisual scene={s} w={L.panel.w} h={L.panel.h} accent={t.theme.accent} />
-          </div>
-        </Sequence>
-      ))}
-
-      {/* captions */}
-      {captionLine && t.characters[captionLine.who] && (
-        <div style={rectStyle(L.caption)}>
-          <Captions line={captionLine} character={t.characters[captionLine.who]} accent={t.theme.accent} w={L.caption.w} h={L.caption.h} vertical={vertical} />
-        </div>
-      )}
-
-      {/* chibis */}
-      {Object.entries(t.characters).map(([id, c]) => {
-        const speaking = active?.who === id;
-        const lineFrame = active ? frame - active.startFrame : 0;
-        const r = c.side === 'left' ? L.chibi.left : L.chibi.right;
-        return (
-          <div key={id} style={rectStyle(r)}>
-            {speaking && t.lipsync === 'audio' ? (
-              <AudioDrivenChibi character={c} audio={active!.audio} lineFrame={lineFrame} emotion={active!.emotion} />
-            ) : (
-              <Chibi character={c} speaking={speaking} mouth={speaking ? syntheticMouth(lineFrame) : 0} emotion={speaking ? active!.emotion : undefined} />
-            )}
-          </div>
-        );
-      })}
-
-      {/* audio */}
-      {allLines.map((l, i) => (
-        <Sequence key={`a${i}`} from={l.startFrame} durationInFrames={l.durationInFrames + 6} layout="none">
-          <Audio src={staticFile(l.audio)} />
-        </Sequence>
-      ))}
-      {t.music && <Audio src={staticFile(t.music)} loop volume={t.musicVolume ?? 0.08} />}
-
-      {/* sound effects: whoosh on screen change, scroll on camera scroll, click on clicks (synthesized, public/assets/sfx) */}
-      {t.sfx !== false &&
-        sfxCues(t.scenes, L.panel.w, L.panel.h).map((c, i) => (
-          <Sequence key={`sfx${i}`} from={c.at} durationInFrames={SFX[c.kind].len} layout="none">
-            <Audio src={staticFile(SFX[c.kind].file)} volume={SFX[c.kind].vol * (t.sfxVolume ?? 1)} />
+    <ThemeContext.Provider value={theme}>
+      <AbsoluteFill style={{fontFamily: 'Inter, Arial, sans-serif'}}>
+        <Background theme={theme} />
+        {backgroundSegments(t).map((seg, i) => (
+          <Sequence key={`bg${i}`} from={seg.from} durationInFrames={seg.to - seg.from + BG_FADE} layout="none">
+            <BackgroundImage src={seg.src} dim={seg.dim} duration={seg.to - seg.from + BG_FADE} fadeIn={seg.from > 0} />
           </Sequence>
         ))}
 
-      {/* progress bar */}
-      <div style={{position: 'absolute', left: 0, bottom: 0, height: 8, width: `${(frame / durationInFrames) * 100}%`, background: t.theme.accent}} />
-    </AbsoluteFill>
+        {/* header: beat title (or video title) + series chips */}
+        <Header t={t} L={L} vertical={vertical} />
+
+        {/* scenes / visuals */}
+        {t.scenes.map((s, i) => {
+          const bg = s.background === 'none' ? null : s.background ?? t.background;
+          return (
+            <Sequence key={i} from={s.startFrame} durationInFrames={s.durationInFrames} layout="none">
+              <ThemeContext.Provider value={bg ? darkTheme : theme}>
+                <div style={rectStyle(L.panel)}>
+                  <SceneVisual scene={s} w={L.panel.w} h={L.panel.h} />
+                </div>
+              </ThemeContext.Provider>
+            </Sequence>
+          );
+        })}
+
+        {/* series end card */}
+        <NextCard t={t} L={L} vertical={vertical} />
+
+        {/* chibis (narrator mode: only the narrator, bigger, bottom-left) */}
+        {shown.map(([id, c]) => {
+          const speaking = active?.who === id;
+          const lineFrame = active ? frame - active.startFrame : 0;
+          const r = narratorId ? L.narrator! : c.side === 'left' ? L.chibi.left : L.chibi.right;
+          const ch = narratorId ? {...c, side: 'left' as const} : c;
+          const {pose, poseT} = poseFor(id);
+          return (
+            <div key={id} style={rectStyle(r)}>
+              {speaking && t.lipsync === 'audio' ? (
+                <AudioDrivenChibi character={ch} audio={active!.audio} lineFrame={lineFrame} emotion={active!.emotion} pose={pose} poseT={poseT} />
+              ) : (
+                <Chibi character={ch} speaking={speaking} dim={narratorId ? false : undefined} mouth={speaking ? syntheticMouth(lineFrame) : 0} emotion={speaking ? active!.emotion : undefined} pose={pose} poseT={poseT} />
+              )}
+            </div>
+          );
+        })}
+
+        {/* captions */}
+        {captionLine && t.characters[captionLine.who] && (
+          <div style={rectStyle(L.caption)}>
+            <CaptionLayer style={captionStyle} maxWords={t.captions?.maxWords} line={captionLine} character={t.characters[captionLine.who]} w={L.caption.w} h={L.caption.h} vertical={vertical} align={captionAlign(captionLine.who)} anchor={mode === 'narrator' ? 'top' : 'bottom'} />
+          </div>
+        )}
+
+        {/* audio */}
+        {allLines.map((l, i) => (
+          <Sequence key={`a${i}`} from={l.startFrame} durationInFrames={l.durationInFrames + 6} layout="none">
+            <Audio src={staticFile(l.audio)} />
+          </Sequence>
+        ))}
+        {t.music && <Audio src={staticFile(t.music)} loop volume={t.musicVolume ?? 0.08} />}
+
+        {/* sound effects: whoosh on screen change, scroll on camera scroll, click on clicks (synthesized, public/assets/sfx) */}
+        {t.sfx !== false &&
+          sfxCues(t.scenes, L.panel.w, L.panel.h).map((c, i) => (
+            <Sequence key={`sfx${i}`} from={c.at} durationInFrames={SFX[c.kind].len} layout="none">
+              <Audio src={staticFile(SFX[c.kind].file)} volume={SFX[c.kind].vol * (t.sfxVolume ?? 1)} />
+            </Sequence>
+          ))}
+
+        {/* progress bar */}
+        <div style={{position: 'absolute', left: 0, bottom: 0, height: 8, width: `${(frame / durationInFrames) * 100}%`, background: theme.accent}} />
+      </AbsoluteFill>
+    </ThemeContext.Provider>
   );
 };
