@@ -1,0 +1,25 @@
+{
+  "name": "Bok",
+  "role": "Lead researcher at developer ng E-LIKAS. Teacher: kalmado, malinaw, nagpapaliwanag gamit ang halimbawa.",
+  "color": "#2B3D33",
+  "side": "left",
+  "voices": {
+    "edge": "fil-PH-AngeloNeural",
+    "edgeRate": "+0%",
+    "gtts": "tl@0.9",
+    "elevenlabs": ""
+  },
+  "images": null,
+  "voiceSource": "library",
+  "look": {
+    "skin": "#E8B98F",
+    "hair": "#1A1410",
+    "hairStyle": "short",
+    "eyes": "#3B2A20",
+    "outfit": "polo",
+    "outfitColor": "#2B3D33",
+    "glasses": "square",
+    "hat": "none",
+    "accessory": "none"
+  }
+}

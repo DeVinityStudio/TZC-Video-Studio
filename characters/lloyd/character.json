@@ -1,0 +1,27 @@
+{
+  "name": "Lloyd",
+  "role": "Kasamang researcher. Nagpapaliwanag ng technical na bahagi (offline, sync), masigla.",
+  "color": "#22689F",
+  "side": "left",
+  "voices": {
+    "edge": "fil-PH-AngeloNeural",
+    "edgePitch": "+12Hz",
+    "edgeRate": "+6%",
+    "gtts": "tl@1.0",
+    "elevenlabs": ""
+  },
+  "images": null,
+  "voiceSource": "library",
+  "look": {
+    "skin": "#D9A273",
+    "hair": "#221A14",
+    "hairStyle": "spiky",
+    "eyes": "#3B2A20",
+    "outfit": "hoodie",
+    "outfitColor": "#22689F",
+    "glasses": "none",
+    "hat": "none",
+    "accessory": "headphones",
+    "accessoryColor": "#17241D"
+  }
+}

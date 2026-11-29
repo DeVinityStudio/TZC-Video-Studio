@@ -40,20 +40,26 @@ const VISUALS = {
   strike: [['from', 'to'], ['before', 'after', 'cue', 'title']],
   'cta-button': [['label'], ['sub', 'icon', 'cue']],
   terminal: [['lines'], ['title', 'prompt']],
+  // story mode (cinematic): full-frame scene, phone + push, desktop window + sync chip, paper + chat, kinetic text
+  story: [['src'], ['label', 'sub', 'walk']],
+  phone: [[], ['src', 'appIcon', 'appName', 'time', 'date', 'notification', 'cue', 'layout', 'caption']],
+  'desktop-window': [[], ['src', 'title', 'url', 'states', 'shots', 'noInternet', 'caption']],
+  'paper-chat': [['messages'], ['title', 'papers']],
+  kinetic: [['lines'], ['sub']],
   none: [[], []],
 };
 const THEMES = ['tzc-light', 'tzc-dark', 'brand'];
 const POSES = ['idle', 'point', 'thumbs-up', 'think', 'explain', 'wave', 'hold'];
 const CAPTION_STYLES = ['chunk', 'bubble', 'subtitle'];
 const PRESETS = ['tutorial', 'programming-lesson', 'system-demo', 'business-ad'];
-const FILE_FIELDS = ['src', 'image', 'logo'];
+const FILE_FIELDS = ['src', 'image', 'logo', 'appIcon'];
 const IMAGE_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
 const VIDEO_EXT = /\.(webm|mp4|mov|m4v)$/i;
 const AUDIO_EXT = /\.(mp3|wav|m4a|ogg|aac)$/i;
 const EMOTIONS = ['happy', 'excited', 'surprised', 'thinking', 'confused', 'neutral', 'sad'];
 const PROVIDERS = ['auto', 'best', 'edge-multilingual', 'edge-switch', 'edge', 'azure', 'elevenlabs', 'mms', 'gtts', 'silent'];
-const SCRIPT_KEYS = ['title', 'format', 'tts', 'theme', 'music', 'musicVolume', 'background', 'backgroundDim', 'cast', 'sfx', 'sfxVolume', 'scenes', 'pronunciation', 'pronunciationElevenlabs', 'respell', 'watermark', 'captions', 'mode', 'narrator', 'series', 'preset', 'pacing'];
-const SCENE_KEYS = ['visual', 'lines', 'seconds', 'background', 'backgroundDim', 'title'];
+const SCRIPT_KEYS = ['title', 'format', 'tts', 'theme', 'music', 'musicVolume', 'background', 'backgroundDim', 'cast', 'sfx', 'sfxVolume', 'scenes', 'pronunciation', 'pronunciationElevenlabs', 'respell', 'watermark', 'captions', 'mode', 'narrator', 'series', 'preset', 'pacing', 'tags'];
+const SCENE_KEYS = ['visual', 'lines', 'seconds', 'background', 'backgroundDim', 'title', 'cast', 'weather', 'ambience'];
 const LINE_KEYS = ['who', 'text', 'say', 'emotion', 'highlight', 'click', 'step', 'focus', 'message', 'copy', 'selectedPath', 'pose', 'title'];
 
 const characters = new Set(
@@ -203,6 +209,19 @@ function validate(slug) {
     if (scene.title !== undefined && !isStr(scene.title)) err(`${W}.title`, 'dapat maikling text (2–4 salita)');
     else if (isStr(scene.title) && scene.title.split(/\s+/).length > 6) warn(`${W}.title`, 'mahaba para sa beat title (2–4 salita ang maganda)');
     if (scene.background && scene.background !== 'none') checkFile(`${W}.background`, scene.background, 'image');
+    if (scene.cast !== undefined) {
+      if (!scene.cast || typeof scene.cast !== 'object' || Array.isArray(scene.cast)) err(`${W}.cast`, 'dapat {"left": "bok", "right": "nok"}');
+      else {
+        unknownKeys(`${W}.cast`, scene.cast, ['left', 'right']);
+        for (const [slot, id] of Object.entries(scene.cast)) if (id && !characters.has(id)) err(`${W}.cast.${slot}`, `walang character na "${id}"`);
+      }
+    }
+    if (scene.weather !== undefined) {
+      unknownKeys(`${W}.weather`, scene.weather, ['rain', 'wind', 'lightning', 'dark', 'signal']);
+      for (const k of ['rain', 'wind', 'dark']) checkDim(`${W}.weather.${k}`, scene.weather[k]);
+      if (scene.weather.signal !== undefined && !['full', 'fade', 'none', 'back'].includes(scene.weather.signal)) err(`${W}.weather.signal`, 'dapat "full", "fade", "none", o "back"');
+    }
+    if (scene.ambience !== undefined && !['rain', 'storm', 'none'].includes(scene.ambience)) err(`${W}.ambience`, 'dapat "rain", "storm", o "none"');
     checkDim(`${W}.backgroundDim`, scene.backgroundDim);
     const v = scene.visual ?? {type: 'none'};
     const type = v.type;
@@ -217,7 +236,7 @@ function validate(slug) {
       unknownKeys(`${W}.visual`, v, ['type', ...req, ...opt, 'size']);
       for (const f of FILE_FIELDS) {
         if (v[f] === undefined || v[f] === '') continue;
-        const kind = type === 'video' ? 'video' : type === 'image' ? 'media' : 'image';
+        const kind = type === 'video' ? 'video' : ['image', 'phone', 'desktop-window'].includes(type) && f === 'src' ? 'media' : 'image';
         checkFile(`${W}.visual.${f}`, v[f], kind);
       }
       if (v.frame !== undefined && !['browser', 'window', 'none'].includes(v.frame)) err(`${W}.visual.frame`, `"${v.frame}": dapat "browser", "window", o "none"`);
@@ -314,7 +333,7 @@ function validate(slug) {
   });
 
   if (totalLines === 0) err('scenes', 'walang kahit isang line ng dialogue');
-  if (speakers.size > 2) warn('script', `${speakers.size} characters ang nagsasalita (${[...speakers].join(', ')}); 2 lang ang naka-display nang sabay`);
+  if (speakers.size > 2 && !s.scenes.some((sc) => sc && sc.cast)) warn('script', `${speakers.size} characters ang nagsasalita (${[...speakers].join(', ')}); 2 lang ang naka-display nang sabay. Gamitin ang "cast" kada scene.`);
   return {errors, warnings, scenes: s.scenes.length, lines: totalLines};
 }
 

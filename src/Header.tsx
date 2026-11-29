@@ -27,9 +27,12 @@ export const Header: React.FC<{t: Timeline; L: Layout; vertical: boolean}> = ({t
   const pop = spring({frame: frame - beat.from, fps, config: {damping: 13, mass: 0.6}});
   const light = theme.mode === 'light';
   const fs = vertical ? (beat.text.length > 28 ? 40 : 48) : 34;
+  // story scenes have their own location label: no beat title over the picture
+  const scene = t.scenes.find((s) => frame >= s.startFrame && frame < s.startFrame + s.durationInFrames);
+  const hide = scene?.visual.type === 'story';
   return (
     <>
-      <div style={{...rectStyle(L.header), display: 'flex', alignItems: 'center', justifyContent: vertical ? 'center' : 'space-between'}}>
+      <div style={{...rectStyle(L.header), opacity: hide ? 0 : 1, display: 'flex', alignItems: 'center', justifyContent: vertical ? 'center' : 'space-between'}}>
         <div
           key={beat.text}
           style={{

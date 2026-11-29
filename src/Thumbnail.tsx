@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, CalculateMetadataFunction, staticFile} from 'remotion';
+import {AbsoluteFill, CalculateMetadataFunction, Img, staticFile} from 'remotion';
 import {Chibi} from './Chibi';
 import {isLight} from './theme';
 import type {Timeline} from './types';
@@ -14,6 +14,7 @@ export type ThumbnailProps = {
   terminal?: string[]; // optional mini terminal lines under the title
   left?: string; // character ids (default: first two characters in the timeline)
   right?: string;
+  background?: string; // project asset, hal. "assets/bg-cityhall.svg" (o buong "projects/<slug>/files/..." path)
   timeline?: Timeline;
 };
 
@@ -23,23 +24,29 @@ export const calculateThumbnailMetadata: CalculateMetadataFunction<ThumbnailProp
   return {props: {...props, timeline: (await res.json()) as Timeline}};
 };
 
-export const Thumbnail: React.FC<ThumbnailProps> = ({timeline, title = 'TUTORIAL', brand, bubble, terminal, left, right}) => {
+export const Thumbnail: React.FC<ThumbnailProps> = ({project, timeline, title = 'TUTORIAL', brand, bubble, terminal, left, right, background}) => {
   if (!timeline) return null;
+  const bgSrc = background
+    ? background.startsWith('projects/') ? background : `projects/${project}/files/${background}`
+    : null;
   const ids = Object.keys(timeline.characters);
   const L = timeline.characters[left ?? ids[0]];
   const R = timeline.characters[right ?? ids[1] ?? ids[0]];
   // Thumbnails need strong contrast: a light video theme still gets the TZC dark-purple thumbnail.
   const accent = timeline.theme.accent;
-  const background = isLight(timeline.theme.background) ? '#1E1B4B' : timeline.theme.background;
+  const base = isLight(timeline.theme.background) ? '#1E1B4B' : timeline.theme.background;
   const lines = title.split('\n');
   const big = lines.length > 1 ? 136 : 124;
 
   return (
     <AbsoluteFill style={{fontFamily: 'Inter, "Arial Black", Arial, sans-serif', overflow: 'hidden'}}>
-      {/* background: theme colour, accent glow, dot grid, light rays */}
-      <AbsoluteFill style={{background: `radial-gradient(circle at 50% 38%, ${accent}55, transparent 46%), radial-gradient(circle at 12% 100%, #38BDF855, transparent 40%), radial-gradient(circle at 92% 100%, #F472B655, transparent 40%), ${background}`}} />
-      <AbsoluteFill style={{backgroundImage: 'radial-gradient(#ffffff26 2.5px, transparent 2.5px)', backgroundSize: '38px 38px'}} />
-      <AbsoluteFill style={{background: `repeating-conic-gradient(from 0deg at 50% 40%, #ffffff0d 0deg 8deg, transparent 8deg 22deg)`}} />
+      {/* background: optional project scene (hal. papuntang City Hall), else theme colour + accent glow */}
+      {bgSrc && <Img src={staticFile(bgSrc)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 58%'}} />}
+      <AbsoluteFill style={{background: bgSrc
+        ? `linear-gradient(180deg, #0B0A24F2 0%, #0B0A24A6 34%, #0B0A2466 55%, #0B0A24E0 100%), radial-gradient(circle at 50% 38%, ${accent}22, transparent 46%)`
+        : `radial-gradient(circle at 50% 38%, ${accent}55, transparent 46%), radial-gradient(circle at 12% 100%, #38BDF855, transparent 40%), radial-gradient(circle at 92% 100%, #F472B655, transparent 40%), ${base}`}} />
+      <AbsoluteFill style={{backgroundImage: bgSrc ? 'radial-gradient(#ffffff12 2px, transparent 2px)' : 'radial-gradient(#ffffff26 2.5px, transparent 2.5px)', backgroundSize: '38px 38px'}} />
+      {!bgSrc && <AbsoluteFill style={{background: `repeating-conic-gradient(from 0deg at 50% 40%, #ffffff0d 0deg 8deg, transparent 8deg 22deg)`}} />}
 
       {/* title block */}
       <div style={{position: 'absolute', top: 26, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>

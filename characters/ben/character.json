@@ -1,0 +1,27 @@
+{
+  "name": "Kap Ben",
+  "role": "Barangay official (kapitan). Nagre-record sa evacuation center; praktikal, palakaibigan.",
+  "color": "#15803D",
+  "side": "right",
+  "voices": {
+    "edge": "fil-PH-AngeloNeural",
+    "edgePitch": "-14Hz",
+    "edgeRate": "-4%",
+    "gtts": "tl@0.85",
+    "elevenlabs": ""
+  },
+  "images": null,
+  "voiceSource": "library",
+  "look": {
+    "skin": "#C68B59",
+    "hair": "#2F2A26",
+    "hairStyle": "short",
+    "eyes": "#3B2A20",
+    "outfit": "polo",
+    "outfitColor": "#15803D",
+    "glasses": "none",
+    "hat": "cap",
+    "hatColor": "#F6C400",
+    "accessory": "none"
+  }
+}

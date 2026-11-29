@@ -120,6 +120,18 @@ Kusang binabasa nang tama ng Tagalog voice ang English terms na naka-`*asterisk*
 | `strike` | `from`, `to`, `before?`, `after?`, `cue?`, `title?` | ~~from~~ → to (hal. "perfect" → "consistent") |
 | `cta-button` | `label`, `icon?`, `sub?`, `cue?` | malaking button sa dulo ("Follow", "I-comment!") |
 | `terminal` | `lines[]` (`{cmd, highlight?, cue?}` o `{out}`), `prompt?`, `title?` | typing ng command, cursor, highlight ng isang bahagi |
+| `story` | `src` (background, 1920x1080 o 1080x1920), `label?`, `sub?`, `walk?` (`"in"`) | story scene: buong frame ang larawan, mas malalaking character na naglalakad papasok |
+| `phone` | `src?` (screenshot/video sa loob), `notification?` (`{title, body, app?, when?}`), `cue?`, `appIcon?`, `time?`, `date?`, `layout?` (`callout`/`center`) | phone mockup na may bumababang push notification (ping) kapag binanggit ang `cue` |
+| `desktop-window` | `src?`, `title?`, `url?`, `states[]?` (`{label, tone, cue?}`), `noInternet?` (`{cue}`) | app window na may sync chip: hal. "Offline · 3 records waiting" → "Sending…" → "All sent" (chime) |
+| `paper-chat` | `messages[]` (`{text?, photo?, from?, cue?}`), `papers?`, `title?` | nagpapatong-patong na papel + generic chat bubbles (walang brand o logo) |
+| `kinetic` | `lines[]` (items; `*term*` = highlight), `sub?` | kinetic typography: salita-por-salita ang labas |
+
+### Story mode (higit sa 2 character, cinematic)
+Mga field kada **scene** (hindi sa visual):
+- `"cast": {"left": "bok", "right": "liza"}`: sino ang nasa eksena (puwedeng isa lang, o `{}` para walang tao). Ang scene na walang `cast` ay sumusunod sa nauna. Naglalakad papasok at palabas ang characters kapag nagbago ang cast, ang layout (story ↔ panel), o ang lugar ng `story`. May name tag sa unang labas: ilagay ang role sa `"tags"` ng script (hal. `{"liza": "CSWDO"}`). Kapag may `cast` ang kahit isang scene, ang cast lang ang ipinapakita (hindi na lahat ng nagsasalita).
+- `"weather": {"rain": 0.8, "wind": 0.5, "dark": 0.7, "lightning": 2, "signal": "fade"}`: ulan (0–1), hangin, dilim, kidlat (`true` o bilang; may kulog), at "No signal" icon (`full`, `fade`, `none`, `back`). Unti-unting nagbabago mula sa naunang scene.
+- `"ambience": "rain" | "storm"`: tunog ng ulan sa ilalim ng eksena.
+- Ang music (`"music"`) ay kusang humihina habang may nagsasalita.
 
 **Paglabas ng items (Style 2.0):** ang bawat item ng `pros-cons`, `ranking`, `chips`, `comparison`, `checklist`, `timeline`, at `bar-chart` ay lumalabas kapag **binanggit** na ito sa dialogue (word timings). Ang hinahanap ay ang unang salita ng item; kapag iba ang sasabihin, ilagay ang `"cue"`: `{"text": "Madaling ibalik", "cue": "ibalik"}`. Sa `terminal`, nagta-type ang command na may `cue` kapag binanggit ito; ang walang `cue` ay sunod-sunod. Siguraduhing binabanggit sa linya ang bawat item, sa parehong pagkakasunod-sunod.
 

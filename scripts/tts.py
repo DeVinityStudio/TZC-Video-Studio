@@ -25,7 +25,7 @@ from studio_lib import ROOT, PUBLIC, load_env, load_config, load_characters, syn
 from tts_providers import (SEGMENTED, TTSError, map_timings, preflight, requested_provider, resolve_provider,  # noqa: E402
                            respeller_for, segment_keys, synthesize, synthesize_segments, voice_for)
 
-FILE_FIELDS = ("src", "image", "logo")
+FILE_FIELDS = ("src", "image", "logo", "appIcon")
 
 
 def resolve_file(rel: str, project: str) -> str:
@@ -99,7 +99,9 @@ def main():
 
     tts_cfg, vcfg = cfg["tts"], cfg["video"]
     chars = load_characters()
-    cast = sorted({l["who"] for s in script["scenes"] for l in s.get("lines", [])})
+    cast = sorted({l["who"] for s in script["scenes"] for l in s.get("lines", [])}
+                  # scene "cast" ({"left": id, "right": id}): on screen even when not speaking
+                  | {c for s in script["scenes"] for c in (s.get("cast") or {}).values() if c})
     for c in cast:
         if c not in chars:
             sys.exit(f"Unknown character '{c}'. Gumawa ng characters/{c}/character.json (tingnan ang create-character skill).")
@@ -224,6 +226,9 @@ def main():
             scene_out["backgroundDim"] = scene["backgroundDim"]
         if scene.get("title"):
             scene_out["title"] = scene["title"]  # beat title sa itaas (Style 2.0)
+        for k in ("cast", "weather", "ambience"):  # story mode: sino ang nasa eksena, panahon, tunog
+            if scene.get(k):
+                scene_out[k] = scene[k]
         scenes_out.append(scene_out)
 
     # drop stale audio of THIS provider only (ang cache ng ibang provider ay iniiwan para sa draft ↔ final)
@@ -266,6 +271,7 @@ def main():
         "sfxVolume": script.get("sfxVolume", vcfg.get("sfxVolume", 1.0)),
         **style,
         "characters": characters,
+        "tags": script.get("tags", {}),  # name tag sa unang labas ng character, hal. {"liza": "CSWDO"}
         "scenes": scenes_out,
         "durationInFrames": frame + fps,
     }

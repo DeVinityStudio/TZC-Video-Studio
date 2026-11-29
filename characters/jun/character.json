@@ -1,0 +1,27 @@
+{
+  "name": "Sir Jun",
+  "role": "System administrator. Nag-aalaga ng system; diretso, maingat sa privacy.",
+  "color": "#4B5563",
+  "side": "right",
+  "voices": {
+    "edge": "fil-PH-AngeloNeural",
+    "edgePitch": "+4Hz",
+    "edgeRate": "+2%",
+    "gtts": "tl@0.95",
+    "elevenlabs": ""
+  },
+  "images": null,
+  "voiceSource": "library",
+  "look": {
+    "skin": "#EFC6A1",
+    "hair": "#141414",
+    "hairStyle": "short",
+    "eyes": "#3B2A20",
+    "outfit": "hoodie",
+    "outfitColor": "#374151",
+    "glasses": "none",
+    "hat": "beanie",
+    "accessory": "none",
+    "hatColor": "#1F2937"
+  }
+}

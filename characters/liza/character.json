@@ -1,0 +1,26 @@
+{
+  "name": "Ma'am Liza",
+  "role": "CSWDO staff. Nag-uutos at nagva-validate; propesyonal, mabait pero seryoso.",
+  "color": "#9C4F27",
+  "side": "right",
+  "voices": {
+    "edge": "fil-PH-BlessicaNeural",
+    "edgePitch": "-6Hz",
+    "edgeRate": "-2%",
+    "gtts": "tl@0.95",
+    "elevenlabs": ""
+  },
+  "images": null,
+  "voiceSource": "library",
+  "look": {
+    "skin": "#E3AF85",
+    "hair": "#231915",
+    "hairStyle": "bun",
+    "eyes": "#3B2A20",
+    "outfit": "blazer",
+    "outfitColor": "#9C4F27",
+    "glasses": "round",
+    "hat": "none",
+    "accessory": "none"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Aling Rosa",
+  "role": "Residente ng barangay. Gumagamit ng mobile app; simple, mainit magsalita.",
+  "color": "#C2417A",
+  "side": "right",
+  "voices": {
+    "edge": "fil-PH-BlessicaNeural",
+    "edgePitch": "+4Hz",
+    "edgeRate": "-6%",
+    "gtts": "tl@1.05",
+    "elevenlabs": ""
+  },
+  "images": null,
+  "voiceSource": "library",
+  "look": {
+    "skin": "#D9A273",
+    "hair": "#7A6A62",
+    "hairStyle": "curly",
+    "eyes": "#3B2A20",
+    "outfit": "dress",
+    "outfitColor": "#C2417A",
+    "glasses": "none",
+    "hat": "none",
+    "accessory": "headband",
+    "accessoryColor": "#F6C400"
+  }
+}

@@ -3,7 +3,8 @@
 //   npm run thumbnail -- <slug>   → out/<slug>-thumbnail.png
 // Text options (optional): projects/<slug>/thumbnail.json
 //   {"title": "SETUP\nTUTORIAL", "brand": "TZC Video Studio", "bubble": "Ang dali pala!",
-//    "terminal": ["> node scripts/bootstrap.mjs", "✅ Kumpleto na!"], "left": "kodi", "right": "isko"}
+//    "terminal": ["> node scripts/bootstrap.mjs", "✅ Kumpleto na!"], "left": "kodi", "right": "isko",
+//    "background": "assets/bg-cityhall.svg"}  // project asset sa likod ng characters
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {remotion} from './remotion.mjs';
 

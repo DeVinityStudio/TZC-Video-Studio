@@ -1,0 +1,27 @@
+{
+  "name": "Nok",
+  "role": "Kasamang researcher. Learner: nagtatanong ng \"Paano kung...?\" na nasa isip ng manonood, nagre-react.",
+  "color": "#B7791F",
+  "side": "right",
+  "voices": {
+    "edge": "fil-PH-AngeloNeural",
+    "edgePitch": "+24Hz",
+    "edgeRate": "+10%",
+    "gtts": "tl@1.1",
+    "elevenlabs": ""
+  },
+  "images": null,
+  "voiceSource": "library",
+  "look": {
+    "skin": "#F0C49B",
+    "hair": "#2A1F18",
+    "hairStyle": "curly",
+    "eyes": "#3B2A20",
+    "outfit": "tshirt",
+    "outfitColor": "#F6C400",
+    "glasses": "none",
+    "hat": "cap",
+    "hatColor": "#2B3D33",
+    "accessory": "none"
+  }
+}

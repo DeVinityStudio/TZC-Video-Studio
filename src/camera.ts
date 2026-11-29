@@ -21,7 +21,7 @@ export type Pt = {img: [number, number]} | {screen: [number, number]};
 type Segment = {start: number; end: number; from: Cam; to: Cam};
 export type BoxPlan = {hl: Highlight; start: number; arrive: number; end: number};
 export type CursorMove = {start: number; arrive: number; from: Pt; to: Pt};
-export type Sfx = {kind: 'click' | 'scroll' | 'whoosh'; at: number; dur: number};
+export type Sfx = {kind: 'click' | 'scroll' | 'whoosh' | 'ping' | 'chime' | 'thunder' | 'pop' | 'paper'; at: number; dur: number};
 
 export type ScenePlan = {
   g: Geometry;

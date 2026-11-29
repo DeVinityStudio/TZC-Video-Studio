@@ -41,7 +41,20 @@ export type Visual =
   | {type: 'strike'; from: string; to: string; before?: string; after?: string; cue?: string; title?: string}
   | {type: 'cta-button'; label: string; sub?: string; icon?: string; cue?: string}
   | {type: 'terminal'; title?: string; prompt?: string; lines: TerminalLine[]}
+  // ---- Story (cinematic) components
+  | {type: 'story'; src: string; label?: string; sub?: string; walk?: 'in' | 'none'}
+  | {type: 'phone'; src?: string; appIcon?: string; appName?: string; time?: string; date?: string; notification?: PhoneNotification; cue?: string; layout?: 'center' | 'callout'; caption?: string}
+  | {type: 'desktop-window'; src?: string; title?: string; url?: string; states?: SyncState[]; shots?: {src: string; cue?: string; tone?: 'success' | 'info'}[]; noInternet?: {cue?: string}; caption?: string}
+  | {type: 'paper-chat'; title?: string; papers?: number; messages: PaperChatMessage[]}
+  | {type: 'kinetic'; lines: Item[]; sub?: string}
   | {type: 'none'};
+
+export type PhoneNotification = {title: string; body: string; app?: string; when?: string};
+export type SyncState = {label: string; tone?: 'warning' | 'info' | 'success' | 'neutral'; cue?: string; wifi?: boolean};
+export type PaperChatMessage = {text?: string; photo?: boolean; from?: string; cue?: string};
+// Scene-level extras (story mode)
+export type CastSlots = {left?: string; right?: string};
+export type Weather = {rain?: number; wind?: number; lightning?: boolean | number; dark?: number; signal?: 'full' | 'fade' | 'none' | 'back'};
 
 // An item is plain text, or {text, cue}: cue = the spoken word that makes it appear (default: its first word).
 export type Item = string | {text: string; cue?: string; icon?: string};
@@ -87,6 +100,9 @@ export type TimelineScene = {
   startFrame: number;
   durationInFrames: number;
   lines: TimelineLine[];
+  cast?: CastSlots; // who is on screen in this scene (inherits from the scene before when missing)
+  weather?: Weather; // rain / wind / lightning / no-signal overlay
+  ambience?: 'rain' | 'storm' | 'none'; // looped background sound
 };
 
 export type CharacterInfo = {
@@ -137,6 +153,7 @@ export type Timeline = {
   sfx?: boolean; // click / scroll / whoosh sound effects (default on)
   sfxVolume?: number;
   characters: Record<string, CharacterInfo>;
+  tags?: Record<string, string>; // name-tag subtitle per character, e.g. {"liza": "CSWDO"}
   scenes: TimelineScene[];
   durationInFrames: number;
 };

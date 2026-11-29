@@ -34,6 +34,11 @@ Ginagamit ang characters at theme ng project (kailangan muna ang `npm run voice 
 {"title": "SETUP
 TUTORIAL", "brand": "TZC Video Studio", "terminal": ["> node scripts/bootstrap.mjs", "✅ Kumpleto na!"], "left": "kodi", "right": "isko", "bubble": "Ang dali pala!"}
 ```
+Puwedeng gamitin ang eksena ng project bilang background ng characters: ilagay ang `"background"` (project asset path, hal. `"assets/bg-cityhall.svg"`, o buong `"projects/<slug>/files/..."` path). May dark scrim ito para readable pa rin ang title:
+```json
+{"title": "E-LIKAS
+EVACUATION", "background": "assets/bg-cityhall.svg", "left": "bok", "right": "nok", "bubble": "Isang system!"}
+```
 TINGNAN ang PNG bago ibigay: siguraduhing hindi natatakpan ng characters o ng `bubble` ang title. Kapag mahaba ang title, huwag nang gamitin ang `bubble`.
 
 ## Troubleshooting
