@@ -99,6 +99,10 @@ def main():
 
     tts_cfg, vcfg = cfg["tts"], cfg["video"]
     chars = load_characters()
+    # per-project voices, e.g. an English version: "voices": {"bok": {"edge": "en-US-AndrewNeural", "edgePitch": "+0Hz"}}
+    for cid, v in (script.get("voices") or {}).items():
+        if cid in chars and isinstance(v, dict):
+            chars[cid] = {**chars[cid], "voices": {**chars[cid].get("voices", {}), **v}}
     cast = sorted({l["who"] for s in script["scenes"] for l in s.get("lines", [])}
                   # scene "cast" ({"left": id, "right": id}): on screen even when not speaking
                   | {c for s in script["scenes"] for c in (s.get("cast") or {}).values() if c})
@@ -151,7 +155,8 @@ def main():
         for field in FILE_FIELDS:
             if visual.get(field):
                 visual[field] = resolve_file(visual[field], a.project)
-        if visual.get("type") in ("screenshot", "image", "video") and visual.get("src"):
+        is_side_page = visual.get("type") == "phone" and visual.get("layout") == "side" and not str(visual.get("src", "")).lower().endswith((".mp4", ".webm", ".mov", ".m4v"))
+        if (visual.get("type") in ("screenshot", "image", "video") or is_side_page) and visual.get("src"):
             visual["size"] = image_size(PUBLIC / visual["src"])
         scene_start = frame
         # optional background image behind this scene ("none" = turn off the project background here)
@@ -219,6 +224,9 @@ def main():
         if not lines_out:  # silent scene, e.g. a pure title card
             frame += int(scene.get("seconds", 2) * fps)
         frame += int(gap_scene * fps)
+        # Phone recordings can reserve enough time for the actual on-screen action.
+        if visual.get("type") == "phone" and visual.get("layout") in ("demo", "side") and scene.get("seconds"):
+            frame = max(frame, scene_start + round(scene["seconds"] * fps))
         scene_out = {"visual": visual, "startFrame": scene_start, "durationInFrames": frame - scene_start, "lines": lines_out}
         if scene_bg:
             scene_out["background"] = scene_bg

@@ -1,4 +1,4 @@
-// Shapes of the generated timeline (public/projects/<slug>/timeline.json).
+﻿// Shapes of the generated timeline (public/projects/<slug>/timeline.json).
 // The source you edit is projects/<slug>/script.json; scripts/tts.py turns it into this.
 
 // cursor: optional [x, y] (fractions) where the cursor points/clicks inside the box (default: box centre)
@@ -10,6 +10,8 @@ export type FrameType = 'browser' | 'window' | 'none';
 export type FitMode = 'smart' | 'contain';
 type MediaOpts = {frame?: FrameType; fit?: FitMode; url?: string; size?: {w: number; h: number}};
 export type TextFocus = {heading: string; lines?: never} | {lines: [number, number]; heading?: never};
+export type PhoneAction = {from: number; to: number; at?: number; cue?: string; box: Highlight; point?: [number, number]; zoom?: number};
+export type PhoneRecording = {start: number; end: number; actions?: PhoneAction[]};
 type TextOptions = {title?: string; fontSize?: number; focus?: TextFocus; _content?: string; _focus?: [number, number]};
 // showAs: ipinapakitang text na papalitan (hal. {"unang-video": "aking-video"}); _file/_paths/_selectedPath = resulta
 type ShowAs = {showAs?: Record<string, string>; _file?: string; _paths?: string[]; _selectedPath?: string};
@@ -43,7 +45,7 @@ export type Visual =
   | {type: 'terminal'; title?: string; prompt?: string; lines: TerminalLine[]}
   // ---- Story (cinematic) components
   | {type: 'story'; src: string; label?: string; sub?: string; walk?: 'in' | 'none'}
-  | {type: 'phone'; src?: string; appIcon?: string; appName?: string; time?: string; date?: string; notification?: PhoneNotification; cue?: string; layout?: 'center' | 'callout'; caption?: string}
+  | {type: 'phone'; src?: string; appIcon?: string; appName?: string; time?: string; date?: string; notification?: PhoneNotification; cue?: string; layout?: 'center' | 'callout' | 'demo' | 'side'; recording?: PhoneRecording; step?: number; label?: string; kicker?: string; sub?: string; url?: string; platform?: string; browser?: 'chrome' | 'safari'; scroll?: {start?: number; end?: number; focus?: Highlight}; size?: {w: number; h: number}; caption?: string; statusBar?: boolean; notch?: boolean; focus?: {x:number;y:number;w:number;h:number;label?:string}; tap?: {x:number;y:number;at?:number;label?:string}}
   | {type: 'desktop-window'; src?: string; title?: string; url?: string; states?: SyncState[]; shots?: {src: string; cue?: string; tone?: 'success' | 'info'}[]; noInternet?: {cue?: string}; caption?: string}
   | {type: 'paper-chat'; title?: string; papers?: number; messages: PaperChatMessage[]}
   | {type: 'kinetic'; lines: Item[]; sub?: string}
@@ -159,3 +161,5 @@ export type Timeline = {
 };
 
 export type VideoProps = {project: string; timeline?: Timeline};
+
+

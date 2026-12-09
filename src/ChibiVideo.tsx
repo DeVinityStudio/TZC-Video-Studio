@@ -17,6 +17,8 @@ import {FlowView, StepsView} from './visuals/StepsView';
 import {TitleView} from './visuals/TitleView';
 import {CtaView, LogoIntroView, ProductView} from './visuals/AdViews';
 import {TutorialView} from './visuals/TutorialViews';
+import {PhoneDemoVideo} from './visuals/PhoneDemoVideo';
+import {PhoneSideVideo} from './visuals/PhoneSideVideo';
 
 const Background: React.FC<{theme: Theme}> = ({theme}) => {
   const frame = useCurrentFrame();
@@ -160,6 +162,8 @@ const sfxCues = (scenes: TimelineScene[], w: number, h: number, fps: number): Sf
     if (s.visual.type === 'phone') {
       const f = phoneNotifyFrame(s, fps);
       if (f !== null) at(f, 'ping');
+      const tap = (s.visual as any).tap;
+      if (tap) at(typeof tap.at === 'number' ? tap.at : 18, 'click');
     }
     if (s.visual.type === 'desktop-window') {
       const states = (s.visual as any).states ?? [];
@@ -245,6 +249,12 @@ export const ChibiVideo: React.FC<VideoProps> = ({timeline}) => {
   const {width, height, durationInFrames, fps} = useVideoConfig();
   if (!timeline) return null;
   const t = timeline;
+  if (t.scenes.length && t.scenes.every(s => s.visual.type === 'phone' && s.visual.layout === 'demo')) {
+    return <PhoneDemoVideo timeline={t} />;
+  }
+  if (t.scenes.length && t.scenes.every(s => s.visual.type === 'phone' && s.visual.layout === 'side')) {
+    return <PhoneSideVideo timeline={t} />;
+  }
   const theme = resolveTheme(t.theme);
   const mode = t.mode ?? 'dialogue';
   const L = getLayout(t.format, width, height, mode);

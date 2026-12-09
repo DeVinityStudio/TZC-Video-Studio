@@ -42,7 +42,7 @@ const VISUALS = {
   terminal: [['lines'], ['title', 'prompt']],
   // story mode (cinematic): full-frame scene, phone + push, desktop window + sync chip, paper + chat, kinetic text
   story: [['src'], ['label', 'sub', 'walk']],
-  phone: [[], ['src', 'appIcon', 'appName', 'time', 'date', 'notification', 'cue', 'layout', 'caption']],
+  phone: [[], ['src', 'appIcon', 'appName', 'time', 'date', 'notification', 'cue', 'layout', 'caption', 'statusBar', 'notch', 'focus', 'tap', 'startFrom', 'recording', 'step', 'label', 'kicker', 'sub', 'url', 'scroll', 'platform', 'browser']],
   'desktop-window': [[], ['src', 'title', 'url', 'states', 'shots', 'noInternet', 'caption']],
   'paper-chat': [['messages'], ['title', 'papers']],
   kinetic: [['lines'], ['sub']],
@@ -58,7 +58,7 @@ const VIDEO_EXT = /\.(webm|mp4|mov|m4v)$/i;
 const AUDIO_EXT = /\.(mp3|wav|m4a|ogg|aac)$/i;
 const EMOTIONS = ['happy', 'excited', 'surprised', 'thinking', 'confused', 'neutral', 'sad'];
 const PROVIDERS = ['auto', 'best', 'edge-multilingual', 'edge-switch', 'edge', 'azure', 'elevenlabs', 'mms', 'gtts', 'silent'];
-const SCRIPT_KEYS = ['title', 'format', 'tts', 'theme', 'music', 'musicVolume', 'background', 'backgroundDim', 'cast', 'sfx', 'sfxVolume', 'scenes', 'pronunciation', 'pronunciationElevenlabs', 'respell', 'watermark', 'captions', 'mode', 'narrator', 'series', 'preset', 'pacing', 'tags'];
+const SCRIPT_KEYS = ['title', 'format', 'tts', 'theme', 'music', 'musicVolume', 'background', 'backgroundDim', 'cast', 'sfx', 'sfxVolume', 'scenes', 'pronunciation', 'pronunciationElevenlabs', 'respell', 'watermark', 'captions', 'mode', 'narrator', 'series', 'preset', 'pacing', 'tags', 'voices'];
 const SCENE_KEYS = ['visual', 'lines', 'seconds', 'background', 'backgroundDim', 'title', 'cast', 'weather', 'ambience'];
 const LINE_KEYS = ['who', 'text', 'say', 'emotion', 'highlight', 'click', 'step', 'focus', 'message', 'copy', 'selectedPath', 'pose', 'title'];
 
@@ -247,6 +247,24 @@ function validate(slug) {
       }
       if (v.highlight !== undefined && type !== 'comparison') checkHighlight(`${W}.visual.highlight`, v.highlight);
       if (v.startFrom !== undefined && (!isNum(v.startFrom) || v.startFrom < 0)) err(`${W}.visual.startFrom`, 'dapat frame number (segundo × 30)');
+      if (type === 'phone' && v.layout === 'side' && !isStr(v.src)) err(`${W}.visual.src`, 'side layout requires a recording or a page screenshot');
+      if (type === 'phone' && v.layout === 'side' && v.scroll?.focus) checkHighlight(`${W}.visual.scroll.focus`, v.scroll.focus);
+      if (type === 'phone' && (v.layout === 'demo' || (v.layout === 'side' && VIDEO_EXT.test(v.src ?? '')))) {
+        const r=v.recording;
+        if (!isStr(v.src) || !VIDEO_EXT.test(v.src)) err(`${W}.visual.src`, 'phone demo requires an actual video recording');
+        if (!r || !isNum(r.start) || !isNum(r.end) || r.start<0 || r.end<=r.start) err(`${W}.visual.recording`, 'requires source start/end seconds, with end greater than start');
+        else if (r.actions !== undefined && !Array.isArray(r.actions)) err(`${W}.visual.recording.actions`, 'must be an array');
+        else (r.actions??[]).forEach((a,ai)=>{
+          const A=`${W}.visual.recording.actions[${ai}]`;
+          if (!a || !isNum(a.from) || !isNum(a.to) || a.from<r.start || a.to>r.end || a.to<=a.from) return err(A,'action interval must stay inside the source range');
+          checkHighlight(`${A}.box`,a.box);
+          if(a.at!==undefined && (!isNum(a.at)||a.at<a.from||a.at>=a.to)) err(`${A}.at`,'click must be inside the action interval');
+          if(a.point!==undefined && (!Array.isArray(a.point)||a.point.length!==2||a.point.some(v=>!isNum(v)||v<0||v>1))) err(`${A}.point`,'point must contain x,y fractions from 0 to 1');
+          if(a.zoom!==undefined && (!isNum(a.zoom)||a.zoom<1||a.zoom>2.5)) err(`${A}.zoom`,'zoom must be 1 to 2.5');
+          if(a.cue!==undefined && (!isStr(a.cue)||!scene.lines?.some(l=>l.text.toLowerCase().includes(a.cue.toLowerCase())))) err(`${A}.cue`,'cue must appear in narration');
+          if(ai && a.from<r.actions[ai-1].to) err(A,'spotlight intervals must not overlap');
+        });
+      }
       if ((type === 'steps' || type === 'flow') && Array.isArray(v[type === 'steps' ? 'steps' : 'nodes'])) {
         const items = v[type === 'steps' ? 'steps' : 'nodes'];
         if (!items.every((x) => typeof x === 'string')) err(`${W}.visual`, `ang "${type === 'steps' ? 'steps' : 'nodes'}" ay dapat listahan ng text`);

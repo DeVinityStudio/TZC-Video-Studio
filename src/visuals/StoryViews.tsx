@@ -17,9 +17,9 @@ const useSpringAt = (at: number, damping = 15, mass = 0.7) => {
   return frame < at ? 0 : spring({frame: frame - at, fps, config: {damping, mass}});
 };
 
-const Media: React.FC<{src: string; style?: React.CSSProperties}> = ({src, style}) =>
+const Media: React.FC<{src: string; style?: React.CSSProperties; startFrom?: number}> = ({src, style, startFrom}) =>
   isVideo(src) ? (
-    <OffthreadVideo src={staticFile(src)} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', ...style}} />
+    <OffthreadVideo src={staticFile(src)} muted startFrom={startFrom ?? 0} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', ...style}} />
   ) : (
     <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', ...style}} />
   );
@@ -116,12 +116,37 @@ export const PhoneView: React.FC<P & {v: Extract<Visual, {type: 'phone'}>}> = ({
   const glow = since >= 0 ? interpolate(since, [0, 6, 40], [0, 1, 0.35], {extrapolateRight: 'clamp'}) : 0;
   const callIn = useSpringAt((notifyAt ?? 1e9) + 10, 16);
   const appName = n?.app ?? v.appName ?? 'E-LIKAS';
+  const showStatus = (v as any).statusBar === true; // default off for real recordings/screens
+  const showNotch = (v as any).notch === true;
+  const screenTop = showStatus ? 40 * s : 0;
+  const tap = (v as any).tap as {x: number; y: number; at?: number; label?: string} | undefined;
+  const tapAt = tap ? (tap.at ?? 18) : -1;
+  const tapIn = tap ? useSpringAt(tapAt, 14, 0.7) : 0;
+  const tapPulse = tap ? (frame >= tapAt ? 1 - Math.min(1, (frame - tapAt) / 18) : 0) : 0;
+  const focus = (v as any).focus as {x: number; y: number; w: number; h: number; label?: string} | undefined;
+  const focusIn = focus ? useSpringAt(10, 16) : 0;
   const phone = (
     <div style={{width: pw, height: ph, borderRadius: 56 * s, background: '#0B0F14', padding: 14 * s, boxShadow: `0 30px 60px rgba(0,0,0,.35), 0 0 ${80 * glow}px rgba(246,196,0,${0.55 * glow})`, rotate: `${buzz * 0.4}deg`, translate: `${buzz}px 0px`, flexShrink: 0, position: 'relative'}}>
-      <div style={{width: '100%', height: '100%', borderRadius: 44 * s, overflow: 'hidden', position: 'relative', background: 'linear-gradient(160deg, #13396F 0%, #2B3D33 55%, #17241D 100%)'}}>
+      <div style={{width: '100%', height: '100%', borderRadius: 44 * s, overflow: 'hidden', position: 'relative', background: '#F8FAFC'}}>
         {v.src ? (
-          <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, top: 40 * s, background: '#F8FAFC'}}>
-            <Media src={v.src} />
+          <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, top: screenTop, background: '#F8FAFC'}}>
+            <Media src={v.src} startFrom={(v as any).startFrom} />
+            {focus && (
+              <div style={{position: 'absolute', left: `${focus.x * 100}%`, top: `${focus.y * 100}%`, width: `${focus.w * 100}%`, height: `${focus.h * 100}%`, borderRadius: 14 * s, boxShadow: `0 0 0 999px rgba(0,0,0,${0.45 * focusIn})`, border: `${3 * s}px solid #7FD49A`, opacity: focusIn}}>
+                {focus.label && <div style={{position: 'absolute', left: 0, top: -34 * s, background: '#1F7A45', color: '#fff', fontSize: 16 * s, fontWeight: 800, padding: `${5 * s}px ${10 * s}px`, borderRadius: 8 * s, whiteSpace: 'nowrap', fontFamily: FONT}}>{focus.label}</div>}
+              </div>
+            )}
+            {tap && (
+              <>
+                <div style={{position: 'absolute', left: `${tap.x * 100}%`, top: `${tap.y * 100}%`, width: 36 * s, height: 36 * s, marginLeft: -18 * s, marginTop: -18 * s, borderRadius: 99, border: `${3 * s}px solid #7FD49A`, opacity: tapPulse, transform: `scale(${1 + (1 - tapPulse) * 1.8})`}} />
+                <div style={{position: 'absolute', left: `${tap.x * 100}%`, top: `${tap.y * 100}%`, opacity: tapIn, transform: `translate(${(1 - tapIn) * 30 * s}px, ${(1 - tapIn) * -30 * s}px)`}}>
+                  <svg width={44 * s} height={44 * s} viewBox="0 0 24 24" style={{filter: 'drop-shadow(0 3px 4px rgba(0,0,0,.5))'}}>
+                    <path d="M4 2 L20 12 L12 13.5 L9 21 Z" fill="#fff" stroke="#111" strokeWidth="1.5" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                {tap.label && <div style={{position: 'absolute', left: `${tap.x * 100}%`, top: `calc(${tap.y * 100}% + ${28 * s}px)`, transform: 'translateX(-50%)', background: '#1F7A45', color: '#fff', fontSize: 15 * s, fontWeight: 800, padding: `${5 * s}px ${10 * s}px`, borderRadius: 8 * s, whiteSpace: 'nowrap', fontFamily: FONT, opacity: tapIn}}>{tap.label}</div>}
+              </>
+            )}
           </div>
         ) : (
           <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 70 * s, fontFamily: FONT, color: '#FFFFFF'}}>
@@ -130,12 +155,12 @@ export const PhoneView: React.FC<P & {v: Extract<Visual, {type: 'phone'}>}> = ({
           </div>
         )}
         {/* status bar */}
-        <div style={{position: 'absolute', top: 0, left: 0, right: 0, height: 40 * s, display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: `0 ${28 * s}px`, color: '#FFFFFF', fontSize: 16 * s, fontWeight: 700, fontFamily: FONT, textShadow: '0 1px 3px rgba(0,0,0,.5)'}}>
+        {showStatus && <div style={{position: 'absolute', top: 0, left: 0, right: 0, height: 40 * s, display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: `0 ${28 * s}px`, color: '#FFFFFF', fontSize: 16 * s, fontWeight: 700, fontFamily: FONT, textShadow: '0 1px 3px rgba(0,0,0,.5)'}}>
           <span>{v.time ?? '2:14'}</span>
           <span style={{letterSpacing: 2}}>▮▮▮ ▰</span>
-        </div>
+        </div>}
         {/* notch */}
-        <div style={{position: 'absolute', top: 12 * s, left: '50%', width: 110 * s, height: 30 * s, marginLeft: -55 * s, borderRadius: 20 * s, background: '#0B0F14'}} />
+        {showNotch && <div style={{position: 'absolute', top: 12 * s, left: '50%', width: 110 * s, height: 30 * s, marginLeft: -55 * s, borderRadius: 20 * s, background: '#0B0F14'}} />}
         {n && (
           <div style={{position: 'absolute', left: 12 * s, right: 12 * s, top: (v.src ? 50 : 230) * s, translate: `0px ${(1 - drop) * -320 * s}px`, opacity: Math.min(1, drop * 1.4)}}>
             <NotificationCard icon={v.appIcon} app={appName} when={n.when ?? 'now'} title={n.title} body={n.body} scale={s} />

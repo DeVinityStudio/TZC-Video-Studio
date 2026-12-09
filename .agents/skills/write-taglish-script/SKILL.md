@@ -126,6 +126,19 @@ Kusang binabasa nang tama ng Tagalog voice ang English terms na naka-`*asterisk*
 | `paper-chat` | `messages[]` (`{text?, photo?, from?, cue?}`), `papers?`, `title?` | nagpapatong-patong na papel + generic chat bubbles (walang brand o logo) |
 | `kinetic` | `lines[]` (items; `*term*` = highlight), `sub?` | kinetic typography: salita-por-salita ang labas |
 
+### Raw recording inside an animated phone
+
+Use `phone` with `layout: "demo"` in **every scene** for a recording-only tutorial (no character or duplicate screenshot cards). The real video is the sole screen content. Add `recording: {start, end, actions}` with absolute source **seconds**. Each action has `{from, to, box: {x,y,w,h}, point?: [x,y], zoom?: 1..2.5, at?: sourceClickSeconds, cue?: "spokenWord"}`. `at` produces an arrow/ripple and click sound; omit it for a look-only spotlight. Intervals must not overlap. Inspect the recording first; never guess taps.
+
+The area outside `box` dims while the original target stays bright. The entire phone pans/zooms; no recreated UI. A `cue` anchors the recorded click just after that narration word, so changing Edge to ElevenLabs retimes footage, highlights and sound together. `seconds` is a minimum scene duration in this layout. Keep ranges continuous, and stop before any personal credentials appear. English narration is allowed when explicitly requested by the user.
+
+### Phone + text sa gilid (`layout: "side"`)
+
+Para sa app-install o phone tutorial na **phone, text, at voice over lang** (walang character o captions): `phone` na may `layout: "side"` sa **bawat scene**. Malaking phone sa kaliwa, step text sa kanan. Halimbawa: `projects/idsc-app-install-v2/`.
+- `src`: video recording (kasama ang `recording`, pareho ng "demo" sa itaas: spotlight, arrow, click, at cue) **o** full-page screenshot ng website (`.png`), na nag-i-scroll sa scene.
+- Screenshot: `url`, `browser: "chrome" | "safari"` (Android o iOS na frame; sa Safari, umiilaw ang Share button pagbanggit ng "Share"), at `scroll: {start, end, focus?}` (bahagi ng scene na 0–1, at highlight box sa page pagkatapos mag-scroll).
+- Text sa kanan: `step` (numero, may progress bar), `label` (`*salita*` = gold), `kicker` (chip kapag walang step), `sub`. Header: `appIcon` (logo) at `platform` (chip, default "ANDROID").
+
 ### Story mode (higit sa 2 character, cinematic)
 Mga field kada **scene** (hindi sa visual):
 - `"cast": {"left": "bok", "right": "liza"}`: sino ang nasa eksena (puwedeng isa lang, o `{}` para walang tao). Ang scene na walang `cast` ay sumusunod sa nauna. Naglalakad papasok at palabas ang characters kapag nagbago ang cast, ang layout (story ↔ panel), o ang lugar ng `story`. May name tag sa unang labas: ilagay ang role sa `"tags"` ng script (hal. `{"liza": "CSWDO"}`). Kapag may `cast` ang kahit isang scene, ang cast lang ang ipinapakita (hindi na lahat ng nagsasalita).
