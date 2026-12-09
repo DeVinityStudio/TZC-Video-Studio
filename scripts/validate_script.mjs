@@ -42,7 +42,7 @@ const VISUALS = {
   terminal: [['lines'], ['title', 'prompt']],
   // story mode (cinematic): full-frame scene, phone + push, desktop window + sync chip, paper + chat, kinetic text
   story: [['src'], ['label', 'sub', 'walk']],
-  phone: [[], ['src', 'appIcon', 'appName', 'time', 'date', 'notification', 'cue', 'layout', 'caption', 'statusBar', 'notch', 'focus', 'tap', 'startFrom', 'recording', 'step', 'label', 'kicker', 'sub', 'url', 'scroll', 'platform', 'browser']],
+  phone: [[], ['src', 'appIcon', 'appName', 'time', 'date', 'notification', 'cue', 'layout', 'caption', 'statusBar', 'notch', 'focus', 'tap', 'startFrom', 'recording', 'step', 'label', 'kicker', 'sub', 'url', 'scroll', 'platform', 'browser', 'hero', 'chips', 'camera']],
   'desktop-window': [[], ['src', 'title', 'url', 'states', 'shots', 'noInternet', 'caption']],
   'paper-chat': [['messages'], ['title', 'papers']],
   kinetic: [['lines'], ['sub']],
@@ -58,7 +58,7 @@ const VIDEO_EXT = /\.(webm|mp4|mov|m4v)$/i;
 const AUDIO_EXT = /\.(mp3|wav|m4a|ogg|aac)$/i;
 const EMOTIONS = ['happy', 'excited', 'surprised', 'thinking', 'confused', 'neutral', 'sad'];
 const PROVIDERS = ['auto', 'best', 'edge-multilingual', 'edge-switch', 'edge', 'azure', 'elevenlabs', 'mms', 'gtts', 'silent'];
-const SCRIPT_KEYS = ['title', 'format', 'tts', 'theme', 'music', 'musicVolume', 'background', 'backgroundDim', 'cast', 'sfx', 'sfxVolume', 'scenes', 'pronunciation', 'pronunciationElevenlabs', 'respell', 'watermark', 'captions', 'mode', 'narrator', 'series', 'preset', 'pacing', 'tags', 'voices'];
+const SCRIPT_KEYS = ['title', 'format', 'tts', 'theme', 'music', 'musicVolume', 'background', 'backgroundDim', 'cast', 'sfx', 'sfxVolume', 'scenes', 'pronunciation', 'pronunciationElevenlabs', 'respell', 'watermark', 'captions', 'mode', 'narrator', 'series', 'preset', 'pacing', 'tags', 'voices', 'watermarkLogo'];
 const SCENE_KEYS = ['visual', 'lines', 'seconds', 'background', 'backgroundDim', 'title', 'cast', 'weather', 'ambience'];
 const LINE_KEYS = ['who', 'text', 'say', 'emotion', 'highlight', 'click', 'step', 'focus', 'message', 'copy', 'selectedPath', 'pose', 'title'];
 

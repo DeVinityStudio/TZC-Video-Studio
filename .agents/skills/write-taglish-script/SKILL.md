@@ -138,6 +138,9 @@ Para sa app-install o phone tutorial na **phone, text, at voice over lang** (wal
 - `src`: video recording (kasama ang `recording`, pareho ng "demo" sa itaas: spotlight, arrow, click, at cue) **o** full-page screenshot ng website (`.png`), na nag-i-scroll sa scene.
 - Screenshot: `url`, `browser: "chrome" | "safari"` (Android o iOS na frame; sa Safari, umiilaw ang Share button pagbanggit ng "Share"), at `scroll: {start, end, focus?}` (bahagi ng scene na 0–1, at highlight box sa page pagkatapos mag-scroll).
 - Text sa kanan: `step` (numero, may progress bar), `label` (`*salita*` = gold), `kicker` (chip kapag walang step), `sub`. Header: `appIcon` (logo) at `platform` (chip, default "ANDROID").
+- Opening: `hero: true` (malaking logo, walang header) at `chips: ["Android", "iOS"]` (lumilitaw pagbanggit). `camera: "still"` = walang push-in sa scene (float at tilt lang).
+- Galaw: laging buo ang phone. Kapag walang target, nagsi-sway ito pakaliwa at pakanan sa 3D at lumulutang. Sa bawat action, lumalapit ang phone (mga 1.35x, nakagitna ang target), tapos lumalayo. Sa action: `spotlight: false` = zoom lang (walang box o arrow); `outline: false` = walang box o dim, arrow at click lang.
+- `watermarkLogo` (sa script): logo sa kanang-ibaba ng buong video.
 
 ### Story mode (higit sa 2 character, cinematic)
 Mga field kada **scene** (hindi sa visual):

@@ -272,6 +272,8 @@ def main():
         "music": resolve_file(m, a.project) if (m := script.get("music", vcfg.get("music"))) else None,
         "musicVolume": script.get("musicVolume", vcfg.get("musicVolume", 0.07)),
         "watermark": script.get("watermark", vcfg.get("watermark")),
+        # logo watermark (phone "side" layout): small, semi-transparent, bottom-right corner
+        "watermarkLogo": resolve_file(wl, a.project) if (wl := script.get("watermarkLogo")) else None,
         # optional background image for the whole video (scenes can override with their own "background")
         "background": resolve_file(b, a.project) if (b := script.get("background")) else None,
         "backgroundDim": script.get("backgroundDim", 0.35),
